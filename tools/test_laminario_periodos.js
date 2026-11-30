@@ -24,18 +24,18 @@ assert.equal(fotos(p1.cartoes).length, 5, 'P1 deve manter as 5 lâminas originai
 assert.equal(fotos(p2.cartoes).length, 143, 'P2 deve ter exatamente as 143 lâminas originais');
 assert.equal(videos(p2.cartoes).length, 7, 'Os 7 vídeos continuam no complemento da P2');
 assert.equal(p2.cartoes.length, 150);
-assert.equal(fin.cartoes.length, 79, 'Final: 40 fotos + 6 de teratoma + 23 enviadas em 25/11 + 10 do Repaso parte 1');
+assert.equal(fin.cartoes.length, 99, 'Final: 40 fotos + 6 de teratoma + 23 enviadas em 25/11 + 10 do Repaso parte 1 + 20 da pasta «Revisao prova final» (30/11)');
 assert.equal(videos(fin.cartoes).length, 0);
 
 const esperados = {
-  '11 · Adenoma pleomorfo': 9,
+  '11 · Adenoma pleomorfo': 12,
   '12 · Adenocarcinoma de esófago': 6,
-  '13 · Carcinoma escamoso de piel': 9,
-  '14 · Lipoma': 10,
-  '15 · Liposarcoma': 9,
-  '16 · Leiomioma intramural': 12,
-  '17 · Leiomiosarcoma': 3,
-  '18 · Teratoma ovárico maduro': 11,
+  '13 · Carcinoma escamoso de piel': 11,
+  '14 · Lipoma': 13,
+  '15 · Liposarcoma': 12,
+  '16 · Leiomioma intramural': 16,
+  '17 · Leiomiosarcoma': 6,
+  '18 · Teratoma ovárico maduro': 13,
   '19 · Hiperplasia prostática benigna': 5,
   '20 · Bocio coloide multinodular': 2,
   '21 · Hipertrofia cardíaca': 3
