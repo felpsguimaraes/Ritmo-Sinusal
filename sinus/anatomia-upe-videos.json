@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T17:44:40Z",
+  "updatedAt": "2026-11-30T22:27:04Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -47,7 +47,7 @@
     },
     {
       "id": "6KwT9LHsq5U",
-      "title": "PRACTICAL NEUROANATOMY - Full Video",
+      "title": "NEUROANATOMIA PRACTICA - Video Completo",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=6KwT9LHsq5U",
@@ -57,7 +57,7 @@
     },
     {
       "id": "xb24qVYAzY8",
-      "title": "CEREBRO - Video Completo",
+      "title": "BRAIN - Full Video",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xb24qVYAzY8",
@@ -107,7 +107,7 @@
     },
     {
       "id": "1Ubtg0UOzRg",
-      "title": "Celiac Trunk",
+      "title": "Tronco celiaco",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=1Ubtg0UOzRg",
@@ -167,7 +167,7 @@
     },
     {
       "id": "JUzZXhrMVCo",
-      "title": "RIÑÓN - Configuración Interna",
+      "title": "KIDNEY - Internal Configuration",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=JUzZXhrMVCo",
@@ -237,7 +237,7 @@
     },
     {
       "id": "p9Zw4gpdnoI",
-      "title": "BRAIN PART 1 - Lobes, Sulci and Gyri",
+      "title": "CEREBRO PARTE 1 - Lóbulos, Surcos y Circunvoluciones",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=p9Zw4gpdnoI",
@@ -267,7 +267,7 @@
     },
     {
       "id": "GAFw1clRXQw",
-      "title": "SPINAL CORD",
+      "title": "MÉDULA ESPINAL",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=GAFw1clRXQw",
@@ -337,7 +337,7 @@
     },
     {
       "id": "7w96_AG4JWQ",
-      "title": "INFERIOR VENA CAVA",
+      "title": "VENA CAVA INFERIOR",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=7w96_AG4JWQ",
@@ -347,7 +347,7 @@
     },
     {
       "id": "cEuy29taBA0",
-      "title": "ABDOMINAL AORTA",
+      "title": "AORTA ABDOMINAL",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=cEuy29taBA0",
@@ -357,7 +357,7 @@
     },
     {
       "id": "rx0qaehAcNk",
-      "title": "TRONCO CELIACO",
+      "title": "CELIAC TRUNK",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=rx0qaehAcNk",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 41,
+      "newScan": 42,
       "total": 44
     },
     "anatomiaupe2188": {
