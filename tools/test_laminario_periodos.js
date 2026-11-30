@@ -20,11 +20,11 @@ assert.ok(p1 && p2 && fin, 'Faltam os baralhos P1, P2 ou Final');
 assert.equal(p1.curto, 'P1');
 assert.equal(p2.curto, 'P2');
 assert.equal(fin.curto, 'Final');
-assert.equal(fotos(p1.cartoes).length, 5, 'P1 deve manter as 5 lâminas originais');
+assert.equal(fotos(p1.cartoes).length, 15, 'P1: 5 lâminas originais + 10 fotos do Repaso parte 1 (HPB, bocio, hipertrofia) que saíram do Final');
 assert.equal(fotos(p2.cartoes).length, 143, 'P2 deve ter exatamente as 143 lâminas originais');
 assert.equal(videos(p2.cartoes).length, 7, 'Os 7 vídeos continuam no complemento da P2');
 assert.equal(p2.cartoes.length, 150);
-assert.equal(fin.cartoes.length, 99, 'Final: 40 fotos + 6 de teratoma + 23 enviadas em 25/11 + 10 do Repaso parte 1 + 20 da pasta «Revisao prova final» (30/11)');
+assert.equal(fin.cartoes.length, 89, 'Final: só as 8 lâminas do PDF «Descrição das lâminas - FINAL» (40 + 6 de teratoma + 23 de 25/11 + 20 da pasta «Revisao prova final»)');
 assert.equal(videos(fin.cartoes).length, 0);
 
 const esperados = {
@@ -35,10 +35,7 @@ const esperados = {
   '15 · Liposarcoma': 12,
   '16 · Leiomioma intramural': 16,
   '17 · Leiomiosarcoma': 6,
-  '18 · Teratoma ovárico maduro': 13,
-  '19 · Hiperplasia prostática benigna': 5,
-  '20 · Bocio coloide multinodular': 2,
-  '21 · Hipertrofia cardíaca': 3
+  '18 · Teratoma ovárico maduro': 13
 };
 const contagem = {};
 fin.cartoes.forEach(function (c) { contagem[c.g] = (contagem[c.g] || 0) + 1; });
