@@ -24,18 +24,18 @@ assert.equal(fotos(p1.cartoes).length, 15, 'P1: 5 lâminas originais + 10 fotos 
 assert.equal(fotos(p2.cartoes).length, 143, 'P2 deve ter exatamente as 143 lâminas originais');
 assert.equal(videos(p2.cartoes).length, 7, 'Os 7 vídeos continuam no complemento da P2');
 assert.equal(p2.cartoes.length, 150);
-assert.equal(fin.cartoes.length, 89, 'Final: só as 8 lâminas do PDF «Descrição das lâminas - FINAL» (40 + 6 de teratoma + 23 de 25/11 + 20 da pasta «Revisao prova final»)');
+assert.equal(fin.cartoes.length, 115, 'Final: só as 8 lâminas do PDF «Descrição das lâminas - FINAL» (40 + 6 de teratoma + 23 de 25/11 + 20 da pasta «Revisao prova final» + 26 imagens das diapositivas da professora)');
 assert.equal(videos(fin.cartoes).length, 0);
 
 const esperados = {
-  '11 · Adenoma pleomorfo': 12,
-  '12 · Adenocarcinoma de esófago': 6,
-  '13 · Carcinoma escamoso de piel': 11,
-  '14 · Lipoma': 13,
-  '15 · Liposarcoma': 12,
-  '16 · Leiomioma intramural': 16,
-  '17 · Leiomiosarcoma': 6,
-  '18 · Teratoma ovárico maduro': 13
+  '11 · Adenoma pleomorfo': 15,
+  '12 · Adenocarcinoma de esófago': 9,
+  '13 · Carcinoma escamoso de piel': 12,
+  '14 · Lipoma': 17,
+  '15 · Liposarcoma': 19,
+  '16 · Leiomioma intramural': 19,
+  '17 · Leiomiosarcoma': 10,
+  '18 · Teratoma ovárico maduro': 14
 };
 const contagem = {};
 fin.cartoes.forEach(function (c) { contagem[c.g] = (contagem[c.g] || 0) + 1; });
