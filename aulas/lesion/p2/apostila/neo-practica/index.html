@@ -805,7 +805,7 @@ function trBuild(){var it=[];
  trRound={it:it,i:0,pts:0,tot:0};trDraw()}
 function trStudy(){var R=trRound,box=$('#trBox'),x=R.it[R.i],l=x.l,d=TR.lamdx[l.id];
  var why={org:'Localização da ficha da cátedra para '+l.n+'.',proc:(d[1]==='Neoplásico Maligno'?'Maligno: há atipia/pleomorfismo, mitoses, necrose ou infiltração.':'Benigno: sem atipias, bem delimitado, tecido maduro.')};
- var h='<div class="tr-card"><div class="tr-top"><span>Lámina '+(R.i+1)+' de '+R.it.length+'</span><span>'+l.n+'</span></div><div class="tr-bar"><i style="width:'+((R.i+1)/R.it.length*100)+'%"></i></div>'+
+ var h='<div class="tr-card"><div class="tr-top"><span>Lámina '+(R.i+1)+' de '+R.it.length+'</span><button type="button" class="btn soft" id="trHide" style="padding:6px 12px;font-size:12px">'+(trHide?'Mostrar respuestas':'Ocultar respuestas y escribir')+'</button></div><div class="tr-bar"><i style="width:'+((R.i+1)/R.it.length*100)+'%"></i></div>'+
  '<div class="tr-grid"><img src="img/'+x.img+'.jpg" alt="'+l.n+'" data-cap="'+l.n+'"><div class="fx">'+
  '<div class="fx-b"><span>Órgano</span><b>'+d[0]+'</b><small>'+why.org+'</small></div>'+
  '<div class="fx-b"><span>Proceso</span><b class="'+(d[1]==='Neoplásico Maligno'?'mal':'ben')+'">'+d[1]+'</b><small>'+why.proc+'</small></div>'+
@@ -813,7 +813,12 @@ function trStudy(){var R=trRound,box=$('#trBox'),x=R.it[R.i],l=x.l,d=TR.lamdx[l.
  '<div class="fx-b dx"><span>Diagnóstico</span><b>'+l.dx+'</b></div></div></div>'+
  '<div class="tr-exp"><b>Por qué · cómo se reconoce en esta foto</b><ul style="margin:6px 0 0 18px;padding:0">'+l.ver.map(function(v){return'<li>'+v+'</li>'}).join('')+'</ul><p style="margin:8px 0 0"><b>Dónde se pierde el punto:</b> '+l.trampa+'</p></div>'+
  '<div class="tr-act"><button class="btn" id="trPv"'+(R.i?'':' disabled')+'>Anterior</button><button class="btn primary" id="trNx2">'+(R.i+1<R.it.length?'Siguiente':'Volver al inicio')+'</button></div></div>';
- box.innerHTML=h;$('#trPv').onclick=function(){if(R.i){R.i--;trStudy();trTop()}};$('#trNx2').onclick=function(){R.i=(R.i+1)%R.it.length;trStudy();trTop()}}
+ box.innerHTML=h;
+ if(trHide){var fx=box.querySelector('.fx');fx.style.display='none';var ex=box.querySelector('.tr-exp');ex.style.display='none';
+  var w=document.createElement('div');w.className='sim-in';w.innerHTML=['Órgano','Proceso','Alteraciones','Diagnóstico'].map(function(c){return'<label>'+c+'</label><textarea'+(c==='Alteraciones'?' class="big"':'')+'></textarea>'}).join('')+'<div class="tr-act"><button class="btn primary" type="button" id="trRev">Mostrar respuesta</button></div>';
+  fx.parentNode.insertBefore(w,fx);}
+if(trHide)$('#trRev').onclick=function(){box.querySelector('.fx').style.display='';box.querySelector('.tr-exp').style.display='';this.parentNode.remove()};$('#trHide').onclick=function(){trHide=!trHide;trStudy()};$('#trPv').onclick=function(){if(R.i){R.i--;trStudy();trTop()}};$('#trNx2').onclick=function(){R.i=(R.i+1)%R.it.length;trStudy();trTop()}}
+var trHide=false;
 function trTop(){var t=$('#treino');window.scrollTo({top:t.offsetTop-10,behavior:'instant'})}
 function trDraw(){var R=trRound,box=$('#trBox');if(R.i>=R.it.length){var p=Math.round(R.pts/R.tot*100);var k='best_'+trMode;var best=Math.max(st[k]||0,p);st[k]=best;sv(st);
   box.innerHTML='<div class="tr-end"><strong>'+R.pts+'/'+R.tot+'</strong> · '+p+'%<p style="color:#dcefe4;margin:6px 0 12px">Mejor resultado en este modo: '+best+'%. '+(p>=85?'Nivel de prueba.':p>=60?'Repase las que erró en “Las 8 láminas” y “Pares que confunden”.':'Vuelva a la teoría y al atlas antes de otra ronda.')+'</p><button class="btn" id="trAgain">Nueva ronda</button></div>';$('#trAgain').onclick=trBuild;return}
