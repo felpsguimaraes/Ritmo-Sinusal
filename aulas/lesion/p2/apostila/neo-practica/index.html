@@ -586,6 +586,7 @@ body{background:#f5fbf7;color:#17362c}
 .tr-op.sel{border-color:var(--acc);background:#e7f6eb;font-weight:700}
 .tr-op.ok{background:#0c8059;color:#fff;border-color:#0c8059;font-weight:700}.tr-op.bad{background:#102d25;color:#fff;border-color:#102d25;text-decoration:line-through}
 .fx-b small{display:block;margin-top:3px;font-size:12.5px;color:#456658;font-weight:500}
+.fx-in{width:100%;min-height:36px;margin-top:4px;resize:vertical;border:1px solid #cfe6d9;border-radius:9px;padding:6px 9px;font:inherit;font-size:14px;background:#fbfdfc}.fx-in.big{min-height:76px}.fx-ans{margin-top:6px;padding-top:6px;border-top:1px dashed #cfe6d9}
 .tr-exp{margin-top:10px;background:#eff8f4;border:1px solid #cfe6d9;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
 .tr-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tr-end{background:linear-gradient(135deg,#102d25,#0c8059);color:#fff;border-radius:18px;padding:20px}.tr-end strong{font-size:32px;color:#fff}
@@ -814,10 +815,12 @@ function trStudy(){var R=trRound,box=$('#trBox'),x=R.it[R.i],l=x.l,d=TR.lamdx[l.
  '<div class="tr-exp"><b>Por qué · cómo se reconoce en esta foto</b><ul style="margin:6px 0 0 18px;padding:0">'+l.ver.map(function(v){return'<li>'+v+'</li>'}).join('')+'</ul><p style="margin:8px 0 0"><b>Dónde se pierde el punto:</b> '+l.trampa+'</p></div>'+
  '<div class="tr-act"><button class="btn" id="trPv"'+(R.i?'':' disabled')+'>Anterior</button><button class="btn primary" id="trNx2">'+(R.i+1<R.it.length?'Siguiente':'Volver al inicio')+'</button></div></div>';
  box.innerHTML=h;
- if(trHide){var fx=box.querySelector('.fx');fx.style.display='none';var ex=box.querySelector('.tr-exp');ex.style.display='none';
-  var w=document.createElement('div');w.className='sim-in';w.innerHTML=['Órgano','Proceso','Alteraciones','Diagnóstico'].map(function(c){return'<label>'+c+'</label><textarea'+(c==='Alteraciones'?' class="big"':'')+'></textarea>'}).join('')+'<div class="tr-act"><button class="btn primary" type="button" id="trRev">Mostrar respuesta</button></div>';
-  fx.parentNode.insertBefore(w,fx);}
-if(trHide)$('#trRev').onclick=function(){box.querySelector('.fx').style.display='';box.querySelector('.tr-exp').style.display='';this.parentNode.remove()};$('#trHide').onclick=function(){trHide=!trHide;trStudy()};$('#trPv').onclick=function(){if(R.i){R.i--;trStudy();trTop()}};$('#trNx2').onclick=function(){R.i=(R.i+1)%R.it.length;trStudy();trTop()}}
+ if(trHide){var ex=box.querySelector('.tr-exp');ex.style.display='none';
+  $$('.fx-b',box).forEach(function(b){var lab=b.querySelector('span').textContent,ans=[].slice.call(b.children).filter(function(c){return c.tagName!=='SPAN'});
+   var w=document.createElement('div');w.className='fx-ans';ans.forEach(function(c){w.appendChild(c)});w.style.display='none';
+   var ta=document.createElement('textarea');ta.className='fx-in'+(lab==='Alteraciones'?' big':'');ta.placeholder='Escriba aquí';b.appendChild(ta);b.appendChild(w)});
+  var a=document.createElement('div');a.className='tr-act';a.innerHTML='<button class="btn primary" type="button" id="trRev">Mostrar respuesta</button>';box.querySelector('.fx').appendChild(a);}
+if(trHide)$('#trRev').onclick=function(){$$('.fx-ans',box).forEach(function(w){w.style.display=''});box.querySelector('.tr-exp').style.display='';this.parentNode.remove()};$('#trHide').onclick=function(){trHide=!trHide;trStudy()};$('#trPv').onclick=function(){if(R.i){R.i--;trStudy();trTop()}};$('#trNx2').onclick=function(){R.i=(R.i+1)%R.it.length;trStudy();trTop()}}
 var trHide=false;
 function trTop(){var t=$('#treino');window.scrollTo({top:t.offsetTop-10,behavior:'instant'})}
 function trDraw(){var R=trRound,box=$('#trBox');if(R.i>=R.it.length){var p=Math.round(R.pts/R.tot*100);var k='best_'+trMode;var best=Math.max(st[k]||0,p);st[k]=best;sv(st);

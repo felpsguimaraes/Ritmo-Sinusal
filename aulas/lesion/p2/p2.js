@@ -190,7 +190,7 @@
       box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" id="p2-apos" aria-label="Apostila da prática de Neoplasias">' +
         '<div class="p2-vbar"><span class="t">Práctica · Neoplasias<small>Dra. Alicia González · teoría, macroscopía, 8 láminas y simulado 5 + 5</small></span>' +
         '<a class="p2-ib" href="' + BASE + 'apostila/neo-practica/index.html" target="_blank" rel="noopener" aria-label="Abrir numa aba nova" title="Abrir numa aba nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>' +
-        '</div><iframe class="p2-apos-frame" src="' + BASE + 'apostila/neo-practica/index.html?v=15" title="Apostila da prática de Neoplasias"></iframe></section>' +
+        '</div><iframe class="p2-apos-frame" src="' + BASE + 'apostila/neo-practica/index.html?v=16" title="Apostila da prática de Neoplasias"></iframe></section>' +
         '<p class="p2-dl"><span>O que você marca como estudado e a nota do último simulado ficam salvos neste aparelho.</span></p>'
     } else if (sub === 'mapas') {
       mapas(FO)
