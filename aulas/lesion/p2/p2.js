@@ -161,7 +161,7 @@
   }
   // ------------------------------------------------------------ Final (apostila + provas do Examen Final)
   function final(sub) {
-    sub = sub === 'provas' || sub === 'slides' || sub === 'mapas' || sub === 'aulas' ? sub : 'apostila'
+    sub = sub === 'provas' || sub === 'slides' || sub === 'mapas' || sub === 'aulas' || sub === 'pratica' ? sub : 'apostila'
     var FO = window.SINUSAL_FINAL_ORGS || []
     var nFO = FO.reduce(function (a, g) { return a + g.h.length }, 0)
     var tab = function (id, t, s) { return '<button type="button" role="tab" data-f="' + id + '" aria-selected="' + (sub === id) + '"><b>' + t + '</b><small>' + s + '</small></button>' }
@@ -169,8 +169,9 @@
       '<span class="sx-tag">Anatomía Patológica · Final · Dra. Chamorro</span>' +
       '<h1 class="sx-h1"><em>Final.</em></h1>' +
       '<p class="p2-lead">A apostila do final (inflamação aguda e crônica, granulomas, reparação, adaptação com o coração hipertrofiado e neoplasias, a partir dos slides e do Robbins), os organogramas, as aulas gravadas, o mesmo banco de questões da 2ª parcial com filtro por tema, as folhas originais e os slides das clases 2, 9, 10 e 11.</p>' +
-      '<div class="tr-seg tr6" role="tablist" aria-label="Parte do Final">' +
+      '<div class="tr-seg tr6 tr7" role="tablist" aria-label="Parte do Final">' +
         tab('apostila', 'Apostila', 'Inflamación, adaptación y neoplasias') +
+        tab('pratica', 'Práctica', 'Neoplasias · 8 láminas + simulado') +
         tab('mapas', 'Organogramas', nFO + ' mapas do Final') +
         tab('aulas', 'Aulas gravadas', AUD_FINAL.length + ' áudios de Neoplasias') +
         tab('provas', 'Banco de provas', D.qs.length + ' questões comentadas') +
@@ -185,6 +186,12 @@
         '<a class="p2-ib" href="' + BASE + 'apostila/final.html" target="_blank" rel="noopener" aria-label="Abrir numa aba nova" title="Abrir numa aba nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v6H4V6h6"/></svg></a></div>' +
         '<iframe class="p2-apos-frame" src="' + BASE + 'apostila/final.html?v=24" title="Apostila do Final"></iframe></section>' +
         '<p class="p2-dl"><span>O que você marca como estudado e as notas dos simulados ficam salvos neste aparelho.</span></p>'
+    } else if (sub === 'pratica') {
+      box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" id="p2-apos" aria-label="Apostila da prática de Neoplasias">' +
+        '<div class="p2-vbar"><span class="t">Práctica · Neoplasias<small>Dra. Alicia González · teoría, macroscopía, 8 láminas y simulado 5 + 5</small></span>' +
+        '<a class="p2-ib" href="' + BASE + 'apostila/neo-practica/index.html" target="_blank" rel="noopener" aria-label="Abrir numa aba nova" title="Abrir numa aba nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>' +
+        '</div><iframe class="p2-apos-frame" src="' + BASE + 'apostila/neo-practica/index.html?v=21" title="Apostila da prática de Neoplasias"></iframe></section>' +
+        '<p class="p2-dl"><span>O que você marca como estudado e a nota do último simulado ficam salvos neste aparelho.</span></p>'
     } else if (sub === 'mapas') {
       mapas(FO)
     } else if (sub === 'aulas') {

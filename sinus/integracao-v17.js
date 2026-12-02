@@ -579,6 +579,10 @@
     farmacologia: { ler: '/aulas/apostila-farmacologia/', pdf: '/aulas/apostila-farmacologia/apostila-farmacologia-p2.pdf', gabarito: '/aulas/apostila-farmacologia/exercicios-respondidos-p2.pdf', titulo: 'Farmacologia · P2 (Clases 6 a 9)',
       extra: 'Os exercícios, os flashcards e os mapas desta apostila estão na aba Treino da matéria.' }
   };
+  /* apostilas da parte prática (modo Prática da matéria) */
+  var APOSTILAS_PRATICA = {
+    anatopato: { ler: '/aulas/lesion/p2/apostila/neo-practica/', titulo: 'Práctica · Neoplasias (Examen Final)' }
+  };
   /* cartão «Apostila SINUS» no topo da aba Resumo / Apostila (mesmo quando a matéria tem resumos do Drive) */
   /* visão geral: cartão que leva à aba Resumo / Apostila (dentro do app) */
   function apostilaDestaque(A) {
@@ -591,17 +595,18 @@
   /* aba Resumo / Apostila: a apostila embutida no próprio app */
   function apostilaEmbutida(A) {
     var src = A.ler + (A.ler.indexOf('?') >= 0 ? '&' : '?') + 'embed=1';
-    return '<section class="glass" data-sx-apostila="embutida" style="padding:0;border-radius:18px;margin:0 0 14px;overflow:hidden;border:1.5px solid rgba(22,110,91,.28)">' +
+    return '<section class="glass" data-sx-apostila="embutida" data-sx-src="' + A.ler + '" style="padding:0;border-radius:18px;margin:0 0 14px;overflow:hidden;border:1.5px solid rgba(22,110,91,.28)">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid rgba(17,40,30,.08)">' +
       '<div><span class="eyebrow">Apostila SINUS' + (A.titulo ? ' · ' + H(A.titulo) : '') + '</span></div>' +
       '<div class="heroActions" style="margin:0">' + (A.banco ? '<a class="btn sm" href="' + A.banco + '" target="_blank" rel="noopener">Banco de questões</a>' : '') + (A.hub ? '<a class="btn sm" href="' + A.hub + '" target="_blank" rel="noopener">Tudo da matéria ↗</a>' : '') + (A.pdf ? '<a class="btn sm" href="' + A.pdf + '" target="_blank" rel="noopener">PDF</a>' : '') + (A.gabarito ? '<a class="btn sm" href="' + A.gabarito + '" target="_blank" rel="noopener">Gabarito PDF</a>' : '') + '<a class="btn sm" href="' + A.ler + '" target="_blank" rel="noopener">Tela cheia ↗</a></div></div>' +
       '<iframe src="' + src + '" title="Apostila ' + H(A.titulo || '') + '" loading="lazy" style="display:block;width:100%;max-width:100%;height:calc(100vh - 140px);min-height:560px;border:0;background:#f1f8f4"></iframe></section>';
   }
   function garantirApostila() {
-    var box = $id('subjectContent'), s = subjectData(), A = s && APOSTILAS[s.slug];
+    var box = $id('subjectContent'), s = subjectData(), A = s && ((UI.mode === 'practice' && APOSTILAS_PRATICA[s.slug]) || APOSTILAS[s.slug]);
     if (!box || !A || !(UI.tab === 'apostila' || (UI.tab === 'overview' && UI.mode === 'theory'))) return;
     var tipo = 'embutida'; /* visão geral de teoria e aba Resumo / Apostila: a apostila aparece embutida no app */
     var gal = box.querySelector('.sxMG'), atual = box.querySelector('[data-sx-apostila]');
+    if (atual && atual.getAttribute('data-sx-src') !== A.ler) { (atual.closest('.sxApost') || atual).remove(); atual = null; }
     if (atual && atual.getAttribute('data-sx-apostila') !== tipo) { (atual.closest('.sxApost') || atual).remove(); atual = null; }
     var bloco = atual ? (atual.closest('.sxApost') || atual) : null;
     if (!bloco) {
