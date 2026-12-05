@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:54:13Z",
+  "updatedAt": "2026-12-05T17:55:13Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -27,7 +27,7 @@
     },
     {
       "id": "n6ufOldVq64",
-      "title": "ESTRUCTURAS DE LA LÍNEA MEDIA DESDE UN CORTE SAGITAL",
+      "title": "MIDLINE STRUCTURES FROM A SAGITTAL SECTION",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=n6ufOldVq64",
@@ -107,7 +107,7 @@
     },
     {
       "id": "1Ubtg0UOzRg",
-      "title": "Tronco celiaco",
+      "title": "Celiac Trunk",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=1Ubtg0UOzRg",
@@ -157,7 +157,7 @@
     },
     {
       "id": "hSW-BgLeN8Y",
-      "title": "LARYNX",
+      "title": "LARINGE",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=hSW-BgLeN8Y",
@@ -217,7 +217,7 @@
     },
     {
       "id": "sr3oNjOQvXc",
-      "title": "PULMONARY HILUM",
+      "title": "HILIO PULMONAR",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=sr3oNjOQvXc",
@@ -227,7 +227,7 @@
     },
     {
       "id": "BllOA4xplp8",
-      "title": "BRAIN Part 2",
+      "title": "CEREBRO 2da Parte",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=BllOA4xplp8",
@@ -237,7 +237,7 @@
     },
     {
       "id": "p9Zw4gpdnoI",
-      "title": "BRAIN PART 1 - Lobes, Sulci and Gyri",
+      "title": "CEREBRO PARTE 1 - Lóbulos, Surcos y Circunvoluciones",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=p9Zw4gpdnoI",
@@ -267,7 +267,7 @@
     },
     {
       "id": "GAFw1clRXQw",
-      "title": "MÉDULA ESPINAL",
+      "title": "SPINAL CORD",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=GAFw1clRXQw",
@@ -277,7 +277,7 @@
     },
     {
       "id": "nM0xvmPRiD8",
-      "title": "BASAL NUCLEI",
+      "title": "NÚCLEOS BASALES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=nM0xvmPRiD8",
@@ -357,7 +357,7 @@
     },
     {
       "id": "rx0qaehAcNk",
-      "title": "TRONCO CELIACO",
+      "title": "CELIAC TRUNK",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=rx0qaehAcNk",
@@ -367,7 +367,7 @@
     },
     {
       "id": "vh4Lra7LbvQ",
-      "title": "VÍAS BILIARES EXTRAHEPATICAS",
+      "title": "EXTRAHEPATIC BILE DUCTS",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=vh4Lra7LbvQ",
@@ -377,7 +377,7 @@
     },
     {
       "id": "3fB4_gaPsFs",
-      "title": "ARTERIA MESENTERICA INFERIOR",
+      "title": "INFERIOR MESENTERIC ARTERY",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=3fB4_gaPsFs",
@@ -387,7 +387,7 @@
     },
     {
       "id": "yBaFEDZO4yY",
-      "title": "ARTERIA MESENTERICA SUPERIOR",
+      "title": "SUPERIOR MESENTERIC ARTERY",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=yBaFEDZO4yY",
@@ -397,7 +397,7 @@
     },
     {
       "id": "77rW_Z210nc",
-      "title": "VENA MESENTERICA SUPERIOR",
+      "title": "SUPERIOR MESENTERIC VEIN",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=77rW_Z210nc",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 41,
+      "newScan": 42,
       "total": 44
     },
     "anatomiaupe2188": {
