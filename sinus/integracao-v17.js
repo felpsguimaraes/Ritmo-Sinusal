@@ -576,8 +576,9 @@
     anatopato: { ler: '/aulas/lesion/apostila/', pdf: '/aulas/lesion/#/pdf', d3: '/aulas/lesion/#/3d', treino: '/aulas/lesion/#/treino', banco: '/aulas/lesion/#/provas/banco', hub: '/aulas/lesion/' },
     familia: { ler: '/aulas/apostila-familia/', pdf: '/aulas/apostila-familia/apostila-medicina-familia.pdf', titulo: 'Medicina de la Familia · Unidades III y IV',
       extra: 'Os exercícios desta apostila (122 questões com correção na hora) estão na aba Treino da matéria.' },
-    farmacologia: { ler: '/aulas/apostila-farmacologia/', pdf: '/aulas/apostila-farmacologia/apostila-farmacologia-p2.pdf', gabarito: '/aulas/apostila-farmacologia/exercicios-respondidos-p2.pdf', titulo: 'Farmacologia · P2 (Clases 6 a 9)',
-      extra: 'Os exercícios, os flashcards e os mapas desta apostila estão na aba Treino da matéria.' }
+    farmacologia: { ler: '/aulas/apostila-farmacologia-final/', titulo: 'Farmacología · Prova final',
+      outros: [{ t: 'Apostila da P2', href: '/aulas/apostila-farmacologia/' }],
+      extra: 'Esta apostila traz o treino da prova final dentro dela: múltipla escolha, completa, cita, simulado 10 + 3 + 2 e flashcards.' }
   };
   /* apostilas da parte prática (modo Prática da matéria) */
   var APOSTILAS_PRATICA = {
@@ -598,7 +599,7 @@
     return '<section class="glass" data-sx-apostila="embutida" data-sx-src="' + A.ler + '" style="padding:0;border-radius:18px;margin:0 0 14px;overflow:hidden;border:1.5px solid rgba(22,110,91,.28)">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid rgba(17,40,30,.08)">' +
       '<div><span class="eyebrow">Apostila SINUS' + (A.titulo ? ' · ' + H(A.titulo) : '') + '</span></div>' +
-      '<div class="heroActions" style="margin:0">' + (A.banco ? '<a class="btn sm" href="' + A.banco + '" target="_blank" rel="noopener">Banco de questões</a>' : '') + (A.hub ? '<a class="btn sm" href="' + A.hub + '" target="_blank" rel="noopener">Tudo da matéria ↗</a>' : '') + (A.pdf ? '<a class="btn sm" href="' + A.pdf + '" target="_blank" rel="noopener">PDF</a>' : '') + (A.gabarito ? '<a class="btn sm" href="' + A.gabarito + '" target="_blank" rel="noopener">Gabarito PDF</a>' : '') + '<a class="btn sm" href="' + A.ler + '" target="_blank" rel="noopener">Tela cheia ↗</a></div></div>' +
+      '<div class="heroActions" style="margin:0">' + (A.banco ? '<a class="btn sm" href="' + A.banco + '" target="_blank" rel="noopener">Banco de questões</a>' : '') + (A.hub ? '<a class="btn sm" href="' + A.hub + '" target="_blank" rel="noopener">Tudo da matéria ↗</a>' : '') + (A.pdf ? '<a class="btn sm" href="' + A.pdf + '" target="_blank" rel="noopener">PDF</a>' : '') + (A.gabarito ? '<a class="btn sm" href="' + A.gabarito + '" target="_blank" rel="noopener">Gabarito PDF</a>' : '') + (A.outros || []).map(function (o) { return '<a class="btn sm" href="' + o.href + '" target="_blank" rel="noopener">' + H(o.t) + '</a>'; }).join('') + '<a class="btn sm" href="' + A.ler + '" target="_blank" rel="noopener">Tela cheia ↗</a></div></div>' +
       '<iframe src="' + src + '" title="Apostila ' + H(A.titulo || '') + '" loading="lazy" style="display:block;width:100%;max-width:100%;height:calc(100vh - 140px);min-height:560px;border:0;background:#f1f8f4"></iframe></section>';
   }
   function garantirApostila() {
@@ -1022,6 +1023,9 @@
       '<div class="glass sxBlock"><span class="eyebrow">Anatomía Patológica I · Lesión celular</span><h3>Necrosis, apoptosis y acumulaciones</h3>' +
       '<p class="soft" style="font-size:12.5px;line-height:1.65">A teoria em português com os termos em espanhol, o que caiu em cada prova, exercícios e flashcards. Também em 3D, com as lâminas.</p>' +
       '<div class="heroActions"><a class="btn primary sm" href="/aulas/lesion/apostila/">Ler na tela</a><a class="btn sm" href="/aulas/lesion/#/pdf">Versão em PDF</a><a class="btn sm" href="/aulas/lesion/#/3d">Ver em 3D</a><a class="btn sm" href="/aulas/lesion/#/treino">Treino para prova</a></div></div>' +
+      '<div class="glass sxBlock"><span class="eyebrow">Farmacología I · Prova final</span><h3>Só o que cai: slides marcados com X e as últimas aulas inteiras</h3>' +
+      '<p class="soft" style="font-size:12.5px;line-height:1.65">Organogramas por aula, dicas dos áudios do professor e treino no formato da prova (10 múltipla escolha + 3 completa + 2 cita).</p>' +
+      '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-farmacologia-final/">Ler na tela</a></div></div>' +
       '<div class="glass sxBlock"><span class="eyebrow">Farmacología I · P2 (Clases 6 a 9)</span><h3>SNA, colinérgicos, adrenérgicos, AINEs, opioides e corticoides</h3>' +
       '<p class="soft" style="font-size:12.5px;line-height:1.65">Esquemas interativos, mapas mentais para completar, exercícios e flashcards, com os resumos manuscritos integrados.</p>' +
       '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-farmacologia/">Ler na tela</a></div></div>' +
