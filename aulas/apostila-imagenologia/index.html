@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apostila de imagenología · Prova final · SINUS</title>
+<meta name="description" content="Apostila SINUS de Imagenología · prova final: o que o Dr. Kevin Feijó disse no repaso que vai cobrar, com o material da P1 e da P2, simulado e flashcards.">
+<meta name="theme-color" content="#155B48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+/* ==========================================================
+   SINUS · identidade das apostilas (formato da apostila de anatopatologia)
+   Fundo aurora menta · cartões de vidro · abas em pílula · Inter
+   ========================================================== */
+:root{
+  --bg:#f1f8f4; --ink:#111; --ink2:#10352a; --mut:#5f6664; --line:#e3e8e5;
+  --acc:#176e5b; --acc2:#0c8059; --acc-d:#0c4a3b; --acc-soft:#eef5f2;
+  --warn:#8a5a00; --warn-soft:#fff3d6; --ok:#1e7d4f; --ok-soft:#e1f3e8; --bad:#a3261c; --bad-soft:#fbe6e3; --info:#2f5f8a; --info-soft:#e8f0f8;
+  --glass:#ffffff;
+  --f:"Inter","Manrope","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);letter-spacing:-.005em;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px;-webkit-font-smoothing:antialiased}
+body::before{display:none;content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 18%,rgba(56,174,139,.5),rgba(56,174,139,0) 70%),
+    radial-gradient(34vmax 34vmax at 88% 12%,rgba(22,110,91,.32),rgba(22,110,91,0) 70%),
+    radial-gradient(40vmax 40vmax at 78% 62%,rgba(95,209,176,.42),rgba(95,209,176,0) 70%),
+    radial-gradient(36vmax 36vmax at 18% 86%,rgba(22,93,76,.28),rgba(22,93,76,0) 70%),
+    radial-gradient(30vmax 30vmax at 55% 40%,rgba(207,238,227,.7),rgba(207,238,227,0) 70%);
+  filter:blur(18px) saturate(120%)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--f);margin:0;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;color:var(--ink)}
+p{margin:.5em 0}
+b,strong{font-weight:700;color:var(--ink)}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #e3e8e5;box-shadow:0 1px 2px rgba(17,40,30,.04),0 8px 24px -18px rgba(17,40,30,.18)}
+
+/* ---------- topo ---------- */
+.brandbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px}
+.brandbar img,.brandbar svg{height:38px;width:auto;display:block}
+.brandbar .rt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+header.top{padding:14px 0 6px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+header.top h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.1;margin-top:4px}
+.lede{color:var(--mut);margin:8px 0 0;font-size:18px;line-height:1.55}
+.progress{height:6px;background:#dceae2;border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a8d74,#176e5b);transition:width .3s}
+.mini{font-size:14px;color:var(--mut)}
+
+/* ---------- abas ---------- */
+nav.tabs{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;margin:18px 0 8px;padding:12px 0;background:rgba(241,248,244,.96);border-bottom:1px solid #dfece4;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:0 0 22px 22px}
+nav.tabs button{border-radius:999px;padding:9px 18px;font:500 16px var(--f);min-height:42px;background:#fff;border:1px solid #dfe5e2}
+nav.tabs button[aria-selected="true"]{background:rgba(22,110,91,.16);border-color:rgba(22,110,91,.25);color:var(--acc-d);font-weight:600}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:thin}
+.toc a{white-space:nowrap;text-decoration:none;border-radius:999px;padding:6px 13px;font-size:14px;background:#fff;border:1px solid #dfe5e2;color:var(--ink)}
+.toc a.done{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+
+/* ---------- grupos (módulos) ---------- */
+section.grupo{margin-top:28px}
+.grupo-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:6px}
+.grupo-h h2{font-size:clamp(24px,3.6vw,32px);font-weight:700}
+.grupo-h .mini{font-size:14px}
+.grupo-d{color:var(--mut);font-size:15px;margin:8px 0 0}
+
+/* ---------- capítulo (cartão) ---------- */
+.cap{border-radius:26px;padding:24px 26px 20px;margin:18px 0;scroll-margin-top:90px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #e3e8e5;box-shadow:0 1px 2px rgba(17,40,30,.04),0 8px 24px -18px rgba(17,40,30,.18)}
+.cap .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.cap .num{display:block;font-size:13px;letter-spacing:.06em;color:#165d4c;font-weight:600;text-transform:uppercase}
+.cap h3{font-size:22px;font-weight:700;margin-top:2px}
+.cap .meta{font-size:13px;color:var(--mut);margin:0 0 10px}
+.cap p{font-size:17px;line-height:1.6;color:#111}
+.cap .lead{font-size:17.5px}
+label.check{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mut);cursor:pointer;white-space:nowrap}
+label.check input{width:17px;height:17px;accent-color:var(--acc)}
+.cap.lido{border-color:rgba(30,125,79,.35)}
+h3.sub,.cap h4.sub{font-size:17px;font-weight:700;color:var(--acc);margin:16px 0 6px}
+ul.pl,ol.pl{margin:4px 0 8px;padding-left:22px}
+ul.pl li,ol.pl li{margin-bottom:3px}
+
+/* ---------- tabelas ---------- */
+.tw{overflow-x:auto;border-radius:16px;margin:10px 0 12px;background:#fff;border:1px solid #e3e8e5}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+table.t thead th{background:rgba(22,110,91,.1);color:var(--acc-d);text-align:left;font-weight:700;padding:10px 12px}
+table.t td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.t tr{break-inside:avoid}
+
+/* ---------- quadros (estilo «Em 3 linhas» / «Para memorizar») ---------- */
+.box{border-radius:20px;padding:13px 16px;margin:12px 0;background:#f4faf6;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #e3e8e5;box-shadow:none}
+.box .lb{display:block;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:4px}
+.box p{font-size:16px;margin:.2em 0}
+.box.warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.box.warn .lb{color:var(--warn)}
+.exp{margin:12px 0 14px;padding:2px 0 2px 14px;border-left:3px solid #9cc9b8}
+.exp p{font-size:15.5px;line-height:1.68;margin:.4em 0;color:#24332c;text-align:justify;hyphens:auto}
+/* ---------- texto da aula (edição completa) ---------- */
+.aula{margin:6px 0 16px;padding:14px 18px 8px;border-radius:18px;background:#fbfdfc;border:1px solid #e3ece7}
+.aula-h{font:800 11.5px/1.2 var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.aula-h.esq{margin:18px 0 6px;padding-top:12px;border-top:2px dashed #d6e4dc}
+.aula p{font-size:15.5px;line-height:1.65}
+.aula .lead{font-size:16.5px}
+/* ---------- esquemas das 7 folhas manuscritas ---------- */
+.vdx{--g9:#1c3a2f;--g7:#2a7a52;--mint:#e8f3ec;--mint2:#f3f9f5;--line:#d6e4dc;--mut:#6b7770;--blue:#3d6f8c;--purp:#6d5a9a;--brown:#9a6f3a;--bad:#a6442f}
+.vdx.folha{margin-top:18px}
+.vd-subblock{border-top:2px dashed var(--line);padding-top:14px}
+.vd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.vd-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;break-inside:avoid}
+.vd-card.g{border-top:4px solid var(--g7);background:linear-gradient(180deg,var(--mint2) 0%,#fff 45%)}
+.vd-card.b{border-top:4px solid var(--blue);background:linear-gradient(180deg,#f1f6f9 0%,#fff 45%)}
+.vd-card.p{border-top:4px solid var(--purp);background:linear-gradient(180deg,#f5f3fa 0%,#fff 45%)}
+.vd-card.w{border-top:4px solid var(--brown);background:linear-gradient(180deg,#fbf7f0 0%,#fff 45%)}
+.vd-card.r{border-top:4px solid var(--bad);background:linear-gradient(180deg,#fbeeea 0%,#fff 45%)}
+.vd-badge{display:inline-flex;font:800 10.5px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:8px}
+.vd-badge.g{background:var(--mint);color:var(--g9)}.vd-badge.b{background:#dcebf2;color:#234b61}.vd-badge.p{background:#e6e0f2;color:#46366b}.vd-badge.w{background:#f5e8d3;color:#6e4b1f}.vd-badge.r{background:#f9d8d0;color:#7a1f12}
+.vd-title{font:800 15px/1.25 var(--f);color:var(--g9);margin-bottom:6px}
+.vd-sub{font:600 12.5px/1.4 var(--f);color:var(--mut);margin-bottom:8px}
+.vd-list{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.vd-list li{margin-bottom:4px}
+.vd-card p{font-size:14px!important;line-height:1.55}
+.vd-pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vd-pill{font:700 12px/1.25 var(--f);padding:5px 9px;border-radius:7px;background:var(--mint);color:var(--g9);border:1px solid var(--line)}
+.vd-pill.err{background:#ffd6cf;color:#7a1f12;border-color:#f0b5aa}.vd-pill.warn{background:#fff0a6;color:#5c4500;border-color:#e6cf65}
+.vd-flow{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.vd-step{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;break-inside:avoid}
+.vd-step .num{width:34px;height:34px;border-radius:50%;background:var(--g7);color:#fff;font:800 14px var(--f);display:grid;place-items:center}
+.vd-step .enz{font:700 11.5px var(--f);padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--g9);border:1px solid var(--line)}
+.vd-arrow{text-align:center;color:var(--g7);font:800 14px var(--f);line-height:1;margin:-2px 0}
+.vd-brace-table{width:100%;border-collapse:separate;border-spacing:0 8px;margin:10px 0}
+.vd-brace-table td{vertical-align:middle;padding:10px 12px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.vd-brace-table td:first-child{border-left:4px solid var(--g7);border-radius:10px 0 0 10px;font-weight:800;color:var(--g9);width:24%;background:var(--mint2)}
+.vd-brace-table td.b-col{border-left-color:var(--blue);background:#f1f6f9}.vd-brace-table td.p-col{border-left-color:var(--purp);background:#f5f3fa}
+.vd-brace-table td.w-col{border-left-color:var(--brown);background:#fbf7f0}.vd-brace-table td.r-col{border-left-color:var(--bad);background:#fbeeea}.vd-brace-table td.g-col{border-left-color:var(--g7);background:var(--mint2)}
+.vd-brace-table td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.vd-brace-table tr{break-inside:avoid}
+.vd-svg-box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin:12px 0;overflow-x:auto;break-inside:avoid}
+.vd-svg-box svg{width:100%;height:auto;display:block;min-width:660px}
+.vd-svg-box svg text{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;letter-spacing:-.015em}
+.vdx .eyebrow{display:block;font:700 11px/1.2 var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--g7);margin-bottom:6px}
+.vdx h3.sub{margin-top:2px}
+@media (max-width:640px){.vd-step{grid-template-columns:34px 1fr}.vd-step .enz{grid-column:2;justify-self:start}.vd-brace-table td{display:block;width:auto!important;border-radius:10px!important;border:1px solid var(--line)!important}.vd-brace-table td:first-child{border-left:4px solid var(--g7)!important}}
+.box.es{background:var(--info-soft);border-left:4px solid var(--info)}
+.box.es .lb{color:var(--info)}
+
+/* ---------- marca-texto SINUS ---------- */
+mark{color:#111;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+mark.my{background:linear-gradient(transparent 18%,#ffe45c 18%,#ffe45c 92%,transparent 92%);padding:0 2px;border-radius:2px}
+mark.mr{background:rgba(214,40,70,.16);padding:1px 4px;border-radius:4px;border-bottom:2px solid #d62846;font-weight:600}
+mark.mr b{color:#111}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut)}
+.howto{border-radius:20px;padding:12px 16px;margin:4px 0 10px}
+
+/* ---------- esquemas: fluxograma, árvore, comparação ---------- */
+.c1{--c:#176e5b;--cb:#eef6f2}.c2{--c:#2f5f8a;--cb:#edf3f9}.c3{--c:#6d5a9a;--cb:#f4f1fa}.c4{--c:#9a6f3a;--cb:#fbf6ee}.c5{--c:#b03a2e;--cb:#fdf0ee}
+.flow{--c:#176e5b;--cb:#eef6f2;display:flex;flex-wrap:wrap;gap:12px 30px;margin:12px 0 14px;align-items:flex-start}
+.flow .st{position:relative;flex:1 1 120px;min-width:118px;max-width:240px;background:var(--cb);border:1.5px solid var(--c);border-radius:14px;padding:10px 12px;text-align:left}
+.flow .st+.st:before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);color:#8a958f;font:700 18px/1 var(--f)}
+.st>b,.br>b{display:block;font:700 14.5px/1.25 var(--f);color:var(--c)}
+.st small,.br span{display:block;font-size:13px;line-height:1.4;color:#1c2b24;margin-top:3px}
+.dt{display:none;font-size:13px;line-height:1.45;color:#1c2b24;margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--c)}
+.cap .dt,.dt{font-size:13px;line-height:1.45;color:#1c2b24}
+.has{cursor:pointer;padding-right:28px!important}
+.has:after{content:"+";position:absolute;right:9px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--c);color:#fff;font:800 13px/17px var(--f);text-align:center}
+.has.open .dt{display:block}
+.has.open:after{content:"–"}
+.has:hover{box-shadow:0 6px 16px -8px rgba(17,40,30,.35)}
+.tree{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:0 30px;align-items:center;margin:12px 0 14px}
+.tree .root{background:linear-gradient(160deg,#2a8d74,#176e5b);color:#fff;border-radius:16px;padding:13px 14px;font:700 15px/1.3 var(--f);text-align:center;box-shadow:0 12px 24px -16px rgba(17,40,30,.6)}
+.tree .root small{display:block;font-weight:500;font-size:12px;opacity:.92;margin-top:3px}
+.tree .brs{display:grid;gap:8px;border-left:2px solid rgba(22,110,91,.25);padding-left:18px}
+.tree .br{position:relative;background:var(--cb,#eef6f2);border-left:4px solid var(--c,#176e5b);border-radius:0 12px 12px 0;padding:9px 12px}
+.tree .br:before{content:"";position:absolute;left:-24px;top:50%;width:20px;height:2px;background:rgba(22,110,91,.25)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 14px}
+.cmp .cd{border:1.5px solid var(--c,#176e5b);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.85)}
+.cmp .cd h4{background:var(--c,#176e5b);color:#fff;font:700 14px var(--f);padding:8px 13px;margin:0}
+.cmp .cd ul{margin:0;padding:9px 13px 10px 28px;font-size:14px;line-height:1.45}
+.cmp .cd li{margin-bottom:2px}
+
+/* ---------- mapa mental dentro do capítulo ---------- */
+details.mmdet{margin-top:14px;border-radius:20px;background:var(--acc-soft);border:1px solid rgba(22,110,91,.18);padding:4px 14px}
+details.mmdet summary{cursor:pointer;font-weight:700;color:var(--acc-d);padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.mmdet summary::-webkit-details-marker{display:none}
+details.mmdet summary:after{content:"Abrir";font-size:13px;font-weight:600;color:var(--acc);background:#fff;border-radius:999px;padding:3px 11px}
+details.mmdet[open] summary:after{content:"Fechar"}
+.mmwrap{margin:4px 0 10px;background:#fff;border-radius:16px;padding:12px 8px 6px}
+.mmhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 8px 6px;flex-wrap:wrap}
+.mmhead .k{font:700 12px var(--f);letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
+.mmtools{display:flex;gap:6px;flex-wrap:wrap}
+.mmtools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 12.5px var(--f)}
+.mmtools button:hover{background:var(--acc-soft)}
+.mm svg{display:block;width:100%;height:auto}
+.mm .leaf{cursor:pointer}
+.mm .leaf:hover rect{stroke:var(--acc)}
+.mm .hidden rect{fill:#fff;stroke:var(--acc);stroke-dasharray:4 3}
+.mm .hidden text{fill:var(--mut);font-style:italic}
+.mmlegend{font-size:13.5px;color:var(--mut);margin:0 0 8px}
+
+/* ---------- exercícios ---------- */
+.qbox{border-radius:20px;padding:16px 18px;margin:0 0 12px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #e3e8e5;box-shadow:none;break-inside:avoid}
+.qbox .qn{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.qbox .qn em{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:3px 10px}
+.qbox .qt{font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.45}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid rgba(17,40,30,.12);background:rgba(255,255,255,.85);border-radius:14px;padding:10px 13px;font:500 15.5px/1.45 var(--f)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .L{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.ok .L{background:var(--ok);color:#fff}
+.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.opt.no .L{background:var(--bad);color:#fff}
+.fb{display:none;margin-top:10px;border-radius:12px;padding:10px 13px;font-size:15px}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}
+.rv .ans{display:none;margin-top:10px;background:var(--acc-soft);border-radius:12px;padding:10px 13px;font-size:15.5px}
+.rv .ans.show{display:block}
+.btn{border-radius:999px;border:1px solid transparent;background:linear-gradient(160deg,#2a8d74,#176e5b);color:#fff;padding:8px 16px;font:600 14px var(--f);min-height:40px}
+.btn.ghost{background:rgba(255,255,255,.85);color:var(--acc-d);border-color:rgba(22,110,91,.25)}
+.score{display:flex;gap:0;flex-wrap:wrap;align-items:center;border-radius:20px;padding:14px 18px;margin:12px 0 14px;background:#f6f8f7;border:1px solid #e3e8e5}
+.score .s{padding:0 18px;border-left:1px solid var(--line);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.score .s:first-child{padding-left:0;border-left:0}
+.score .s b{display:block;font-size:26px;letter-spacing:-.02em;color:#111;text-transform:none}
+.score .btn{margin-left:auto}
+.gab{font-size:14px}
+
+/* ---------- flashcards ---------- */
+.deck{margin:12px 0 24px}
+.dk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dk-stats{font-size:14px;color:var(--mut)}
+.card3{perspective:1100px;height:240px;margin:0 auto;max-width:680px;cursor:pointer}
+.card3 .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card3.flip .in{transform:rotateY(180deg)}
+.card3 .f,.card3 .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;border:1px solid #e3e8e5;box-shadow:0 10px 28px -18px rgba(17,40,30,.3)}
+.card3 .f{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.card3 .b{background:linear-gradient(160deg,#e9f6ef,#d9efe4);transform:rotateY(180deg)}
+.card3 .lbl{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.card3 .txt{font:700 20px/1.35 var(--f);color:#111}
+.card3 .b .txt{font:500 16.5px/1.5 var(--f)}
+.dk-ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dk-ctl .btn.bad{background:#fff;color:var(--bad);border-color:var(--bad)}
+.fl-list{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.fl-list th{text-align:left;padding:8px 10px;background:rgba(22,110,91,.1)}
+.fl-list td{border-top:1px solid var(--line);padding:7px 10px;vertical-align:top}
+.pdf-only{display:none}
+
+/* ---------- rodapé ---------- */
+footer.pe{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:36px 0 0;padding-top:18px;border-top:1px solid rgba(17,40,30,.12);font-size:13.5px;color:var(--mut)}
+footer.pe svg{height:28px;width:auto}
+
+/* ---------- celular ---------- */
+@media (max-width:640px){
+  body{font-size:16px}
+  .cap{padding:18px 16px 16px;border-radius:22px}
+  .cap h3{font-size:20px}
+  .cap p{font-size:16px}
+  nav.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav.tabs button{flex:none}
+  nav.tabs button{padding:8px 13px;font-size:15px}
+  .flow{flex-direction:column;align-items:stretch;gap:22px}
+  .flow .st{flex:none;max-width:none}
+  .flow .st+.st:before{content:"↓";left:50%;top:-20px;transform:translateX(-50%)}
+  .tree{grid-template-columns:1fr;gap:10px}
+  .mm{overflow-x:auto}.mm svg{min-width:680px}
+  .mmlegend:after{content:" Arraste para ver tudo."}
+  .score .s{padding:0 12px}
+}
+
+/* ---------- impressão ---------- */
+@media print{
+  body::before,nav.tabs,.toc,.mmtools,.dk-ctl,.dk-top .btn,.score .btn,.rv .btn,label.check{display:none!important}
+  body{background:#fff;padding:0}
+  [data-pane]{display:block!important}
+  .cap,.box,.qbox,.score{box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid #dde5e0!important}
+  .dt,.rv .ans{display:block!important}
+  .has:after{display:none}
+  details.mmdet>*{display:block}
+  .card3{display:none}.pdf-only{display:block}.fl-list{display:table}
+  .cap,.flow,.tree,.cmp,.box,.qbox{break-inside:avoid}
+}
+@page{size:A4;margin:16mm 14mm}
+
+/* ---------- modo embutido no app SINUS (?embed=1) ---------- */
+body.embed{padding:0 12px 24px}
+body.embed .brandbar,body.embed footer.pe{display:none}
+body.embed header.top{padding-top:8px}
+body.embed header.top h1{font-size:clamp(24px,4vw,34px)}
+body.embed .lede{font-size:15.5px}
+.cap{overflow-wrap:break-word}
+
+/* celular: a tabela mantém o formato do computador; colunas com largura mínima e o quadro desliza para o lado */
+@media (max-width:640px){
+  .tw{-webkit-overflow-scrolling:touch}
+  table.t th,table.t td{min-width:132px;overflow-wrap:normal;word-break:normal;hyphens:manual}
+}
+
+
+
+/* ---------- Imagenología · imagens de fundo ---------- */
+body::before{display:block;background:url(img/bn-p2.jpg) center/cover no-repeat;opacity:.045;filter:grayscale(1) blur(2px)}
+.hero,.banner{position:relative;isolation:isolate;border-radius:26px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:#0c2e26 var(--img) center/cover no-repeat}
+.hero{min-height:190px;margin:14px 0 6px;padding:22px 24px}
+.banner{min-height:150px;margin:30px 0 4px;padding:20px 24px;scroll-margin-top:90px}
+.hero::before,.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,34,27,.93) 0%,rgba(12,74,59,.74) 52%,rgba(23,110,91,.18) 100%)}
+.hero h2,.banner h2{color:#fff;font-size:clamp(23px,3.6vw,32px);font-weight:700;line-height:1.15;margin:2px 0 4px}
+.eyebrow{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9e3cf;font-weight:700}
+.hero p,.banner .mini{color:#d5ece3;margin:0}
+.chips{margin-top:10px}
+.chips span{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font-size:13px;margin:4px 6px 0 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;letter-spacing:.04em;vertical-align:2px;line-height:1.3}
+.tag.rf{background:var(--bad);color:#fff}.tag.p1{background:var(--info);color:#fff}.tag.p2{background:#6d5a9a;color:#fff}.tag.low{background:#e9eeeb;color:var(--mut)}
+.src{display:inline-block;font-size:11.5px;font-weight:600;color:var(--acc-d);background:var(--acc-soft);border:1px solid rgba(22,110,91,.18);border-radius:6px;padding:0 6px;margin-left:3px;white-space:nowrap;vertical-align:1px;line-height:1.5}
+.es{font-style:italic;font-weight:600;color:var(--info)}
+.quote{font-style:italic;color:#33433c;border-left:3px solid #9cc9b8;padding-left:12px;margin:10px 0;font-size:16px}
+.cap li{font-size:16.5px;line-height:1.55}
+.box ul.pl{margin:2px 0}
+figure.fig{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;break-inside:avoid}
+figure.fig img,figure.fig svg{display:block;width:100%;height:auto;border-radius:12px}
+figure.fig img{background:#000}
+figure.fig.narrow{max-width:360px}
+figcaption{font-size:13.5px;color:var(--mut);padding:6px 4px 2px;line-height:1.4}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g2>.box,.g2>.tw,.g2>figure,.g3>figure{margin:0}
+@media (max-width:640px){.g2,.g3{grid-template-columns:1fr}.hero{min-height:160px;padding:18px}.banner{min-height:130px;padding:16px 18px}}
+details.dd{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:10px 14px;margin:10px 0;background:#fbfdfc}
+details.dd summary{cursor:pointer;font-weight:700;color:var(--acc-d)}
+details.caso{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;background:#fff;break-inside:avoid}
+details.caso summary{cursor:pointer;list-style:none;font-size:15.5px;line-height:1.5}
+details.caso summary::-webkit-details-marker{display:none}
+details.caso summary:after{content:"Ver resposta ›";display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--acc)}
+details.caso[open] summary:after{content:"Esconder resposta"}
+details.caso.img summary img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:#000;margin-bottom:8px}
+.ans{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--ok-soft);font-size:15.5px}
+.esswrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#essBtn[aria-pressed="true"]{background:linear-gradient(160deg,#2a8d74,#176e5b);color:#fff;border-color:transparent}
+body.ess .det{display:none!important}
+[data-pane="exame"] .deck{margin-bottom:8px}
+@media (max-width:640px){nav.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto}nav.tabs button{padding:8px 12px;font-size:14.5px;flex:none}}
+@media print{.hero,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}details.caso .ans,details.dd>*{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="SINUS"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9a6c"/><stop offset="1" stop-color="#155B48"/></linearGradient></defs><rect x="2" y="4" width="56" height="56" rx="14" fill="url(#sg)"/><path d="M9.0 33.0 L14.9 33.0 C16.1 33.0 16.6 26.9 18.7 26.9 L20.8 26.9 L21.2 33.0 L22.4 33.0 L24.5 33.0 L25.4 35.8 L26.2 35.8 L28.3 15.4 L30.4 46.0 L31.7 33.0 L33.8 33.0 C35.5 33.0 36.3 24.2 39.2 24.2 L42.2 24.2 L43.0 33.0 L44.7 33.0 L51.0 33.0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.595703125 50.5947265625C103.2333984375 50.5947265625 109.435546875 46.4033203125 109.435546875 39.8896484375C109.435546875 35.3017578125 106.4052734375 32.5263671875 100.1181640625 31.3369140625L94.0576171875 30.2041015625C91.3388671875 29.666015625 90.4892578125 28.6748046875 90.4892578125 27.400390625C90.4892578125 25.7861328125 92.3583984375 24.73828125 94.7373046875 24.73828125C97.3994140625 24.73828125 99.2119140625 25.984375 99.806640625 28.1083984375L108.529296875 26.720703125C107.4248046875 21.283203125 102.4970703125 17.94140625 94.5673828125 17.94140625C86.0712890625 17.94140625 80.6337890625 21.6796875 80.6337890625 27.9951171875C80.6337890625 32.837890625 83.7490234375 35.9248046875 90.0078125 37.1142578125L95.5302734375 38.1904296875C98.1640625 38.728515625 99.41015625 39.5498046875 99.41015625 41.0224609375C99.41015625 42.63671875 97.7392578125 43.65625 94.9638671875 43.65625C91.59375 43.65625 89.8095703125 42.240234375 89.0166015625 39.4931640625L79.8408203125 40.9375C80.9453125 46.998046875 86.49609375 50.5947265625 94.595703125 50.5947265625Z M111.8948828125 50.0H121.778671875V18.337890625H111.8948828125ZM116.8226171875 14.6279296875C119.6546484375 14.6279296875 121.94859375 12.50390625 121.94859375 9.8701171875C121.94859375 7.236328125 119.6546484375 5.1123046875 116.8226171875 5.1123046875C114.01890625 5.1123046875 111.7249609375 7.236328125 111.7249609375 9.8701171875C111.7249609375 12.50390625 114.01890625 14.6279296875 116.8226171875 14.6279296875Z M135.594453125 31.931640625C135.594453125 28.25 137.7751171875 26.0693359375 141.0036328125 26.0693359375C144.2321484375 26.0693359375 146.1579296875 28.193359375 146.1579296875 31.76171875V50.0H156.04171875V29.8359375C156.04171875 22.6708984375 151.7087109375 17.94140625 145.0817578125 17.94140625C139.95578125 17.94140625 136.840546875 20.7734375 135.1696484375 25.1630859375L134.9997265625 18.337890625H125.7106640625V50.0H135.594453125Z M170.93367187500002 50.396484375C176.03132812500002 50.396484375 179.14656250000002 47.564453125 180.84578125000002 43.146484375L180.98738281250002 50.0H190.27644531250002V18.337890625H180.39265625000002V36.40625C180.39265625000002 40.087890625 178.21199218750002 42.2685546875 174.98347656250002 42.2685546875C171.75496093750002 42.2685546875 169.82917968750002 40.14453125 169.82917968750002 36.576171875V18.337890625H159.94539062500002V38.501953125C159.94539062500002 45.6669921875 164.27839843750002 50.396484375 170.93367187500002 50.396484375Z M207.518984375 50.5947265625C216.1566796875 50.5947265625 222.358828125 46.4033203125 222.358828125 39.8896484375C222.358828125 35.3017578125 219.3285546875 32.5263671875 213.0414453125 31.3369140625L206.9808984375 30.2041015625C204.2621484375 29.666015625 203.4125390625 28.6748046875 203.4125390625 27.400390625C203.4125390625 25.7861328125 205.2816796875 24.73828125 207.6605859375 24.73828125C210.3226953125 24.73828125 212.1351953125 25.984375 212.729921875 28.1083984375L221.452578125 26.720703125C220.3480859375 21.283203125 215.4203515625 17.94140625 207.4906640625 17.94140625C198.9945703125 17.94140625 193.5570703125 21.6796875 193.5570703125 27.9951171875C193.5570703125 32.837890625 196.6723046875 35.9248046875 202.93109375 37.1142578125L208.4535546875 38.1904296875C211.08734375 38.728515625 212.3334375 39.5498046875 212.3334375 41.0224609375C212.3334375 42.63671875 210.6625390625 43.65625 207.8871484375 43.65625C204.51703125 43.65625 202.7328515625 42.240234375 201.9398828125 39.4931640625L192.7641015625 40.9375C193.86859375 46.998046875 199.419375 50.5947265625 207.518984375 50.5947265625Z" fill="#10352a"/><circle cx="230.6" cy="46" r="5.6" fill="#0e8a5f"/></svg><a class="rt" href="/" style="text-decoration:none">← Voltar ao Sinus</a></div>
+<header class="top">
+<div class="kicker">Imagenología · UCP · Prova final · <span style="color:#10352a">FELPS ©</span></div>
+<h1>Apostila de imagenología</h1>
+<p class="lede">Só o que o Dr. Kevin Feijó disse no repaso que vai cobrar, com o material da P1 (RX de tórax e abdome) e da P2 (TC de crânio, HSA e AVC). Português com os termos em espanhol, como saem na prova.</p>
+<div class="hero" style="--img:url(img/bn-hero.jpg)"><div><span class="eyebrow">Repaso final · 30/11/2026</span><h2>Menos de 40 questões, quase todas fechadas</h2><p>6 iguais às da P1 e P2 · 2 imagens (RX e TC) · eco e RM só em caso clínico</p>
+<div class="chips"><span>12 capítulos</span><span>43 questões</span><span>34 flashcards</span></div></div></div>
+<div class="progress"><i id="progbar"></i></div>
+<div class="mini" id="progtxt">Capítulos lidos: 0 de 12</div>
+</header>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="apostila" aria-selected="true">Apostila</button>
+<button role="tab" data-tab="simulado" aria-selected="false">Simulado</button>
+<button role="tab" data-tab="exame" aria-selected="false">Exames</button>
+<button role="tab" data-tab="entra" aria-selected="false">Entra×Sai</button>
+</nav>
+<main>
+<div data-pane="apostila">
+<div class="howto glass"><div class="legend"><span><mark class="my">amarelo</mark> cai na prova</span><span><mark class="mr">vermelho</mark> pegadinha / erro clássico</span><span><span class="tag rf">REPASO</span> falado no repaso final</span><span><span class="tag p1">P1</span><span class="tag p2">P2</span> parciais</span><span><span class="src">mm:ss</span> minuto do áudio 30-11</span></div>
+<div class="esswrap"><button type="button" class="btn ghost" id="essBtn" aria-pressed="false">⚡ Só o essencial</button><span class="mini">Esconde os detalhes de apoio e deixa só o que ele destacou.</span></div></div>
+<nav class="toc" aria-label="Capítulos"><a href="#cap01" data-toc="01">01. Como vai ser a prova</a><a href="#cap02" data-toc="02">02. Qual exame pedir</a><a href="#cap03" data-toc="03">03. RX, TC, eco e RM</a><a href="#cap04" data-toc="04">04. Tórax</a><a href="#cap05" data-toc="05">05. Esôfago e abdome</a><a href="#cap06" data-toc="06">06. Casos da P1</a><a href="#cap07" data-toc="07">07. TC de crânio</a><a href="#cap08" data-toc="08">08. HSA e HIC</a><a href="#cap09" data-toc="09">09. AVC</a><a href="#cap10" data-toc="10">10. Questão de imagem</a><a href="#cap11" data-toc="11">11. V/F e pareie</a><a href="#cap12" data-toc="12">12. Pegadinhas</a></nav>
+
+<!-- ============ GRUPO 1 ============ -->
+<section class="grupo" id="mod1">
+<div class="banner" style="--img:url(img/bn-exames.jpg)"><div><span class="eyebrow">Repaso final · 30/11</span><h2>A prova e os exames</h2><span class="mini">3 capítulos · o que ele prometeu e a tabela que mais vale</span></div></div>
+
+<article class="cap" id="cap01" data-cap="01"><div class="head"><div><span class="num">01 · A prova e os exames</span><h3>Como vai ser a prova</h3></div><label class="check"><input type="checkbox" data-lido="01"> Já estudei</label></div>
+<div class="box warn"><span class="lb">O que ele prometeu no repaso</span>
+<ul class="pl">
+<li><b>Menos de 40 questões</b>, a prova <mark class="my">o máximo fechada possível</mark>: V ou F com justificativa curta, "pareie" e múltipla escolha. <span class="src">00:00</span></li>
+<li><mark class="my"><b>6 questões iguais às da P1 e da P2</b></mark>, misturadas. Por isso o capítulo <a href="#cap11">V/F e pareie</a> vale ouro. <span class="src">10:45</span></li>
+<li><b>Só 2 imagens</b>, projetadas e impressas: <b>provavelmente 1 RX e 1 TC</b>. Eco e RM não entram nas imagens. <span class="src">05:02</span></li>
+<li><b>Eco e RM só aparecem em caso clínico</b>: trauma → <b>Eco-FAST</b>; abdome agudo → <b>ecografia</b>; tendão, ligamento ou nervo → <b>ressonância</b>. <span class="src">00:48</span></li>
+</ul></div>
+<p class="quote">"Seis questões eu prometo igual, mais que isso não garanto — misturado P1 e P2." <span class="src">10:45</span></p>
+<p class="quote det">"Agora, se eu for cobrar eco ou ressonância, vai ser só isso aqui. Como eu passei, tá? Vai ter que ter no caso clínico se eu quiser RM, tá?" <span class="src">00:00</span></p>
+</article>
+
+<article class="cap" id="cap02" data-cap="02"><div class="head"><div><span class="num">02 · A prova e os exames</span><h3>Qual exame pedir? A tabela que mais vale</h3></div><label class="check"><input type="checkbox" data-lido="02"> Já estudei</label></div>
+<p class="lead">Quase todo caso clínico da final termina em "qual o exame de imagem inicial?". Decore a coluna do meio. Para treinar, use a aba <b>Qual exame?</b>.</p>
+<div class="tw"><table class="t"><thead><tr><th>Situação no caso</th><th>Exame</th><th>Diagnóstico / detalhe</th></tr></thead><tbody>
+<tr><td>Lesão de <b>tendão, ligamento ou nervo</b>: formigamento, queimação, dor neuropática</td><td><mark class="my"><b>Ressonância magnética</b></mark></td><td>Ciatalgia, hérnia de disco, <b>túnel do carpo</b> (n. mediano), ruptura do lig. acromioclavicular (<span class="es">sinal da tecla de piano</span>). TC vê mal; eco e RX não veem. <span class="src">00:48–08:03</span></td></tr>
+<tr><td>Dor ou rebote em <b>HCD à inspiração</b> (Murphy)</td><td><mark class="my"><b>Ecografia</b></mark></td><td>Colecistite (se tem cálculo, só se sabe no exame). <span class="src">03:31</span></td></tr>
+<tr><td><b>Dor à descompressão brusca em FID</b> (Blumberg) ou dor em FID ao comprimir FIE (Rovsing)</td><td><b>Ecografia de urgência</b></td><td>Apendicite (Blumberg é o clássico). <span class="src">04:20</span></td></tr>
+<tr><td><b>Punho-percussão renal +</b> (Giordano)</td><td><b>Ecografia</b></td><td>Indicação direta de eco. <span class="src">05:02</span></td></tr>
+<tr><td>Paciente <b>vítima de trauma</b></td><td><mark class="my"><b>Eco-FAST</b></mark></td><td>Exclusiva do trauma. Busca líquido em 4 espaços: <b>pericárdico, Morrison (hepático), esplênico e cavidade pélvica</b>. <span class="src">08:35</span></td></tr>
+<tr><td>Trauma (moto sem capacete) <b>+ alteração neurológica</b></td><td><b>Eco-FAST → TC de crânio</b></td><td>FAST primeiro porque é trauma; logo depois TC de crânio (hematoma/TCE). <span class="src">09:36</span></td></tr>
+<tr><td>Coledocolitíase</td><td><mark class="my"><b>CPRE</b></mark></td><td>É <b>diagnóstico e tratamento</b> ao mesmo tempo. <span class="src">05:33</span></td></tr>
+<tr><td>Dor <b>transfixante</b> anteroposterior, em <b>faixa / hemicinturão</b></td><td>(pancreatite)</td><td>"Pancreatite até que se prove o contrário". Após ceia copiosa e gordurosa → causa nº 1 = <b>cálculo impactado no colédoco</b> → CPRE. <span class="src">05:33</span></td></tr>
+<tr><td>Disfagia progressiva sólidos → líquidos + perda de peso</td><td><b>RX baritada</b> (contraste de bário)</td><td>Acalasia: <span class="es">pico de pájaro / cola de ratón</span>. <mark class="mr">Padrão-ouro = manometria esofágica</mark>. <span class="src">10:45</span></td></tr>
+<tr><td>Edema agudo de pulmão</td><td><b>RX simples de tórax</b></td><td><span class="es">Ala de mariposa</span>. A causa cardíaca (valvopatia) se vê no <b>ecocardiograma</b>. <span class="src">12:43</span></td></tr>
+<tr><td>Pneumonia, derrame pleural, DPOC</td><td><b>RX simples de tórax</b></td><td>Derrame: nível hídrico, <span class="es">menisco de Damoiseau</span>, apagamento do seio costofrênico. <span class="src">28:22 · 30:54</span></td></tr>
+<tr><td>Dor abdominal "em punhalada", abdome em tábua</td><td><b>RX de tórax de pé</b></td><td>Pneumoperitônio (ar sob o diafragma). <span class="src">23:26</span></td></tr>
+<tr><td>Vômitos, distensão, sem eliminar gases</td><td><b>RX simples de abdome</b></td><td>Delgado: <span class="es">escalera / pila de monedas</span>. Cólon: <span class="es">grano de café</span>. <span class="src">16:39</span></td></tr>
+<tr><td>IC com FEVE e FEVD baixas (mista)</td><td><b>Ecocardiograma (+ ECG) e RX de tórax</b></td><td>RX porque há comprometimento esquerdo / suspeita de edema de pulmão. <span class="src">18:05</span></td></tr>
+<tr><td>Suspeita de <b>AVC, HSA, hematoma, TCE</b></td><td><mark class="my"><b>TC de crânio SIMPLES</b></mark></td><td>Para todos, sem contraste. Padrão-ouro vascular = <b>angiografia</b>, mas não é o inicial. <span class="src">46:49 · RP2</span></td></tr>
+<tr><td>Suspeita de HSA <b>sem tomógrafo</b></td><td><b>Punção lombar</b></td><td>Entre <b>L3–L4 ou L4–L5</b> (sempre abaixo de L2). LCR alaranjado/avermelhado = sangue. <span class="src">39:56</span></td></tr>
+</tbody></table></div>
+<div class="box"><span class="lb">Duas frases dele para gravar</span>
+<p>"<b>Sinal de Murphy é só ecografia. Eco-FAST é só quando o paciente é vítima de trauma.</b>" <span class="src">28:22</span></p>
+<p>"Se eu mencionar ligamento, tendão ou nervo, <b>vai ser ressonância como resposta</b>", independente da localização. <span class="src">00:48</span></p></div>
+</article>
+
+<article class="cap" id="cap03" data-cap="03"><div class="head"><div><span class="num">03 · A prova e os exames</span><h3>RX, TC, eco e RM: o básico que vira V/F</h3></div><label class="check"><input type="checkbox" data-lido="03"> Já estudei</label></div>
+<div class="tw"><table class="t"><thead><tr><th>Método</th><th>Radiação ionizante?</th><th>O que mede</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td><b>RX</b></td><td>Sim</td><td>Densidade</td><td><b>Ar = radiolúcido (preto)</b>; osso/metal = radiopaco (branco)</td></tr>
+<tr><td><b>TC</b></td><td>Sim</td><td>Densidade (unidades Hounsfield)</td><td>Sangue agudo = <b>hiperdenso (branco)</b>; LCR = preto</td></tr>
+<tr><td><b>Ecografia</b></td><td><mark class="my"><b>Não</b></mark></td><td>Ecos (ultrassom)</td><td>Não atravessa osso → não serve para crânio</td></tr>
+<tr><td><b>RM</b></td><td><mark class="my"><b>Não</b></mark></td><td>Intensidade de sinal (hiper/iso/hipointenso)</td><td>Única restrição: <b>material ferromagnético</b>. Placa de <b>titânio</b> não é ferromagnética → pode, avisando a equipe.</td></tr>
+</tbody></table></div>
+<p class="quote">"Ultrassonografia e ressonância expõem à radiação? Não! Única observação na RM é não portar material ferromagnético." <span class="src">21:45</span></p>
+<p class="mini">Ponderações da RM (T1, T2, FLAIR) ficaram de fora: na final a RM só entra como indicação em caso clínico, e no repaso da P2 ele disse "não vou cobrar ressonância". <span class="src">00:00 · RP2</span></p>
+</article>
+</section>
+
+<!-- ============ GRUPO 2 ============ -->
+<section class="grupo" id="mod2">
+<div class="banner" style="--img:url(img/bn-p1.jpg)"><div><span class="eyebrow">P1 · revisada no repaso</span><h2>Tórax e abdome</h2><span class="mini">3 capítulos · sinais da RX e os casos que ele releu</span></div></div>
+
+<article class="cap" id="cap04" data-cap="04"><div class="head"><div><span class="num">04 · Tórax e abdome</span><h3>Tórax <span class="tag p1">P1</span></h3></div><label class="check"><input type="checkbox" data-lido="04"> Já estudei</label></div>
+<h4 class="sub">Técnica: como reconhecer a PA</h4>
+<div class="box"><p><b>PA (póstero-anterior):</b> <span class="es">clavículas en V</span> (oblíquas) e <mark class="my"><b>escápulas fora dos campos pulmonares</b></mark>. <span class="src">20:11</span></p>
+<p class="det">AP: escápulas sobre os campos e coração magnificado. Lateral e PA são as projeções de pé pedidas no estudo convencional.</p></div>
+<figure class="fig det"><img loading="lazy" alt="Projeções AP, lateral e PA" src="img/projecoes.jpg"><figcaption>Projeções de pé: AP, lateral e PA (slide de RX de tórax da P1).</figcaption></figure>
+
+<h4 class="sub">DPOC enfisematoso (tórax em tonel)</h4>
+<div class="box"><p>Na PA: <mark class="my"><b>costelas horizontalizadas</b></mark> (nunca verticalizadas), <b>espaços intercostais aumentados</b> e pulmão <b>hiperinsuflado</b> ("pretão": cabe mais ar, mas troca menos). <span class="src">20:33</span></p>
+<p class="det">No caso da P1: cúpulas diafragmáticas aplanadas, espaço claro retroesternal aumentado e <span class="es">corazón en gota</span>.</p></div>
+<figure class="fig"><img loading="lazy" alt="RX de tórax de EPOC" src="img/epoc.jpg"><figcaption>EPOC/enfisema: hiperinsuflação, diafragmas aplanados, <i>corazón en gota</i>.</figcaption></figure>
+
+<h4 class="sub">Edema agudo de pulmão (EAP)</h4>
+<div class="box warn"><span class="lb">O raciocínio que ele cobra</span>
+<ul class="pl">
+<li>Imagem: RX simples de tórax com <span class="es">ala de mariposa</span> (asa de morcego) na região do hilo. <span class="src">12:43</span></li>
+<li><b>Coração esquerdo</b> falha (valva aórtica, mitral, VE) → <b>EAP</b>. <b>Coração direito</b> (tricúspide, pulmonar) → <b>edema sistêmico/periférico</b>. Os dois marcados (+++ no pulmão e +++ periférico) → <b>misto</b>.</li>
+<li><mark class="mr">EAP <b>não</b> se drena mecanicamente</mark>: o tratamento é <b>farmacológico (diurético)</b>.</li>
+<li>Ortopneia e DPN = congestão pulmonar cardiogênica. Expectoração <b>rosada e espumosa</b> no caso dele.</li>
+<li class="det">Pode ser transitória (tamponamento: tira o líquido do pericárdio e resolve) ou permanente (IC estrutural com fração de ejeção baixa).</li>
+</ul></div>
+<figure class="fig"><img loading="lazy" alt="RX de edema agudo de pulmão" src="img/eap.jpg"><figcaption>EAP: infiltrado alveolar bilateral peri-hilar (<i>alas de mariposa</i>).</figcaption></figure>
+
+<h4 class="sub">Derrame pleural</h4>
+<div class="box"><p>RX: <b>nível hídrico</b>, <span class="es">signo del menisco (Damoiseau)</span>, <b>apagamento do seio costofrênico</b>. <span class="src">30:54</span></p>
+<p><mark class="mr"><b>Trepopneia = derrame pleural UNILATERAL</b></mark>, não bilateral. <span class="src">21:45</span></p></div>
+<figure class="fig"><img loading="lazy" alt="RX com derrame pleural e sinal do menisco" src="img/derrame.jpg"><figcaption>Derrame pleural com <i>signo del menisco</i>.</figcaption></figure>
+
+<h4 class="sub">Pneumonia</h4>
+<div class="box"><p>Escarro amarelado, tosse, estertores crepitantes e MV diminuído em lobo médio e inferior direito → <mark class="my"><b>RX simples de tórax</b></mark>. <span class="src">28:22</span></p>
+<p class="det">No material da P1: consolidação com <b>broncograma aéreo</b> (neumonía lobar), sem perda de volume.</p></div>
+<figure class="fig det"><img loading="lazy" alt="RX de neumonía" src="img/neumonia.jpg"><figcaption>Neumonía: zona de consolidação parenquimatosa (caso 2 do banco da P1).</figcaption></figure>
+</article>
+
+<article class="cap" id="cap05" data-cap="05"><div class="head"><div><span class="num">05 · Tórax e abdome</span><h3>Esôfago e abdome <span class="tag p1">P1</span></h3></div><label class="check"><input type="checkbox" data-lido="05"> Já estudei</label></div>
+<h4 class="sub">Acalasia esofágica</h4>
+<div class="box warn"><ul class="pl">
+<li>Clínica: <b>disfagia progressiva, primeiro a sólidos e depois a líquidos</b>, 2–3 anos, perda de peso não intencional. <span class="src">10:45</span></li>
+<li>Exame inicial: <mark class="my"><b>radiografia baritada</b></mark> (contraste de bário) → <span class="es">pico de pájaro / cola de ratón</span>.</li>
+<li><b>Não é confirmatória.</b> Padrão-ouro: <mark class="my"><b>manometria esofágica</b></mark>.</li>
+<li>Mecanismo: falha do <b>plexo mioentérico de Auerbach</b>, que inerva o esôfago (problema de sistema nervoso).</li>
+<li><mark class="mr">Pegadinha: trocarem "disfagia" por "dispneia" no V/F.</mark> <span class="src">22:55</span></li>
+</ul></div>
+<figure class="fig narrow"><img loading="lazy" alt="Esofagograma baritado de acalasia" src="img/acalasia.jpg"><figcaption>Esofagograma baritado: esôfago dilatado com afilamento distal.</figcaption></figure>
+
+<h4 class="sub">Obstrução intestinal (RX simples de abdome)</h4>
+<div class="g2">
+<div class="box"><span class="lb">Delgado</span><p><span class="es">Escalera / empilhamento de moedas</span> na região mesentérica (central). <span class="src">16:39</span></p></div>
+<div class="box"><span class="lb">Cólon</span><p><span class="es">Grano de café</span>: distensão gigante = <b>volvo</b> (o intestino torce sobre si). <span class="src">16:39</span></p></div>
+</div>
+<div class="g2">
+<figure class="fig"><img loading="lazy" alt="RX de obstrução de delgado" src="img/delgado.jpg"><figcaption>Delgado: níveis hidroaéreos escalonados, alças centrais.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="RX com sinal do grão de café" src="img/cafe.jpg"><figcaption><i>Grano de café</i> = volvo.</figcaption></figure>
+</div>
+
+<h4 class="sub">Pneumoperitônio</h4>
+<div class="box"><p>Ar livre sob o diafragma (RX de tórax de pé). Clínica de perfuração de úlcera: dor súbita "em punhalada", uso crônico de AINEs, abdome em tábua e <mark class="my"><b>desaparecimento da macicez hepática = <span class="es">signo de Jobert</span></b></mark>. <span class="src">23:26</span></p>
+<p class="det">Na P1 também: <span class="es">signo de la gaviota</span> (alas de gaviota) = ar livre na cavidade peritoneal.</p></div>
+<figure class="fig"><img loading="lazy" alt="RX de tórax de pé com pneumoperitônio" src="img/pneumoperitonio.jpg"><figcaption>Faixa radiolúcida em semilua sob o hemidiafragma direito.</figcaption></figure>
+
+<h4 class="sub">Pancreatite e coledocolitíase</h4>
+<div class="box"><p>Pancreatite: dor <b>transfixante</b> anteroposterior em <b>cinturão/hemicinturão</b>; amilase e lipase &gt; 3×. Após ceia copiosa → <b>coledocolitíase</b> é a causa nº 1 → <mark class="my"><b>CPRE</b> (diagnóstico + tratamento)</mark>. <span class="src">05:33</span></p>
+<p class="det">No caso V da atividade da P1: lipase &gt; 3×, BT 3,5 (direta) e ALT &gt; 150 apontam a <b>etiologia biliar</b>.</p></div>
+<div class="g3">
+<figure class="fig"><img loading="lazy" alt="Ecografia com colédoco dilatado e cálculo" src="img/eco-coledoco.jpg"><figcaption>Eco: colédoco dilatado com cálculo (caso III da P1).</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="Colangiografia com cálculo na via biliar" src="img/colangio.jpg"><figcaption>Colangiografia: cálculo na via biliar (caso V).</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="TC de abdome com pancreatite" src="img/tc-pancreatite.jpg"><figcaption>TC: alterações peripancreáticas (caso V).</figcaption></figure>
+</div>
+</article>
+
+<article class="cap" id="cap06" data-cap="06"><div class="head"><div><span class="num">06 · Tórax e abdome</span><h3>Os casos da P1 que ele releu</h3></div><label class="check"><input type="checkbox" data-lido="06"> Já estudei</label></div>
+<p class="lead">Responda de cabeça antes de abrir. Toque no caso para ver a resposta.</p>
+<details class="caso"><summary><b>Caso 1.</b> Dor abdominal súbita há 6 h "em punhalada" (9/10), epigástrio → abdome todo, vômitos biliosos, dispepsia crônica e uso frequente de AINEs. Abdome em tábua, macicez hepática desaparecida, RHA abolidos. <span class="src">23:26</span></summary><div class="ans"><b>Pneumoperitônio</b> por <b>perfuração de úlcera gástrica</b>. Sinal: <b>Jobert +</b>. Exame: RX de tórax de pé.</div></details>
+<details class="caso"><summary><b>Caso 2.</b> Dor epigástrica 10/10 há 10 h irradiada em cinturão após ceia copiosa, vômitos, febre, íleo paralítico, Cullen e Grey-Turner negativos, Murphy +, amilase e lipase 3×, bilirrubina 3,5 (direta), leucócitos 16.000. <span class="src">25:37</span></summary><div class="ans"><b>Pancreatite aguda secundária à coledocolitíase.</b> Exame: <b>CPRE</b>.</div></details>
+<details class="caso"><summary><b>Caso 3.</b> Dificuldade respiratória há 4 dias, escarro amarelado, tosse, estertores crepitantes e MV diminuído em lobo médio e inferior direito. <span class="src">28:22</span></summary><div class="ans"><b>Pneumonia</b> → <b>RX simples de tórax</b>.</div></details>
+<details class="caso"><summary><b>Caso 4.</b> Três semanas de dispneia progressiva, dor pleurítica em HTD, tosse seca, sudorese noturna, perda de 5 kg, tabagista, asbesto e sílica por 30 anos. HTD: expansibilidade ↓, frêmito abolido, macicez, silêncio auscultatório. <span class="src">30:54</span></summary><div class="ans"><b>Derrame pleural unilateral direito.</b> RX: nível hídrico, <b>signo de Damoiseau (menisco)</b> e apagamento do seio costofrênico direito.</div></details>
+<details class="caso"><summary><b>Caso 5.</b> Homem, 68 anos, DPN súbita de madrugada, ortopneia severa, expectoração rosada e espumosa, IAM prévio, FEVE 35%, abuso de sal e suspensão de diuréticos. PA 185/110, FR 34, SpO₂ 78%, crepitantes &gt; 2/3 bilateral, galope B3, sopro mitral, turgência jugular, edema +/++++. <span class="src">34:00</span></summary><div class="ans"><b>Edema agudo de pulmão cardiogênico.</b> RX simples de tórax. O edema leve de MMII vem da compressão do lado direito pelo coração esquerdo dilatado.</div></details>
+<details class="caso"><summary><b>Caso 6.</b> Disfagia progressiva há 2 anos (sólidos e depois líquidos), perda de 12 kg nos últimos 3 meses. <span class="src">10:45</span></summary><div class="ans"><b>Acalasia.</b> Inicial: <b>radiografia baritada</b>. Confirmatório: <b>manometria esofágica</b>.</div></details>
+<details class="caso"><summary><b>Caso 7.</b> Ortopneia há 3 anos, DPN (4–5 despertares), edema de MMII +++/++++, FEVE 35% e FEVD 32% há 2 anos. Conduta? <span class="src">18:05</span></summary><div class="ans"><b>IC mista.</b> Repetir <b>ecocardiograma (+ ECG)</b> e pedir <b>RX de tórax</b> (há comprometimento esquerdo / suspeita de edema de pulmão).</div></details>
+</article>
+</section>
+
+<!-- ============ GRUPO 3 ============ -->
+<section class="grupo" id="mod3">
+<div class="banner" style="--img:url(img/bn-p2.jpg)"><div><span class="eyebrow">P2 · neuroimagem</span><h2>TC de crânio, HSA e AVC</h2><span class="mini">3 capítulos · ler a TC, Fisher e o lado do sintoma</span></div></div>
+
+<article class="cap" id="cap07" data-cap="07"><div class="head"><div><span class="num">07 · Neuroimagem</span><h3>TC de crânio: ler a imagem <span class="tag p2">P2</span></h3></div><label class="check"><input type="checkbox" data-lido="07"> Já estudei</label></div>
+<div class="box warn"><span class="lb">Regras de leitura</span><ul class="pl">
+<li><mark class="my"><b>Sangue agudo = hiperdenso (branco).</b></mark> LCR = preto. <b>Isquemia = hipodensa (cinza escuro).</b> <span class="src">RP2</span></li>
+<li>Você olha o paciente <b>pelos pés</b>: <mark class="mr">o lado esquerdo da tela é o lado DIREITO do paciente</mark>. <span class="src">RP2</span></li>
+<li>Se a imagem mostrar <b>só cinza escuro isolado</b>, ele está falando de <b>AVC isquêmico</b>, não de hematoma crônico. <span class="src">RP2</span></li>
+<li>Exame inicial para todos (epidural, subdural, intraparenquimatoso, isquêmico, hemorrágico, HSA): <b>TC simples de crânio</b>, sem contraste. <span class="src">RP2</span></li>
+</ul></div>
+
+<figure class="fig dark">
+<svg viewBox="0 0 680 250" role="img" aria-label="Esquema dos hematomas na TC de crânio">
+<style>.lbx{font:600 13px Inter,Arial,sans-serif;fill:#10352a}.smx{font:11px Inter,Arial,sans-serif;fill:#5f6664}.ori{font:700 11px Arial;fill:#ffd54a}</style>
+<g><rect x="5" y="5" width="160" height="190" rx="12" fill="#000"/><ellipse cx="85" cy="100" rx="62" ry="80" fill="#e8e8e8"/><ellipse cx="85" cy="100" rx="56" ry="74" fill="#6f6f6f"/><path d="M85 30 L85 170" stroke="#9a9a9a" stroke-width="1.5"/><path d="M74 85 q-6 15 2 30 l6 0 q-6-15 0-30z M96 85 q6 15-2 30 l-6 0 q6-15 0-30z" fill="#111"/><path d="M141 68 Q116 100 141 132 Q146 100 141 68 Z" fill="#fff"/><text x="12" y="22" class="ori">D</text><text x="150" y="22" class="ori">E</text><text x="85" y="215" text-anchor="middle" class="lbx">Epidural</text><text x="85" y="232" text-anchor="middle" class="smx">biconvexo, não cruza suturas</text></g>
+<g transform="translate(170,0)"><rect x="5" y="5" width="160" height="190" rx="12" fill="#000"/><ellipse cx="85" cy="100" rx="62" ry="80" fill="#e8e8e8"/><ellipse cx="85" cy="100" rx="56" ry="74" fill="#6f6f6f"/><path d="M85 30 L85 170" stroke="#9a9a9a" stroke-width="1.5"/><path d="M74 85 q-6 15 2 30 l6 0 q-6-15 0-30z M96 85 q6 15-2 30 l-6 0 q6-15 0-30z" fill="#111"/><path d="M50 38 Q9 100 50 162 Q30 100 50 38 Z" fill="#fff"/><text x="12" y="22" class="ori">D</text><text x="150" y="22" class="ori">E</text><text x="85" y="215" text-anchor="middle" class="lbx">Subdural</text><text x="85" y="232" text-anchor="middle" class="smx">semilua, espalha</text></g>
+<g transform="translate(340,0)"><rect x="5" y="5" width="160" height="190" rx="12" fill="#000"/><ellipse cx="85" cy="100" rx="62" ry="80" fill="#e8e8e8"/><ellipse cx="85" cy="100" rx="56" ry="74" fill="#6f6f6f"/><path d="M85 30 L85 170" stroke="#9a9a9a" stroke-width="1.5"/><path d="M74 85 q-6 15 2 30 l6 0 q-6-15 0-30z M96 85 q6 15-2 30 l-6 0 q6-15 0-30z" fill="#111"/><circle cx="112" cy="120" r="20" fill="#3d3d3d"/><circle cx="112" cy="120" r="13" fill="#fff"/><text x="12" y="22" class="ori">D</text><text x="150" y="22" class="ori">E</text><text x="85" y="215" text-anchor="middle" class="lbx">Intraparenquimatoso</text><text x="85" y="232" text-anchor="middle" class="smx">dentro do parênquima + halo</text></g>
+<g transform="translate(510,0)"><rect x="5" y="5" width="160" height="190" rx="12" fill="#000"/><ellipse cx="85" cy="100" rx="62" ry="80" fill="#e8e8e8"/><ellipse cx="85" cy="100" rx="56" ry="74" fill="#6f6f6f"/><path d="M74 72 q-6 12 2 22 l6 0 q-6-12 0-22z M96 72 q6 12-2 22 l-6 0 q6-12 0-22z" fill="#111"/><path d="M85 112 L92 122 L104 120 L96 130 L100 142 L85 135 L70 142 L74 130 L66 120 L78 122 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M66 120 Q50 112 36 100 M104 120 Q120 112 134 100" stroke="#fff" stroke-width="3" fill="none"/><path d="M40 70 q8 4 14 0 M118 64 q8 4 14 0 M44 150 q8-4 14 0" stroke="#fff" stroke-width="2" fill="none"/><text x="12" y="22" class="ori">D</text><text x="150" y="22" class="ori">E</text><text x="85" y="215" text-anchor="middle" class="lbx">HSA</text><text x="85" y="232" text-anchor="middle" class="smx">sangue nas cisternas e sulcos</text></g>
+</svg>
+<figcaption>Esquema (não é imagem real): branco = sangue agudo. "D/E" = lado do paciente; o direito fica à esquerda da tela.</figcaption></figure>
+
+<div class="tw"><table class="t"><thead><tr><th>Coleção</th><th>Onde está</th><th>Forma na TC</th></tr></thead><tbody>
+<tr><td><b>Hematoma epidural</b></td><td>Fora da duramadre; <b>colado no osso</b></td><td><mark class="my"><b>Biconvexo</b></mark> ("bola de futebol americano"). A dura é aderida às suturas → o sangue <b>não passa delas</b>.</td></tr>
+<tr><td><b>Hematoma subdural</b></td><td>Abaixo da duramadre; colado no osso</td><td><mark class="my"><b>Semilua</b></mark> (meia-lua); o sangue <b>se espalha</b> pela periferia e pode entrar nos sulcos.</td></tr>
+<tr><td><b>Intraparenquimatoso</b></td><td>Dentro do parênquima, <b>afastado do osso</b></td><td>"Bolinha" hiperdensa com halo hipodenso.</td></tr>
+<tr><td><b>HSA</b></td><td>Espaço subaracnoideo</td><td>Sangue "desenhando" cisternas da base, fissuras e sulcos (por gravidade acumula na base).</td></tr>
+</tbody></table></div>
+<p class="quote">"Meia lua é subdural, bolinha é epidural." <span class="src">RP2</span></p>
+<p class="mini">Por que este capítulo entra: na final ele prometeu 2 imagens, "provavelmente uma TC e um raio-X", e questões iguais às da P2. A TC de crânio é a da P2. <span class="src">05:02</span></p>
+</article>
+
+<article class="cap" id="cap08" data-cap="08"><div class="head"><div><span class="num">08 · Neuroimagem</span><h3>HSA e hipertensão intracraniana <span class="tag p2">P2</span></h3></div><label class="check"><input type="checkbox" data-lido="08"> Já estudei</label></div>
+<h4 class="sub">Hemorragia subaracnoidea</h4>
+<div class="box warn"><ul class="pl">
+<li>Sintoma mais característico: <mark class="my"><b>cefaleia aguda global de forte intensidade</b></mark>, "a pior dor de cabeça da vida", pico máximo em <b>menos de 1 minuto</b>. <span class="src">37:41</span></li>
+<li>Sinais de <b>meningite química</b>: <mark class="my"><b>Brudzinski e Kernig</b></mark> (rigidez de nuca; dor ao fletir/elevar o membro inferior). <span class="src">38:23</span></li>
+<li>Exame: <b>TC simples de crânio</b>. <b>Sem TC → punção lombar</b> (eco não passa o osso).</li>
+<li>Punção: <mark class="my"><b>entre L3–L4 ou L4–L5</b></mark>, sempre <b>abaixo de L2</b>, porque a medula vai no máximo até <b>L1–L2</b>. Vale para qualquer punção lombar. <span class="src">39:56</span></li>
+<li>A punção só serve na suspeita de <b>HSA</b>; em hematoma ou AVC "não vai adiantar". <span class="src">RP2</span></li>
+</ul></div>
+
+<h4 class="sub">Escala de Fisher modificada (imagem)</h4>
+<div class="tw"><table class="t"><thead><tr><th>Grau</th><th>Espessura do sangue</th><th>Ventrículo</th></tr></thead><tbody>
+<tr><td>0</td><td>Sem HSA (TC normal)</td><td>—</td></tr>
+<tr><td><b>1</b></td><td><b>Fina</b> (&lt; 1 mm)</td><td><b>Sem</b> hemorragia intraventricular (ventrículo preto)</td></tr>
+<tr><td><b>2</b></td><td><b>Fina</b></td><td><b>Com</b> hemorragia intraventricular</td></tr>
+<tr><td><b>3</b></td><td><b>Grossa</b></td><td><b>Sem</b> hemorragia intraventricular</td></tr>
+<tr><td><b>4</b></td><td><b>Grossa</b></td><td><b>Com</b> hemorragia intraventricular</td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="lb">Atenção a duas confusões</span>
+<p><b>1)</b> No repaso da P2 ele projetou a <b>modificada</b> (com grau 0) e disse que a antiga "caiu por terra" porque chamava a TC normal de grau 1. A regra é a mesma nas duas: <b>fina × grossa</b> e <b>sem × com ventrículo</b>. <span class="src">43:40 · RP2</span></p>
+<p><b>2)</b> <mark class="mr"><b>Fisher = imagem (TC). Hunt-Hess = clínica</b></mark> (estado neurológico). Ele avisou do V/F: "coleção grossa hiperdensa, sem afetação intraventricular, é Fisher 2" → <b>falso, é grau 3</b>. <span class="src">RP2</span></p></div>
+
+<h4 class="sub">Hipertensão intracraniana (HIC)</h4>
+<div class="box"><ul class="pl">
+<li>Sinal clássico: <mark class="my"><b>vômito em jato</b></mark>. É <b>sintoma</b> se o paciente relata, <b>sinal</b> se você presencia. <span class="src">42:35 · 53:00</span></li>
+<li><mark class="mr"><b>HAS sistêmica NÃO tem correlação com HIC.</b></mark> O paciente pode estar normotenso, hipertenso ou, muito comum no trauma com choque, <b>hipotenso</b>. <span class="src">41:05</span></li>
+</ul></div>
+</article>
+
+<article class="cap" id="cap09" data-cap="09"><div class="head"><div><span class="num">09 · Neuroimagem</span><h3>AVC: território, lado e lobo <span class="tag p2">P2</span></h3></div><label class="check"><input type="checkbox" data-lido="09"> Já estudei</label></div>
+<div class="box warn"><span class="lb">Regra do lado</span>
+<p><mark class="my"><b>Cérebro cruza</b></mark>: lesão à direita → sintomas à <b>esquerda</b> (contralateral). <mark class="my"><b>Cerebelo não cruza</b></mark>: lesão à direita → sintomas à <b>direita</b> (ipsilateral). <mark class="mr">Cuidado com as palavras parecidas: artéria cerebral × artéria cerebelar.</mark> <span class="src">RP2</span></p></div>
+
+<figure class="fig">
+<svg viewBox="0 0 520 300" role="img" aria-label="Territórios arteriais num corte axial">
+<style>.tl{font:700 13px Inter,Arial,sans-serif;fill:#10352a}.tx{font:12px Inter,Arial,sans-serif;fill:#3b4a44}</style>
+<ellipse cx="150" cy="150" rx="118" ry="138" fill="#e8e8e8"/><ellipse cx="150" cy="150" rx="110" ry="130" fill="#cfd8dc"/><path d="M150 20 L150 280" stroke="#607d8b" stroke-width="2"/>
+<path d="M150 20 C120 22 102 40 100 70 L118 150 L150 150 Z" fill="#4fc3f7" opacity=".85"/><path d="M150 20 C180 22 198 40 200 70 L182 150 L150 150 Z" fill="#4fc3f7" opacity=".85"/>
+<path d="M100 70 C60 70 40 120 42 165 C44 200 60 225 90 235 L120 200 L118 150 Z" fill="#ffb74d" opacity=".9"/><path d="M200 70 C240 70 260 120 258 165 C256 200 240 225 210 235 L180 200 L182 150 Z" fill="#ffb74d" opacity=".9"/>
+<path d="M90 235 C110 270 130 280 150 280 L150 150 L118 150 L120 200 Z" fill="#ba68c8" opacity=".85"/><path d="M210 235 C190 270 170 280 150 280 L150 150 L182 150 L180 200 Z" fill="#ba68c8" opacity=".85"/>
+<text x="150" y="14" text-anchor="middle" class="tx">frente (frontal)</text><text x="150" y="298" text-anchor="middle" class="tx">trás (occipital)</text>
+<g transform="translate(290,40)"><rect width="16" height="16" rx="3" fill="#4fc3f7"/><text x="24" y="13" class="tl">ACA</text><text x="24" y="31" class="tx">frontal / pré-frontal</text><text x="24" y="47" class="tx">motor contralateral + personalidade</text>
+<rect y="70" width="16" height="16" rx="3" fill="#ffb74d"/><text x="24" y="83" class="tl">ACM</text><text x="24" y="101" class="tx">giros pré e pós-central</text><text x="24" y="117" class="tx">hemiparesia + hemi-hipoestesia contra</text>
+<rect y="140" width="16" height="16" rx="3" fill="#ba68c8"/><text x="24" y="153" class="tl">ACP</text><text x="24" y="171" class="tx">lobo occipital</text><text x="24" y="187" class="tx">alteração visual contralateral</text>
+<text x="0" y="222" class="tl">Cerebelar</text><text x="0" y="240" class="tx">incoordenação + perda de equilíbrio</text><text x="0" y="256" class="tx">IPSILATERAL, sem alterar sensibilidade</text></g>
+</svg>
+<figcaption>Esquema simplificado dos territórios (corte axial). Sintomas segundo o repaso final.</figcaption></figure>
+
+<div class="tw"><table class="t"><thead><tr><th>Território / área</th><th>O que o paciente apresenta</th></tr></thead><tbody>
+<tr><td>Artéria cerebral <b>média</b> <span class="src">45:33</span></td><td><b>Hemiparesia e hemi-hipoestesia contralaterais</b> (giros pré e pós-central). O AVC mais clássico.</td></tr>
+<tr><td>Artéria <b>cerebelar</b> (superior, inferior ou posterior) <span class="src">45:54</span></td><td><b>Incoordenação motora e perda de equilíbrio IPSILATERAIS</b>; não altera sensibilidade.</td></tr>
+<tr><td>Artéria cerebral <b>posterior</b> (lobo occipital) <span class="src">46:25</span></td><td><b>Visão borrosa e diplopia contralaterais</b> (ou escotoma, qualquer alteração visual).</td></tr>
+<tr><td>Artéria cerebral <b>anterior</b> / frontal <span class="src">48:57</span></td><td><b>Alteração motora contralateral e de personalidade</b> (córtex pré-frontal).</td></tr>
+<tr><td>Lobo <b>temporal</b> <span class="src">53:40</span></td><td><b>Afetação auditiva</b>.</td></tr>
+<tr><td><b>Área de Broca</b> (base do lobo frontal) <span class="src">49:28</span></td><td><b>Afasia de Broca</b>: entende tudo, mas não consegue articular as palavras.</td></tr>
+<tr><td><b>Área de Wernicke</b> <span class="src">50:39</span></td><td><b>Perda da compreensão</b> da linguagem (não entende fala, escrita nem gestos).</td></tr>
+</tbody></table></div>
+<p class="mini">Wernicke: no repaso ficou registrado "giro angular, área 39"; a literatura costuma situá-la na área 22 (temporal superior posterior), e o giro angular é a área 39. O que ele cobra é a função: perda da compreensão.</p>
+<div class="box"><span class="lb">Causas e exame</span><ul class="pl">
+<li>Exame inicial na suspeita de AVC: <b>TC simples de crânio</b>. Isquêmico = hipodenso; hemorrágico = hiperdenso. <span class="src">46:49</span></li>
+<li><b>AVC hemorrágico</b>: causa principal = <mark class="my"><b>rotura de aneurisma</b></mark>. <mark class="mr">A crise hipertensiva sozinha não rompe artéria sã</mark>; rompe um aneurisma prévio.</li>
+<li><b>AVC isquêmico</b>: <b>tromboembolismo, placa de ateroma ou fenômeno aterotrombótico</b>. <span class="src">52:35</span></li>
+<li class="det">Segundo ele, o isquêmico mais clássico é na <b>ACM direita</b> (o êmbolo chega mais fácil a esse lado); ACM esquerda faz pensar mais em placa de ateroma local. <span class="src">RP2</span></li>
+</ul></div>
+</article>
+</section>
+
+<!-- ============ GRUPO 4 ============ -->
+<section class="grupo" id="mod4">
+<div class="banner" style="--img:url(img/bn-treino.jpg)"><div><span class="eyebrow">Treino</span><h2>Responder como ele corrige</h2><span class="mini">3 capítulos · método da imagem, V/F dele e pegadinhas</span></div></div>
+
+<article class="cap" id="cap10" data-cap="10"><div class="head"><div><span class="num">10 · Treino</span><h3>Como responder a questão de imagem</h3></div><label class="check"><input type="checkbox" data-lido="10"> Já estudei</label></div>
+<div class="box warn"><p>Método que ele ensinou: <mark class="my"><b>se souber o diagnóstico, escreva o diagnóstico</b></mark> (já vale o ponto). <b>Se não souber, descreva</b>: <b>densidade + localização (lobo e lado) + manifestação provável</b>. <span class="src">RP2</span></p></div>
+<div class="g2">
+<div class="box"><span class="lb">Exemplo TC</span><p>"Imagem <b>hiperdensa em semilua</b> no hemisfério direito, compatível com <b>hematoma subdural</b>; território frontoparietal → déficit motor e sensitivo à <b>esquerda</b>."</p></div>
+<div class="box"><span class="lb">Exemplo TC</span><p>"<b>Hipodensidade</b> em região <b>occipital esquerda</b> → AVC isquêmico de <b>ACP</b>; manifestação visual <b>contralateral</b>."</p></div>
+</div>
+<h4 class="sub">Treino rápido com imagens da P1</h4>
+<div class="g2">
+<details class="caso img"><summary><img loading="lazy" alt="Treino A" src="img/treino-a.jpg"><b>A.</b> Paciente com dor abdominal "em punhalada". RX de tórax de pé: o que procurar?</summary><div class="ans"><b>Ar livre subdiafragmático</b> → <b>pneumoperitônio</b> (úlcera perfurada).</div></details>
+<details class="caso img"><summary><img loading="lazy" alt="Treino B" src="img/treino-b.jpg"><b>B.</b> Ar desenhando os dois hemidiafragmas. Qual sinal?</summary><div class="ans"><span class="es">Signo de la gaviota</span> = <b>pneumoperitônio</b>.</div></details>
+<details class="caso img"><summary><img loading="lazy" alt="Treino C" src="img/treino-d.jpg"><b>C.</b> Qual exame é este e para que serve na coledocolitíase?</summary><div class="ans"><b>CPRE</b>: diagnóstico <b>e</b> tratamento da coledocolitíase.</div></details>
+<details class="caso img"><summary><img loading="lazy" alt="Treino D" src="img/eap.jpg"><b>D.</b> Infiltrado bilateral peri-hilar. Sinal, diagnóstico e tratamento?</summary><div class="ans"><span class="es">Ala de mariposa</span> → <b>edema agudo de pulmão</b>; tratamento com <b>diurético</b>, sem drenagem.</div></details>
+</div>
+</article>
+
+<article class="cap" id="cap11" data-cap="11"><div class="head"><div><span class="num">11 · Treino</span><h3>V/F e "pareie" que ele já usou</h3></div><label class="check"><input type="checkbox" data-lido="11"> Já estudei</label></div>
+<p class="lead">As "6 questões iguais" devem sair daqui. Justificativa curta, como ele pede ("justifica lá").</p>
+<div class="tw"><table class="t"><thead><tr><th>Afirmação</th><th>Resposta</th></tr></thead><tbody>
+<tr><td>Ultrassonografia e ressonância expõem à radiação.</td><td><b>F</b>: só RX e TC. Na RM, atenção a material ferromagnético. <span class="src">21:45</span></td></tr>
+<tr><td>O ar é radiolúcido.</td><td><b>V</b></td></tr>
+<tr><td>O EAP é drenado por toracocentese/toracostomia.</td><td><b>F</b>: tratamento farmacológico (diurético).</td></tr>
+<tr><td>Ortopneia e DPN sugerem congestão pulmonar cardiogênica.</td><td><b>V</b></td></tr>
+<tr><td>Trepopneia sugere derrame pleural bilateral.</td><td><b>F</b>: unilateral.</td></tr>
+<tr><td>Na acalasia há disfagia para sólidos e líquidos.</td><td><b>V</b> (cuidado se escreverem "dispneia"). <span class="src">22:55</span></td></tr>
+<tr><td>A ecografia esofágica é o padrão-ouro da acalasia.</td><td><b>F</b>: manometria esofágica.</td></tr>
+<tr><td>A HAS sistêmica tem correlação com hipertensão intracraniana.</td><td><b>F</b>: nenhuma; no trauma é comum hipotensão. <span class="src">41:05</span></td></tr>
+<tr><td>Coleção grossa hiperdensa sem afetação intraventricular é Fisher 2.</td><td><b>F</b>: grau 3. <span class="src">RP2</span></td></tr>
+</tbody></table></div>
+<h4 class="sub">Pareie (formato dele)</h4>
+<div class="g2">
+<div class="tw"><table class="t"><thead><tr><th colspan="2">Território → sintoma</th></tr></thead><tbody>
+<tr><td>A. cerebral média</td><td>Hemiparesia e hemi-hipoestesia contralateral</td></tr>
+<tr><td>A. cerebelar posterior</td><td>Incoordenação motora e perda de equilíbrio</td></tr>
+<tr><td>A. cerebral anterior</td><td>Alteração motora e de personalidade</td></tr>
+<tr><td>A. cerebral posterior</td><td>Visão borrosa / diplopia</td></tr></tbody></table></div>
+<div class="tw"><table class="t"><thead><tr><th colspan="2">Isquemia em lobo → sintoma</th></tr></thead><tbody>
+<tr><td>Frontal</td><td>Afetação motora contralateral</td></tr>
+<tr><td>Cerebelo</td><td>Afetação motora ipsilateral / equilíbrio</td></tr>
+<tr><td>Temporal</td><td>Afetação auditiva</td></tr></tbody></table></div>
+</div>
+</article>
+
+<article class="cap" id="cap12" data-cap="12"><div class="head"><div><span class="num">12 · Treino</span><h3>Pegadinhas finais</h3></div><label class="check"><input type="checkbox" data-lido="12"> Já estudei</label></div>
+<div class="box warn"><ul class="pl">
+<li><b>Murphy → eco.</b> Eco-FAST só no trauma.</li>
+<li><b>Tendão, ligamento, nervo → RM</b> (a TC "parece ver", mas com qualidade muito baixa).</li>
+<li>Acalasia: RX baritada é o <b>inicial</b>, <b>manometria</b> é o padrão-ouro. "Disfagia", não "dispneia".</li>
+<li>EAP: RX simples; causa cardíaca no eco; tratamento <b>diurético</b>, nunca drenagem.</li>
+<li>Trepopneia = derrame <b>unilateral</b>.</li>
+<li>DPOC: costelas <b>horizontalizadas</b>, espaços intercostais aumentados.</li>
+<li>Epidural = biconvexo, limitado pelas suturas; subdural = semilua, espalha.</li>
+<li>Fisher = imagem; Hunt-Hess = clínica. Fina/grossa × ventrículo.</li>
+<li>Punção lombar: L3–L4 ou L4–L5 (abaixo de L2).</li>
+<li>HIC: vômito em jato; PA sistêmica <b>não</b> importa.</li>
+<li>Cerebral = contralateral; <b>cerebelar = ipsilateral</b>.</li>
+<li>AVC hemorrágico: rotura de aneurisma.</li>
+<li>Lado na TC: esquerda da tela = direita do paciente.</li>
+</ul></div>
+<h4 class="sub">De onde saiu cada coisa</h4>
+<ul class="pl mini">
+<li><b>Repaso final (áudio 30-11)</b>: docs do Gemini "Transcrição (integral) Repaso Final Imagenelogia" e "Revisão Completa" (os minutos <span class="src">mm:ss</span>).</li>
+<li><b>RP2</b>: vídeo "Repaso P2" de 09/11, transcrição automática do Drive.</li>
+<li><b>Material da P1</b>: Resumo de Imagenología (RX de tórax e abdome) e Atlas comentado, com as imagens dos slides do Dr. Kevin Feijó e dos casos da atividade avaliativa.</li>
+<li><b>Material da P2</b>: slides de TC, TCE e ACV, só no que o repaso final retomou.</li>
+</ul>
+</article>
+</section>
+</div>
+
+<!-- ============ SIMULADO ============ -->
+<div data-pane="simulado" hidden>
+<div class="box"><span class="lb">Simulado no formato dele</span><p>V ou F, múltipla escolha e "pareie" para responder de cabeça. A explicação aparece logo depois, com o minuto do áudio.</p></div>
+<div class="quiz" data-quiz="final"></div>
+</div>
+
+<!-- ============ FLASHCARDS ============ -->
+<div data-pane="exame" hidden>
+<div class="box"><span class="lb">Qual exame pedir?</span><p>Leia o caso, responda em voz alta e vire o cartão. "Sei" tira da pilha; "Revisar" manda para o fim.</p></div>
+<div class="deck" data-deck="exame"></div>
+<h4 class="sub" style="margin-top:22px">Sinais e imagens</h4>
+<div class="deck" data-deck="sinais"></div>
+</div>
+
+<!-- ============ ENTRA × SAI ============ -->
+<div data-pane="entra" hidden>
+<div class="box"><span class="lb">O que o repaso muda no material do Drive</span><p>Comparação entre o que ele falou no repaso final (30/11) e no repaso da P2 (09/11) e o que está nos slides e resumos das pastas P1, P2 e pós-P2.</p></div>
+<h4 class="sub">Entra com força</h4>
+<div class="tw"><table class="t"><thead><tr><th>Tema</th><th>Por quê</th></tr></thead><tbody>
+<tr><td>V/F e casos da P1 e da P2</td><td>"Vai entrar seis questões iguais", misturando P1 e P2. <span class="src">00:00 · 10:45</span></td></tr>
+<tr><td>Qual exame pedir em cada quadro</td><td>Eco e RM só caem como indicação em caso clínico. <span class="src">00:00</span></td></tr>
+<tr><td>RX de tórax e abdome: EAP, derrame, DPOC, PA, acalasia, obstrução, pneumoperitônio</td><td>Ele releu os sinais e os casos da P1. <span class="src">10:45–34:00</span></td></tr>
+<tr><td>TC de crânio: hematomas, HSA, Fisher, AVC e lado</td><td>Base das imagens da P2 e das fechadas. <span class="src">37:41–53:40 · RP2</span></td></tr>
+<tr><td>Método da questão de imagem</td><td>Diagnóstico ou descrição (densidade + local + manifestação). <span class="src">RP2</span></td></tr>
+</tbody></table></div>
+<h4 class="sub">Adicionar ao material (não está nos slides do Drive)</h4>
+<div class="tw"><table class="t"><thead><tr><th>Tema</th><th>Onde ele falou</th></tr></thead><tbody>
+<tr><td>Sinais abdominais que pedem eco: Murphy, Blumberg, Rovsing, Giordano</td><td>Repaso final <span class="src">03:31–05:02</span></td></tr>
+<tr><td>Eco-FAST: exclusiva do trauma, 4 espaços; trauma com alteração neurológica → FAST e depois TC</td><td>Repaso final <span class="src">08:35 · 09:36</span></td></tr>
+<tr><td>RM para tendão, ligamento e nervo: ciatalgia, hérnia de disco, túnel do carpo, tecla de piano</td><td>Repaso final <span class="src">00:48–08:03</span></td></tr>
+<tr><td>CPRE como diagnóstico e tratamento; dor em cinturão = pancreatite; causa = cálculo no colédoco</td><td>Repaso final <span class="src">05:33</span></td></tr>
+<tr><td>Punção lombar L3–L4 / L4–L5 na HSA sem TC</td><td>Repaso final e RP2 <span class="src">39:56</span></td></tr>
+<tr><td>HIC × HAS sem correlação; vômito em jato</td><td>Repaso final e RP2 <span class="src">41:05 · 53:00</span></td></tr>
+<tr><td>Fisher <b>modificada</b> (com grau 0) e Fisher × Hunt-Hess</td><td>RP2; o slide ACV traz a versão antiga</td></tr>
+</tbody></table></div>
+<h4 class="sub">Ele disse que não cobra</h4>
+<div class="tw"><table class="t"><thead><tr><th>Tema</th><th>O que ele disse</th></tr></thead><tbody>
+<tr><td>Física e ponderações da RM (T1, T2, FLAIR, DP) e imagens de RM</td><td>"Não vou cobrar ressonância" (RP2); na final, RM só como indicação em caso clínico. <span class="src">00:00</span></td></tr>
+<tr><td>Imagens de eco e RM</td><td>As 2 imagens devem ser 1 RX e 1 TC. <span class="src">05:02</span></td></tr>
+<tr><td>Intra-axial × extra-axial</td><td>"Não vou pedir para vocês mencionar isso." <span class="src">RP2</span></td></tr>
+<tr><td>Sinal da lagosta / da cruz (RM)</td><td>"Não vai ser cobrado." <span class="src">RP2</span></td></tr>
+</tbody></table></div>
+<h4 class="sub">Está no material da P1, mas não apareceu no repaso final</h4>
+<p class="mini">Ficou fora da apostila. Não é garantia de que não cai: a regra dele é "seis questões iguais, mais que isso não garanto".</p>
+<div class="tw"><table class="t"><thead><tr><th>Do Resumo RX e do Atlas da P1</th></tr></thead><tbody>
+<tr><td>Bases da RX: 5 densidades, doses em mSv/Sv, distâncias; qualidade da placa (penetração, rotação, contagem de arcos); ABCDE; signo de la silueta</td></tr>
+<tr><td>Neumotórax, atelectasia, nódulo/massa, cardiomegalia (ICT), alargamento mediastinal, padrão intersticial, pneumoconioses, cavitações</td></tr>
+<tr><td>Abdome normal (11 passos, regra 3-6-9, psoas, rins); colecistite na eco em detalhe; úlcera péptica; Crohn × colite ulcerosa; invaginação; litíase urinária; colon cortado e asa centinela</td></tr>
+<tr><td>Casos IV (Crohn), VI (colite ulcerosa), VII (neumotórax) e X (atelectasia) da atividade avaliativa</td></tr>
+<tr><td>História da imagenología</td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="lb">Divergências para conferir</span>
+<p><b>Fisher:</b> o resumo do Gemini registra graus 1–4; no vídeo da P2 ele projetou a modificada (0–4). A diferença está só no grau 0.</p>
+<p><b>Wernicke:</b> o resumo diz "giro angular, área 39"; a literatura costuma pôr Wernicke na área 22. Ele cobra a função.</p>
+<p><b>Transcrição "integral":</b> o Gemini limpou e reagrupou as falas; não é palavra por palavra.</p></div>
+</div>
+
+</main>
+<footer class="pe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="SINUS"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9a6c"/><stop offset="1" stop-color="#155B48"/></linearGradient></defs><rect x="2" y="4" width="56" height="56" rx="14" fill="url(#sg)"/><path d="M9.0 33.0 L14.9 33.0 C16.1 33.0 16.6 26.9 18.7 26.9 L20.8 26.9 L21.2 33.0 L22.4 33.0 L24.5 33.0 L25.4 35.8 L26.2 35.8 L28.3 15.4 L30.4 46.0 L31.7 33.0 L33.8 33.0 C35.5 33.0 36.3 24.2 39.2 24.2 L42.2 24.2 L43.0 33.0 L44.7 33.0 L51.0 33.0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M94.595703125 50.5947265625C103.2333984375 50.5947265625 109.435546875 46.4033203125 109.435546875 39.8896484375C109.435546875 35.3017578125 106.4052734375 32.5263671875 100.1181640625 31.3369140625L94.0576171875 30.2041015625C91.3388671875 29.666015625 90.4892578125 28.6748046875 90.4892578125 27.400390625C90.4892578125 25.7861328125 92.3583984375 24.73828125 94.7373046875 24.73828125C97.3994140625 24.73828125 99.2119140625 25.984375 99.806640625 28.1083984375L108.529296875 26.720703125C107.4248046875 21.283203125 102.4970703125 17.94140625 94.5673828125 17.94140625C86.0712890625 17.94140625 80.6337890625 21.6796875 80.6337890625 27.9951171875C80.6337890625 32.837890625 83.7490234375 35.9248046875 90.0078125 37.1142578125L95.5302734375 38.1904296875C98.1640625 38.728515625 99.41015625 39.5498046875 99.41015625 41.0224609375C99.41015625 42.63671875 97.7392578125 43.65625 94.9638671875 43.65625C91.59375 43.65625 89.8095703125 42.240234375 89.0166015625 39.4931640625L79.8408203125 40.9375C80.9453125 46.998046875 86.49609375 50.5947265625 94.595703125 50.5947265625Z M111.8948828125 50.0H121.778671875V18.337890625H111.8948828125ZM116.8226171875 14.6279296875C119.6546484375 14.6279296875 121.94859375 12.50390625 121.94859375 9.8701171875C121.94859375 7.236328125 119.6546484375 5.1123046875 116.8226171875 5.1123046875C114.01890625 5.1123046875 111.7249609375 7.236328125 111.7249609375 9.8701171875C111.7249609375 12.50390625 114.01890625 14.6279296875 116.8226171875 14.6279296875Z M135.594453125 31.931640625C135.594453125 28.25 137.7751171875 26.0693359375 141.0036328125 26.0693359375C144.2321484375 26.0693359375 146.1579296875 28.193359375 146.1579296875 31.76171875V50.0H156.04171875V29.8359375C156.04171875 22.6708984375 151.7087109375 17.94140625 145.0817578125 17.94140625C139.95578125 17.94140625 136.840546875 20.7734375 135.1696484375 25.1630859375L134.9997265625 18.337890625H125.7106640625V50.0H135.594453125Z M170.93367187500002 50.396484375C176.03132812500002 50.396484375 179.14656250000002 47.564453125 180.84578125000002 43.146484375L180.98738281250002 50.0H190.27644531250002V18.337890625H180.39265625000002V36.40625C180.39265625000002 40.087890625 178.21199218750002 42.2685546875 174.98347656250002 42.2685546875C171.75496093750002 42.2685546875 169.82917968750002 40.14453125 169.82917968750002 36.576171875V18.337890625H159.94539062500002V38.501953125C159.94539062500002 45.6669921875 164.27839843750002 50.396484375 170.93367187500002 50.396484375Z M207.518984375 50.5947265625C216.1566796875 50.5947265625 222.358828125 46.4033203125 222.358828125 39.8896484375C222.358828125 35.3017578125 219.3285546875 32.5263671875 213.0414453125 31.3369140625L206.9808984375 30.2041015625C204.2621484375 29.666015625 203.4125390625 28.6748046875 203.4125390625 27.400390625C203.4125390625 25.7861328125 205.2816796875 24.73828125 207.6605859375 24.73828125C210.3226953125 24.73828125 212.1351953125 25.984375 212.729921875 28.1083984375L221.452578125 26.720703125C220.3480859375 21.283203125 215.4203515625 17.94140625 207.4906640625 17.94140625C198.9945703125 17.94140625 193.5570703125 21.6796875 193.5570703125 27.9951171875C193.5570703125 32.837890625 196.6723046875 35.9248046875 202.93109375 37.1142578125L208.4535546875 38.1904296875C211.08734375 38.728515625 212.3334375 39.5498046875 212.3334375 41.0224609375C212.3334375 42.63671875 210.6625390625 43.65625 207.8871484375 43.65625C204.51703125 43.65625 202.7328515625 42.240234375 201.9398828125 39.4931640625L192.7641015625 40.9375C193.86859375 46.998046875 199.419375 50.5947265625 207.518984375 50.5947265625Z" fill="#10352a"/><circle cx="230.6" cy="46" r="5.6" fill="#0e8a5f"/></svg><span>Seu estudo. Seu tempo. Seu ritmo.<br><b>FELPS ©</b> 2026 · Felipe Guimarães de Souza · Todos os direitos reservados</span></footer>
+</div>
+<script>
+window.SINUS_QUESTOES = {
+final: [
+{tipo:'vf',q:'A ultrassonografia e a ressonância magnética expõem o paciente à radiação ionizante.',r:false,ex:'Só RX e TC usam radiação ionizante. Na RM a única restrição é material ferromagnético. [21:45]'},
+{tipo:'vf',q:'O ar é radiolúcido.',r:true,ex:'Radiolúcido = deixa passar a radiação = preto na imagem. [21:45]'},
+{tipo:'vf',q:'O edema agudo de pulmão pode ser drenado por toracocentese ou toracostomia.',r:false,ex:'O tratamento do EAP é farmacológico (diurético); não se drena mecanicamente. [12:43]'},
+{tipo:'vf',q:'Ortopneia e dispneia paroxística noturna sugerem congestão pulmonar cardiogênica.',r:true,ex:'Falha do coração esquerdo → congestão pulmonar. [21:45]'},
+{tipo:'vf',q:'A trepopneia sugere derrame pleural bilateral.',r:false,ex:'Trepopneia = derrame pleural unilateral. [21:45]'},
+{tipo:'vf',q:'Na acalasia o paciente apresenta disfagia para sólidos e líquidos.',r:true,ex:'Disfagia progressiva: sólidos e depois líquidos. Cuidado com a troca por "dispneia". [22:55]'},
+{tipo:'vf',q:'A ecografia esofágica é o padrão-ouro para o diagnóstico de acalasia.',r:false,ex:'Padrão-ouro = manometria esofágica. Exame inicial = radiografia baritada. [10:45]'},
+{tipo:'vf',q:'Na radiografia de tórax PA, as clavículas aparecem em V e as escápulas ficam fora dos campos pulmonares.',r:true,ex:'São os parâmetros de PA que ele citou. [20:11]'},
+{tipo:'vf',q:'No DPOC enfisematoso as costelas aparecem verticalizadas na PA.',r:false,ex:'Horizontalizadas, com espaços intercostais aumentados e pulmão hiperinsuflado. [20:33]'},
+{tipo:'vf',q:'O Eco-FAST é o exame inicial em qualquer paciente com dor abdominal aguda.',r:false,ex:'O Eco-FAST é exclusivo do trauma. Abdome agudo sem trauma → ecografia. [08:35]'},
+{tipo:'vf',q:'A CPRE serve tanto para o diagnóstico quanto para o tratamento da coledocolitíase.',r:true,ex:'Ele frisou: método de diagnóstico e de tratamento. [05:33]'},
+{tipo:'vf',q:'A hipertensão arterial sistêmica guarda correlação com a hipertensão intracraniana.',r:false,ex:'Nenhuma correlação; no trauma com choque o paciente costuma estar hipotenso. [41:05]'},
+{tipo:'vf',q:'O vômito em jato é sinal/sintoma de hipertensão intracraniana.',r:true,ex:'Sintoma se relatado, sinal se presenciado. [53:00]'},
+{tipo:'vf',q:'Uma coleção de sangue grossa e hiperdensa, sem afetação intraventricular, corresponde a Fisher grau 2.',r:false,ex:'Grossa sem ventrículo = grau 3. Grau 2 = fina com ventrículo. [RP2]'},
+{tipo:'vf',q:'A escala de Fisher avalia o estado clínico do paciente com HSA.',r:false,ex:'Fisher = imagem (TC). Hunt-Hess = clínica. [RP2]'},
+{tipo:'vf',q:'Na ausência de TC, com suspeita de HSA, a punção lombar deve ser feita entre L1 e L2.',r:false,ex:'Entre L3–L4 ou L4–L5, sempre abaixo de L2: a medula vai até L1–L2. [39:56]'},
+{tipo:'vf',q:'A principal causa de AVC hemorrágico é a crise hipertensiva rompendo uma artéria sã.',r:false,ex:'Principal causa = rotura de aneurisma; a crise hipertensiva rompe um aneurisma prévio. [46:49]'},
+{tipo:'vf',q:'Um infarto no cerebelo direito produz incoordenação motora no lado direito.',r:true,ex:'Cerebelo = ipsilateral (as fibras não cruzam). [45:54]'},
+{tipo:'vf',q:'O hematoma epidural se espalha pela convexidade em forma de semilua.',r:false,ex:'Semilua que espalha = subdural. O epidural é biconvexo e fica limitado pelas suturas. [RP2]'},
+{tipo:'mc',q:'Paciente com formigamento, queimação e dor em membro inferior direito (ciatalgia). Exame de imagem inicial:',ops:['Radiografia de coluna','Tomografia computadorizada','Ressonância magnética','Ecografia'],r:2,ex:'Nervo, tendão ou ligamento → RM. A TC vê com qualidade muito baixa. [00:48]'},
+{tipo:'mc',q:'Ruptura completa do ligamento acromioclavicular com sinal da tecla de piano. Exame:',ops:['RX simples','Ressonância magnética','Ecografia','TC'],r:1,ex:'Ligamento → ressonância "direto". [08:03]'},
+{tipo:'mc',q:'Dor e rebote em hipocôndrio direito durante a inspiração. Exame inicial e hipótese:',ops:['RX de abdome · pancreatite','Ecografia · colecistite','TC · apendicite','CPRE · coledocolitíase'],r:1,ex:'Sinal de Murphy → ecografia → colecistite. [03:31]'},
+{tipo:'mc',q:'Dor à descompressão brusca em fossa ilíaca direita. Conduta de imagem:',ops:['Ecografia de urgência','Eco-FAST','RM de abdome','RX baritada'],r:0,ex:'Blumberg → eco de urgência → apendicite. [04:20]'},
+{tipo:'mc',q:'Exame que serve como diagnóstico E tratamento da coledocolitíase:',ops:['Colangio-RM','Ecografia','CPRE','TC com contraste'],r:2,ex:'CPRE é diagnóstica e terapêutica. [05:33]'},
+{tipo:'mc',q:'Vítima de queda de moto sem capacete, com alteração neurológica. Sequência de imagem:',ops:['TC de crânio e depois Eco-FAST','Eco-FAST e logo depois TC de crânio','RX de crânio','RM de crânio'],r:1,ex:'Trauma → FAST primeiro; logo depois TC de crânio para hematoma/TCE. [09:36]'},
+{tipo:'mc',q:'Espaços avaliados pelo Eco-FAST:',ops:['Pleural, pericárdico, renal e vesical','Pericárdico, Morrison, esplênico e pelve','Hepático, pancreático, esplênico e renal','Só o pericárdico'],r:1,ex:'Os 4 espaços onde o líquido mais se acumula. [08:35]'},
+{tipo:'mc',q:'Disfagia progressiva há 2 anos, sólidos e depois líquidos, perda de 12 kg. Exame inicial:',ops:['Manometria esofágica','Radiografia baritada (contraste de bário)','Endoscopia','TC de tórax'],r:1,ex:'Inicial = RX baritada (pico de pájaro / cola de ratón). Confirmatório = manometria. [10:45]'},
+{tipo:'mc',q:'Imagem em "ala de mariposa" peri-hilar na RX simples de tórax:',ops:['Pneumonia lobar','Derrame pleural','Edema agudo de pulmão','DPOC'],r:2,ex:'EAP. A causa cardíaca se vê no ecocardiograma. [12:43]'},
+{tipo:'mc',q:'Valvopatia tricúspide ou pulmonar tende a produzir:',ops:['Edema agudo de pulmão','Edema sistêmico/periférico','Pneumotórax','Derrame pericárdico'],r:1,ex:'Coração direito → edema periférico. Esquerdo → EAP. [12:43]'},
+{tipo:'mc',q:'RX simples de abdome com padrão em escada / empilhamento de moedas na região mesentérica:',ops:['Volvo de cólon','Obstrução de intestino delgado','Pneumoperitônio','Pancreatite'],r:1,ex:'Delgado = escalera. Cólon (volvo) = grano de café. [16:39]'},
+{tipo:'mc',q:'Dor "em punhalada" 9/10, AINEs crônicos, abdome em tábua e desaparecimento da macicez hepática. Achado e sinal:',ops:['Pneumoperitônio · Jobert','Volvo · grano de café','Derrame · Damoiseau','Pancreatite · Cullen'],r:0,ex:'Perfuração de úlcera gástrica com pneumoperitônio; Jobert = macicez hepática desaparecida. [23:26]'},
+{tipo:'mc',q:'Dor epigástrica em cinturão após ceia copiosa, Murphy +, lipase 3×, BT direta 3,5. Diagnóstico e exame:',ops:['Colecistite · eco','Pancreatite por coledocolitíase · CPRE','Úlcera perfurada · RX','Apendicite · eco'],r:1,ex:'Causa principal da pancreatite após ceia gordurosa = cálculo impactado no colédoco. [25:37]'},
+{tipo:'mc',q:'Dispneia progressiva, dor pleurítica, macicez e silêncio auscultatório em HTD, exposição a asbesto. Achado na RX:',ops:['Ala de mariposa','Signo del menisco e apagamento do seio costofrênico','Grano de café','Costelas horizontalizadas'],r:1,ex:'Derrame pleural unilateral direito. [30:54]'},
+{tipo:'mc',q:'Sintoma mais característico da hemorragia subaracnoidea:',ops:['Vômito em jato','Cefaleia súbita, global, a pior da vida, pico < 1 min','Hemiparesia contralateral','Diplopia'],r:1,ex:'Somam-se sinais de meningite química: Brudzinski e Kernig. [37:41]'},
+{tipo:'mc',q:'Paciente com hemiparesia e hipoestesia à DIREITA. Território provável:',ops:['ACM direita','ACM esquerda','Cerebelar direita','ACP direita'],r:1,ex:'Cérebro cruza: sintomas à direita → lesão à esquerda; motor + sensitivo = ACM. [45:33]'},
+{tipo:'mc',q:'Hipodensidade em região occipital esquerda. Manifestação provável:',ops:['Afasia de Broca','Alteração visual contralateral','Perda auditiva','Ataxia ipsilateral'],r:1,ex:'Occipital = ACP = visual, contralateral. [46:25]'},
+{tipo:'mc',q:'Paciente entende tudo o que se fala, mas não consegue articular as palavras:',ops:['Afasia de Wernicke','Afasia de Broca','Lesão temporal','Lesão cerebelar'],r:1,ex:'Broca = área motora da fala. Wernicke = perda da compreensão. [49:28]'},
+{tipo:'mc',q:'Na TC de crânio, coleção hiperdensa em forma de semilua que se espalha pela convexidade:',ops:['Hematoma epidural','Hematoma subdural','Hematoma intraparenquimatoso','AVC isquêmico'],r:1,ex:'Meia-lua = subdural; biconvexo = epidural. [RP2]'},
+{tipo:'mc',q:'Exame de imagem inicial em suspeita de AVC (isquêmico ou hemorrágico):',ops:['Angiografia','RM','TC simples de crânio','RX de crânio'],r:2,ex:'Angiografia é padrão-ouro vascular, mas não é o inicial. [46:49 · RP2]'},
+{tipo:'mc',q:'Causas de AVC isquêmico citadas por ele:',ops:['Rotura de aneurisma','Tromboembolismo, placa de ateroma, fenômeno aterotrombótico','Crise hipertensiva isolada','Trauma'],r:1,ex:'O aneurisma roto é a causa do hemorrágico. [52:35]'},
+{tipo:'ab',q:'Pareie: artéria cerebral média · artéria cerebelar posterior · artéria cerebral anterior.',resp:'ACM → hemiparesia e hemi-hipoestesia contralateral. Cerebelar posterior → incoordenação motora e perda de equilíbrio (ipsilateral). ACA → alteração motora e de personalidade.'},
+{tipo:'ab',q:'Pareie: isquemia em lobo frontal · cerebelo · temporal.',resp:'Frontal → afetação motora contralateral. Cerebelo → afetação motora ipsilateral / perda de equilíbrio. Temporal → afetação auditiva.'},
+{tipo:'ab',q:'Questão de imagem: você não lembra o diagnóstico de uma TC. O que escrever?',resp:'Densidade (hiper/hipodensa) + localização (lobo e lado do paciente) + manifestação provável. Ex.: hipodensidade occipital esquerda → alteração visual à direita.'}
+]};
+window.SINUS_CARTOES = {
+exame: [
+{f:'Formigamento, queimação e dor em membro inferior (ciatalgia)',b:'Ressonância magnética (nervo)'},
+{f:'Síndrome do túnel do carpo',b:'Ressonância magnética (nervo mediano)'},
+{f:'Clavícula que sobe e desce ao apertar (tecla de piano)',b:'Ressonância magnética (ligamento acromioclavicular)'},
+{f:'Dor/rebote em HCD durante a inspiração',b:'Ecografia → colecistite (Murphy)'},
+{f:'Dor à descompressão brusca em FID',b:'Ecografia de urgência → apendicite (Blumberg)'},
+{f:'Dor em FID ao comprimir FIE',b:'Ecografia → apendicite (Rovsing)'},
+{f:'Punho-percussão renal positiva',b:'Ecografia (Giordano)'},
+{f:'Paciente vítima de trauma',b:'Eco-FAST: pericárdio, Morrison, esplênico e pelve'},
+{f:'Moto sem capacete + alteração neurológica',b:'Eco-FAST e logo depois TC de crânio'},
+{f:'Coledocolitíase',b:'CPRE (diagnóstico e tratamento)'},
+{f:'Disfagia sólidos → líquidos + perda de peso',b:'RX baritada; padrão-ouro = manometria'},
+{f:'DPN, ortopneia, espuma rosada',b:'RX simples de tórax (EAP); causa no ecocardiograma'},
+{f:'Escarro amarelado, crepitantes, MV ↓ em base direita',b:'RX simples de tórax (pneumonia)'},
+{f:'Dor em punhalada, AINEs, abdome em tábua',b:'RX de tórax de pé (pneumoperitônio)'},
+{f:'Vômitos, distensão, sem eliminar gases',b:'RX simples de abdome (obstrução)'},
+{f:'FEVE 35% e FEVD 32%, edema de MMII +++',b:'Ecocardiograma (+ ECG) e RX de tórax'},
+{f:'Pior cefaleia da vida, pico < 1 min',b:'TC simples de crânio (HSA)'},
+{f:'Suspeita de HSA sem tomógrafo',b:'Punção lombar L3–L4 ou L4–L5'},
+{f:'Suspeita de AVC',b:'TC simples de crânio'}
+],
+sinais: [
+{f:'Pico de pájaro / cola de ratón',b:'Acalasia (esofagograma baritado)'},
+{f:'Ala de mariposa',b:'Edema agudo de pulmão'},
+{f:'Menisco de Damoiseau',b:'Derrame pleural'},
+{f:'Costelas horizontalizadas, EIC aumentados, pulmão pretão',b:'DPOC enfisematoso'},
+{f:'Clavículas em V, escápulas fora dos campos',b:'Projeção PA'},
+{f:'Escalera / empilhamento de moedas',b:'Obstrução de intestino delgado'},
+{f:'Grano de café',b:'Volvo de cólon'},
+{f:'Desaparecimento da macicez hepática',b:'Sinal de Jobert → pneumoperitônio'},
+{f:'Coleção biconvexa colada no osso',b:'Hematoma epidural'},
+{f:'Coleção em semilua que espalha',b:'Hematoma subdural'},
+{f:'Sangue nas cisternas e sulcos',b:'Hemorragia subaracnoidea'},
+{f:'Fina sem ventrículo / fina com / grossa sem / grossa com',b:'Fisher 1 / 2 / 3 / 4'},
+{f:'Brudzinski e Kernig',b:'Meningite química da HSA'},
+{f:'Vômito em jato',b:'Hipertensão intracraniana'},
+{f:'Hipodensidade isolada (cinza escuro)',b:'AVC isquêmico'}
+]};
+
+</script>
+<script>
+/* SINUS · motor interativo da apostila (mapas, exercícios, flashcards, progresso) */
+(function(){
+'use strict';
+var KEY='sinus.imagenologia.final.v1';
+var S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.mm=S.mm||{};S.q=S.q||{};S.fc=S.fc||{};S.prova=S.prova||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}prog()}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+var MAPS={};(window.SINUS_MAPAS||[]).forEach(function(m){MAPS[m.id]=m});
+var Q=window.SINUS_QUESTOES||{},C=window.SINUS_CARTOES||{};
+
+/* ---------------- mapas mentais ---------------- */
+var COL=['#2a7a52','#3d6f8c','#6d5a9a','#9a6f3a'],BG=['#f3f9f5','#f1f6f9','#f5f3fa','#fbf7f0'];
+function wrap(t,n){var w=String(t).split(' '),L=[],cur='';w.forEach(function(x){if((cur+' '+x).trim().length>n&&cur){L.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)L.push(cur);return L}
+function tx(lines,x,y,lh,attrs){var y0=y-(lines.length-1)*lh/2;return '<text x="'+x+'" '+attrs+'>'+lines.map(function(l,i){return '<tspan x="'+x+'" y="'+(y0+i*lh)+'">'+esc(l)+'</tspan>'}).join('')+'</text>'}
+function drawMap(box){
+ var m=MAPS[box.dataset.mm];if(!m)return;var st=S.mm[m.id]||(S.mm[m.id]={}),prova=!!S.prova[m.id];
+ var W=780,LH=36,GAP=8,GG=26,PAD=12,rx=8;
+ var gh=2*LH+GAP,H=PAD*2+4*gh+3*GG;
+ var rootX=6,rootW=150,bX=210,bW=170,lX=430,lW=W-lX-6;
+ var cy=H/2,svg='';
+ m.ramos.forEach(function(r,i){
+  var gy=PAD+i*(gh+GG),by=gy+gh/2,c=COL[i%4];
+  svg+='<path d="M'+(rootX+rootW)+' '+cy+' C'+(rootX+rootW+30)+' '+cy+' '+(bX-30)+' '+by+' '+bX+' '+by+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+  r.f.forEach(function(f,j){var ly=gy+j*(LH+GAP)+LH/2;
+   svg+='<path d="M'+(bX+bW)+' '+by+' C'+(bX+bW+24)+' '+by+' '+(lX-24)+' '+ly+' '+lX+' '+ly+'" fill="none" stroke="'+c+'" stroke-width="1.3"/>'});
+ });
+ m.ramos.forEach(function(r,i){
+  var gy=PAD+i*(gh+GG),by=gy+gh/2,c=COL[i%4],k='b'+i,showB=!prova||st[k];
+  var bl=showB?wrap(r.t,19):['?'];
+  svg+='<g class="branch'+(showB?'':' hidden leaf')+'" data-k="'+k+'"><rect x="'+bX+'" y="'+(by-21)+'" width="'+bW+'" height="42" rx="'+rx+'" fill="'+BG[i%4]+'" stroke="'+c+'" stroke-width="1.3"/>'+tx(bl,bX+12,by+4,14,'font-size="12.5" font-weight="700" fill="'+c+'"')+'</g>';
+  r.f.forEach(function(f,j){var ly=gy+j*(LH+GAP)+LH/2,kk=i+'-'+j,show=!!st[kk];
+   svg+='<g class="leaf'+(show?'':' hidden')+'" data-k="'+kk+'" tabindex="0" role="button" aria-label="'+(show?esc(f):'Revelar folha do ramo '+esc(r.t))+'"><rect x="'+lX+'" y="'+(ly-LH/2)+'" width="'+lW+'" height="'+LH+'" rx="7" fill="#fff" stroke="#d6e4dc"/>'+
+   tx(show?wrap(f,48):['revelar'],lX+12,ly+4,13,'font-size="12.5" fill="#253530"')+'</g>'});
+ });
+ var rl=wrap(m.root,15);
+ svg+='<rect x="'+rootX+'" y="'+(cy-Math.max(30,rl.length*10+14))+'" width="'+rootW+'" height="'+Math.max(60,rl.length*20+28)+'" rx="9" fill="#2a7a52"/>'+tx(rl,rootX+14,cy+5,19,'font-size="15" font-weight="800" fill="#fff"');
+ var tot=8,done=0;for(var i=0;i<4;i++)for(var j=0;j<2;j++)if(st[i+'-'+j])done++;
+ box.innerHTML='<div class="mmhead"><span class="k">'+done+'/'+tot+(prova?' · modo prova':'')+'</span><span class="mmtools noprint"><button data-mmall>Revelar tudo</button><button data-mmhide>Ocultar tudo</button><button data-mmprova>'+(prova?'Sair do modo prova':'Modo prova')+'</button></span></div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Mapa mental: '+esc(m.title)+'">'+svg+'</svg>';
+}
+function mapAct(box,act,k){var id=box.dataset.mm,st=S.mm[id]||(S.mm[id]={});
+ if(act==='leaf'){st[k]=1}
+ else if(act==='all'){for(var i=0;i<4;i++){st['b'+i]=1;for(var j=0;j<2;j++)st[i+'-'+j]=1}}
+ else if(act==='hide'){S.mm[id]={}}
+ else if(act==='prova'){S.prova[id]=!S.prova[id];S.mm[id]={}}
+ save();drawMap(box)}
+
+/* ---------------- exercícios ---------------- */
+var LET='ABCDE';
+function drawQuiz(box){var k=box.dataset.quiz,L=Q[k]||[],st=S.q[k]||(S.q[k]={});
+ var ac=0,re=0,rv=0;L.forEach(function(q,i){if(st[i]!=null&&q.tipo!=='ab'){re++;if(st[i]===1)ac++;else rv++}});
+ var h='<div class="score"><div class="s"><b>'+ac+'</b>Acertos</div><div class="s"><b>'+re+'/'+L.filter(function(q){return q.tipo!=='ab'}).length+'</b>Respondidas</div><div class="s"><b>'+rv+'</b>Para revisar</div><button class="btn ghost" data-qreset>Refazer exercícios</button></div>';
+ L.forEach(function(q,i){var a=st[i],lab=q.tipo==='mc'?'Múltipla escolha':q.tipo==='vf'?'Verdadeiro ou falso':'Resposta aberta';
+  h+='<div class="qbox'+(q.tipo==='ab'?' rv':'')+'" data-i="'+i+'"><div class="qn">Questão '+(i+1)+' <em>'+lab+'</em></div><div class="qt">'+esc(q.q)+'</div>';
+  if(q.tipo==='ab'){h+='<button class="btn ghost" data-rv>Revelar resposta</button><div class="ans">'+esc(q.resp)+'</div>'}
+  else{var ops=q.tipo==='vf'?['Verdadeiro','Falso']:q.ops,right=q.tipo==='vf'?(q.r?0:1):q.r,pick=S.q[k]['p'+i];
+   h+='<div class="opts">'+ops.map(function(o,j){var cls='';if(a!=null){if(j===right)cls=' ok';else if(j===pick)cls=' no'}
+    return '<button class="opt'+cls+'" data-o="'+j+'"'+(a!=null?' disabled':'')+'><span class="L">'+(q.tipo==='vf'?(j?'F':'V'):LET[j])+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+   h+='<div class="fb'+(a!=null?' show '+(a===1?'ok':'no'):'')+'"><b>'+(a===1?'Correto. ':'Resposta: '+(q.tipo==='vf'?(q.r?'Verdadeiro':'Falso'):LET[q.r])+'. ')+'</b>'+esc(q.ex)+'</div>';
+   h+='<div class="gab pdf-only"><b>Gabarito:</b> '+(q.tipo==='vf'?(q.r?'Verdadeiro':'Falso'):LET[q.r])+' — '+esc(q.ex)+'</div>'}
+  h+='</div>'});
+ box.innerHTML=h}
+function answer(box,i,o){var k=box.dataset.quiz,q=Q[k][i],right=q.tipo==='vf'?(q.r?0:1):q.r;S.q[k]=S.q[k]||{};
+ if(S.q[k][i]!=null)return;S.q[k][i]=o===right?1:0;S.q[k]['p'+i]=o;save();
+ var y=box.querySelector('[data-i="'+i+'"]').getBoundingClientRect().top;drawQuiz(box);
+ var nb=box.querySelector('[data-i="'+i+'"]');window.scrollBy(0,nb.getBoundingClientRect().top-y)}
+
+/* ---------------- flashcards ---------------- */
+function deckState(k){var L=C[k]||[],d=S.fc[k];if(!d||!Array.isArray(d.queue)||d.n!==L.length){d=S.fc[k]={n:L.length,queue:L.map(function(_,i){return i}),known:[],rev:0}}return d}
+function drawDeck(box){var k=box.dataset.deck,L=C[k]||[],d=deckState(k),cur=d.queue[0];
+ var h='<div class="dk-top"><span class="dk-stats"><b>'+d.known.length+'</b> de '+L.length+' dominados · '+d.queue.length+' na pilha · '+d.rev+' revisões</span><span><button class="btn ghost" data-fshuf>Embaralhar</button> <button class="btn ghost" data-freset>Reiniciar</button></span></div>';
+ if(cur==null)h+='<div class="box"><span class="lb">Pilha concluída</span><p>Todos dominados. Reinicie para repassar.</p></div>';
+ else h+='<div class="card3" data-flip tabindex="0" role="button" aria-label="Virar cartão"><div class="in"><div class="f"><span class="lbl">Cartão '+(cur+1)+' · frente</span><div class="txt">'+esc(L[cur].f)+'</div></div><div class="b"><span class="lbl">Verso</span><div class="txt">'+esc(L[cur].b)+'</div></div></div></div><div class="dk-ctl"><button class="btn bad" data-fno>Revisar de novo</button><button class="btn good" data-fok>Sei</button></div>';
+ h+='<table class="fl-list pdf-only"><thead><tr><th>Frente</th><th>Verso</th></tr></thead><tbody>'+L.map(function(c){return '<tr><td>'+esc(c.f)+'</td><td>'+esc(c.b)+'</td></tr>'}).join('')+'</tbody></table>';
+ box.innerHTML=h}
+function deckAct(box,a){var k=box.dataset.deck,d=deckState(k);
+ if(a==='ok'){var c=d.queue.shift();if(d.known.indexOf(c)<0)d.known.push(c)}
+ else if(a==='no'){d.queue.push(d.queue.shift());d.rev++}
+ else if(a==='shuf'){for(var i=d.queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=d.queue[i];d.queue[i]=d.queue[j];d.queue[j]=t}}
+ else if(a==='reset'){delete S.fc[k];deckState(k)}
+ save();drawDeck(box)}
+
+/* ---------------- progresso: capítulos lidos + prática ---------------- */
+S.lido=S.lido||{};
+function prog(){var caps=document.querySelectorAll('[data-cap]'),n=0;
+ caps.forEach(function(c){var on=!!S.lido[c.dataset.cap];if(on)n++;c.classList.toggle('lido',on);var cb=c.querySelector('[data-lido]');if(cb)cb.checked=on});
+ document.querySelectorAll('[data-toc]').forEach(function(a){a.classList.toggle('done',!!S.lido[a.dataset.toc])});
+ var tot=0,ok=0;
+ Object.keys(Q).forEach(function(k){Q[k].forEach(function(q,i){if(q.tipo==='ab')return;tot++;if(S.q[k]&&S.q[k][i]!=null)ok++})});
+ Object.keys(C).forEach(function(k){tot+=C[k].length;ok+=S.fc[k]&&S.fc[k].known?S.fc[k].known.length:0});
+ var b=document.getElementById('progbar'),t=document.getElementById('progtxt');
+ if(b)b.style.width=(caps.length?Math.round(n/caps.length*100):0)+'%';
+ if(t)t.textContent='Capítulos lidos: '+n+' de '+caps.length+(tot?' · '+Math.round(ok/tot*100)+'% dos exercícios e flashcards praticados':'')}
+
+/* ---------------- abas ---------------- */
+function tab(name){document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false')});
+ document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==name})}
+function goTo(id){var el=document.getElementById(id);if(!el)return;var pane=el.closest('[data-pane]');if(pane&&pane.hidden)tab(pane.dataset.pane);
+ setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-lido]');if(!c)return;if(c.checked)S.lido[c.dataset.lido]=1;else delete S.lido[c.dataset.lido];save()});
+
+/* ---------------- esquemas: blocos com detalhe ---------------- */
+document.querySelectorAll('.st,.br').forEach(function(n){if(n.querySelector('.dt')){n.classList.add('has');n.tabIndex=0;n.setAttribute('role','button')}});
+/* ---------------- eventos ---------------- */
+document.addEventListener('click',function(e){var t=e.target;
+ var tb=t.closest('[data-tab]');if(tb){tab(tb.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop-4,behavior:'smooth'});return}
+ var an=t.closest('a[href^="#"]');if(an&&an.getAttribute('href').length>1){e.preventDefault();goTo(an.getAttribute('href').slice(1));return}
+ var leaf=t.closest('.mm .leaf');if(leaf){mapAct(leaf.closest('.mm'),'leaf',leaf.dataset.k);return}
+ var mb=t.closest('[data-mmall],[data-mmhide],[data-mmprova]');if(mb){mapAct(mb.closest('.mm'),'mmall' in mb.dataset?'all':'mmhide' in mb.dataset?'hide':'prova');return}
+ var o=t.closest('.opt');if(o&&!o.disabled){var qb=o.closest('.qbox');answer(o.closest('.quiz'),+qb.dataset.i,+o.dataset.o);return}
+ if(t.closest('[data-qreset]')){var qz=t.closest('.quiz');S.q[qz.dataset.quiz]={};save();drawQuiz(qz);return}
+ var rv=t.closest('[data-rv]');if(rv){var a=rv.parentNode.querySelector('.ans');a.classList.toggle('show');rv.textContent=a.classList.contains('show')?'Ocultar resposta':'Revelar resposta';return}
+ var hs=t.closest('.has');if(hs){hs.classList.toggle('open');return}
+ var f=t.closest('[data-flip]');if(f){f.classList.toggle('flip');return}
+ var fb=t.closest('[data-fok],[data-fno],[data-fshuf],[data-freset]');if(fb){deckAct(fb.closest('.deck'),'fok' in fb.dataset?'ok':'fno' in fb.dataset?'no':'fshuf' in fb.dataset?'shuf':'reset')}
+});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;
+ if(t.matches&&(t.matches('.mm .leaf')||t.matches('[data-flip]')||t.matches('.has'))){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+document.querySelectorAll('.mm').forEach(drawMap);
+document.querySelectorAll('.quiz').forEach(drawQuiz);
+document.querySelectorAll('.deck').forEach(drawDeck);
+prog();
+if(location.hash)goTo(location.hash.slice(1));
+/* embutida no app: sem cabeçalho próprio; «Praticar no Treino» troca a aba do app sem recarregar */
+var EMB=/[?&]embed=1/.test(location.search)&&window.parent!==window;
+if(EMB){document.body.classList.add('embed');
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/?sxAbrir"]');if(!a)return;e.preventDefault();try{window.parent.postMessage({sinus:'abrirTreino'},location.origin)}catch(x){}},true);
+ document.querySelectorAll('a[href="/"]').forEach(function(a){a.target='_top'});}
+})();
+
+
+(function(){var K='sinus.imagenologia.final.ess',b=document.getElementById('essBtn');if(!b)return;
+function set(on){document.body.classList.toggle('ess',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'📖 Mostrar tudo':'⚡ Só o essencial';try{localStorage.setItem(K,on?'1':'')}catch(e){}}
+var on=false;try{on=localStorage.getItem(K)==='1'}catch(e){}set(on);
+b.addEventListener('click',function(){set(!document.body.classList.contains('ess'))});})();
+</script>
+</body>
+</html>

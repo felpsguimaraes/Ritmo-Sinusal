@@ -578,7 +578,9 @@
       extra: 'Os exercícios desta apostila (122 questões com correção na hora) estão na aba Treino da matéria.' },
     farmacologia: { ler: '/aulas/apostila-farmacologia-final/', titulo: 'Farmacología · Prova final',
       outros: [{ t: 'Apostila da P2', href: '/aulas/apostila-farmacologia/' }],
-      extra: 'Esta apostila traz o treino da prova final dentro dela: múltipla escolha, completa, cita, simulado 10 + 3 + 2 e flashcards.' }
+      extra: 'Esta apostila traz o treino da prova final dentro dela: múltipla escolha, completa, cita, simulado 10 + 3 + 2 e flashcards.' },
+    imagenologia: { ler: '/aulas/apostila-imagenologia/', titulo: 'Imagenología · Prova final',
+      extra: 'O simulado (V/F, múltipla escolha e pareie) e os flashcards «Qual exame?» ficam dentro da própria apostila, nas abas Simulado e Exames.' }
   };
   /* apostilas da parte prática (modo Prática da matéria) */
   var APOSTILAS_PRATICA = {
@@ -1029,7 +1031,10 @@
       '<div class="glass sxBlock"><span class="eyebrow">Farmacología I · P2 (Clases 6 a 9)</span><h3>SNA, colinérgicos, adrenérgicos, AINEs, opioides e corticoides</h3>' +
       '<p class="soft" style="font-size:12.5px;line-height:1.65">Esquemas interativos, mapas mentais para completar, exercícios e flashcards, com os resumos manuscritos integrados.</p>' +
       '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-farmacologia/">Ler na tela</a></div></div>' +
-      '<div class="glass sxBlock"><span class="eyebrow">Próximas apostilas</span><p class="soft" style="font-size:12.5px;margin-top:6px">Semiología, Fisiopatología, Imagenología e Medicina de la Familia estão em preparação.</p></div>' +
+      '<div class="glass sxBlock"><span class="eyebrow">Imagenología · Prova final</span><h3>Só o que ele disse no repaso que vai cobrar</h3>' +
+      '<p class="soft" style="font-size:12.5px;line-height:1.65">Qual exame pedir, RX de tórax e abdome da P1, TC de crânio, HSA e AVC da P2, simulado no formato dele e flashcards.</p>' +
+      '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-imagenologia/">Ler na tela</a></div></div>' +
+      '<div class="glass sxBlock"><span class="eyebrow">Próximas apostilas</span><p class="soft" style="font-size:12.5px;margin-top:6px">Semiología, Fisiopatología e Medicina de la Familia estão em preparação.</p></div>' +
       '<div class="glass adminBlock"><input id="apostSearch" oninput="filterApostilas()" placeholder="Buscar pelo título, matéria ou tipo..."><div id="apostList"></div></div>';
     filterApostilas();
   };
