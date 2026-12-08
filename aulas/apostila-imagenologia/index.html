@@ -323,7 +323,7 @@ figcaption{font-size:13.5px;color:var(--mut);padding:6px 4px 2px;line-height:1.4
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .g2>.box,.g2>.tw,.g2>figure,.g3>figure{margin:0}
-@media (max-width:640px){.g2,.g3{grid-template-columns:1fr}.hero{min-height:160px;padding:18px}.banner{min-height:130px;padding:16px 18px}}
+@media (max-width:640px){.g2,.g3{grid-template-columns:1fr}.g3,.g2:has(>figure){grid-template-columns:1fr 1fr;gap:8px}.g2:has(>figure) figcaption,.g3 figcaption{font-size:12.5px}.hero{min-height:160px;padding:18px}.banner{min-height:130px;padding:16px 18px}}
 details.dd{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:10px 14px;margin:10px 0;background:#fbfdfc}
 details.dd summary{cursor:pointer;font-weight:700;color:var(--acc-d)}
 details.caso{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;background:#fff;break-inside:avoid}
@@ -336,6 +336,12 @@ details.caso.img summary img{display:block;width:100%;max-height:340px;object-fi
 .esswrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 #essBtn[aria-pressed="true"]{background:linear-gradient(160deg,#2a8d74,#176e5b);color:#fff;border-color:transparent}
 body.ess .det{display:none!important}
+dialog#zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog#zoom::backdrop{background:rgba(5,20,16,.88)}
+dialog#zoom img{display:block;max-width:96vw;max-height:84vh;border-radius:12px;background:#000}
+dialog#zoom p{color:#e6f2ed;font-size:14px;margin:8px 4px 0;max-width:90vw}
+dialog#zoom button{position:fixed;top:12px;right:12px;border-radius:999px;border:0;background:#fff;color:#0c4a3b;font:700 15px var(--f);padding:8px 14px}
+figure.fig img{cursor:zoom-in}
 [data-pane="exame"] .deck{margin-bottom:8px}
 @media (max-width:640px){nav.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto}nav.tabs button{padding:8px 12px;font-size:14.5px;flex:none}}
 @media print{.hero,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}details.caso .ans,details.dd>*{display:block}}
@@ -349,7 +355,7 @@ body.ess .det{display:none!important}
 <h1>Apostila de imagenología</h1>
 <p class="lede">Só o que o Dr. Kevin Feijó disse no repaso que vai cobrar, com o material da P1 (RX de tórax e abdome) e da P2 (TC de crânio, HSA e AVC). Português com os termos em espanhol, como saem na prova.</p>
 <div class="hero" style="--img:url(img/bn-hero.jpg)"><div><span class="eyebrow">Repaso final · 30/11/2026</span><h2>Menos de 40 questões, quase todas fechadas</h2><p>6 iguais às da P1 e P2 · 2 imagens (RX e TC) · eco e RM só em caso clínico</p>
-<div class="chips"><span>12 capítulos</span><span>43 questões</span><span>34 flashcards</span></div></div></div>
+<div class="chips"><span>12 capítulos</span><span>49 questões</span><span>39 flashcards</span></div></div></div>
 <div class="progress"><i id="progbar"></i></div>
 <div class="mini" id="progtxt">Capítulos lidos: 0 de 12</div>
 </header>
@@ -361,7 +367,7 @@ body.ess .det{display:none!important}
 </nav>
 <main>
 <div data-pane="apostila">
-<div class="howto glass"><div class="legend"><span><mark class="my">amarelo</mark> cai na prova</span><span><mark class="mr">vermelho</mark> pegadinha / erro clássico</span><span><span class="tag rf">REPASO</span> falado no repaso final</span><span><span class="tag p1">P1</span><span class="tag p2">P2</span> parciais</span><span><span class="src">mm:ss</span> minuto do áudio 30-11</span></div>
+<div class="howto glass"><div class="legend"><span><mark class="my">amarelo</mark> cai na prova</span><span><mark class="mr">vermelho</mark> pegadinha / erro clássico</span><span><span class="tag rf">REPASO</span> falado no repaso final</span><span><span class="tag p1">P1</span><span class="tag p2">P2</span> parciais</span><span><span class="src">mm:ss</span> repaso final (30/11)</span><span><span class="src">P2 mm:ss</span> repaso da P2</span><span>toque na imagem para ampliar</span></div>
 <div class="esswrap"><button type="button" class="btn ghost" id="essBtn" aria-pressed="false">⚡ Só o essencial</button><span class="mini">Esconde os detalhes de apoio e deixa só o que ele destacou.</span></div></div>
 <nav class="toc" aria-label="Capítulos"><a href="#cap01" data-toc="01">01. Como vai ser a prova</a><a href="#cap02" data-toc="02">02. Qual exame pedir</a><a href="#cap03" data-toc="03">03. RX, TC, eco e RM</a><a href="#cap04" data-toc="04">04. Tórax</a><a href="#cap05" data-toc="05">05. Esôfago e abdome</a><a href="#cap06" data-toc="06">06. Casos da P1</a><a href="#cap07" data-toc="07">07. TC de crânio</a><a href="#cap08" data-toc="08">08. HSA e HIC</a><a href="#cap09" data-toc="09">09. AVC</a><a href="#cap10" data-toc="10">10. Questão de imagem</a><a href="#cap11" data-toc="11">11. V/F e pareie</a><a href="#cap12" data-toc="12">12. Pegadinhas</a></nav>
 
@@ -398,12 +404,22 @@ body.ess .det{display:none!important}
 <tr><td>Dor abdominal "em punhalada", abdome em tábua</td><td><b>RX de tórax de pé</b></td><td>Pneumoperitônio (ar sob o diafragma). <span class="src">23:26</span></td></tr>
 <tr><td>Vômitos, distensão, sem eliminar gases</td><td><b>RX simples de abdome</b></td><td>Delgado: <span class="es">escalera / pila de monedas</span>. Cólon: <span class="es">grano de café</span>. <span class="src">16:39</span></td></tr>
 <tr><td>IC com FEVE e FEVD baixas (mista)</td><td><b>Ecocardiograma (+ ECG) e RX de tórax</b></td><td>RX porque há comprometimento esquerdo / suspeita de edema de pulmão. <span class="src">18:05</span></td></tr>
-<tr><td>Suspeita de <b>AVC, HSA, hematoma, TCE</b></td><td><mark class="my"><b>TC de crânio SIMPLES</b></mark></td><td>Para todos, sem contraste. Padrão-ouro vascular = <b>angiografia</b>, mas não é o inicial. <span class="src">46:49 · RP2</span></td></tr>
+<tr><td>Suspeita de <b>AVC, HSA, hematoma, TCE</b></td><td><mark class="my"><b>TC de crânio SIMPLES</b></mark></td><td>Para todos, sem contraste. Padrão-ouro vascular = <b>angio-TC</b>, mas não é o inicial; RM é melhor, porém "custa caro e demora". <span class="src">46:49 · P2 07:02</span></td></tr>
 <tr><td>Suspeita de HSA <b>sem tomógrafo</b></td><td><b>Punção lombar</b></td><td>Entre <b>L3–L4 ou L4–L5</b> (sempre abaixo de L2). LCR alaranjado/avermelhado = sangue. <span class="src">39:56</span></td></tr>
 </tbody></table></div>
 <div class="box"><span class="lb">Duas frases dele para gravar</span>
 <p>"<b>Sinal de Murphy é só ecografia. Eco-FAST é só quando o paciente é vítima de trauma.</b>" <span class="src">28:22</span></p>
 <p>"Se eu mencionar ligamento, tendão ou nervo, <b>vai ser ressonância como resposta</b>", independente da localização. <span class="src">00:48</span></p></div>
+<h4 class="sub">Eco-FAST: as 4 janelas que ele citou</h4>
+<p>"A gente vai buscar principalmente líquido nos locais onde ele mais se acumula." <span class="src">08:35</span></p>
+<div class="g2">
+<figure class="fig"><img loading="lazy" alt="FAST janela pericárdica com derrame" src="img/fast-pericardio.jpg"><figcaption><b>1 · Pericárdica</b>: derrame pericárdico / tamponamento.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="FAST janela hepatorrenal com líquido livre" src="img/fast-morrison.jpg"><figcaption><b>2 · Morrison</b> (hepatorrenal): faixa escura de líquido entre fígado e rim.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="FAST janela esplenorrenal" src="img/fast-esplenico.jpg"><figcaption><b>3 · Esplênica</b>: baço e rim esquerdo.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="FAST janela pélvica com líquido livre" src="img/fast-pelvico.jpg"><figcaption><b>4 · Pélvica</b>: líquido atrás da bexiga (Douglas).</figcaption></figure>
+</div>
+<p class="mini">Imagens dos slides "Ecografía general y ECO-FAST" do professor.</p>
+<figure class="fig det narrow"><img loading="lazy" alt="Ecografia de vesícula com cálculos" src="img/eco-vesicula.jpg"><figcaption>Murphy positivo → eco: vesícula com cálculos e sombra acústica.</figcaption></figure>
 </article>
 
 <article class="cap" id="cap03" data-cap="03"><div class="head"><div><span class="num">03 · A prova e os exames</span><h3>RX, TC, eco e RM: o básico que vira V/F</h3></div><label class="check"><input type="checkbox" data-lido="03"> Já estudei</label></div>
@@ -414,7 +430,16 @@ body.ess .det{display:none!important}
 <tr><td><b>RM</b></td><td><mark class="my"><b>Não</b></mark></td><td>Intensidade de sinal (hiper/iso/hipointenso)</td><td>Única restrição: <b>material ferromagnético</b>. Placa de <b>titânio</b> não é ferromagnética → pode, avisando a equipe.</td></tr>
 </tbody></table></div>
 <p class="quote">"Ultrassonografia e ressonância expõem à radiação? Não! Única observação na RM é não portar material ferromagnético." <span class="src">21:45</span></p>
-<p class="mini">Ponderações da RM (T1, T2, FLAIR) ficaram de fora: na final a RM só entra como indicação em caso clínico, e no repaso da P2 ele disse "não vou cobrar ressonância". <span class="src">00:00 · RP2</span></p>
+<h4 class="sub">Pareie que ele anunciou: radiolúcido × radiopaco</h4>
+<p>"Essa pareia: radiolúcido e radiopaco, né? Ar, água, osso, ferro…" <span class="src">21:45</span></p>
+<div class="tw"><table class="t"><thead><tr><th>Estrutura</th><th>Na RX</th></tr></thead><tbody>
+<tr><td><b>Ar</b></td><td><b>Radiolúcido</b>: deixa passar o raio, fica <b>preto</b></td></tr>
+<tr><td><b>Água</b> / partes moles</td><td>Densidade intermediária (cinza)</td></tr>
+<tr><td><b>Osso</b></td><td><b>Radiopaco</b>: branco</td></tr>
+<tr><td><b>Ferro</b> / metal</td><td><b>Radiopaco</b>: o mais branco</td></tr>
+</tbody></table></div>
+<p class="mini">Ordem das 5 densidades no material da P1: metal › cálcio › água/partes moles › gordura › ar.</p>
+<p class="mini">Ponderações da RM (T1, T2, FLAIR) ficaram de fora: na final a RM só entra como indicação em caso clínico, e no repaso da P2 ele disse "não vou cobrar ressonância na prova de vocês". <span class="src">00:00 · P2 15:48</span></p>
 </article>
 </section>
 
@@ -430,8 +455,9 @@ body.ess .det{display:none!important}
 
 <h4 class="sub">DPOC enfisematoso (tórax em tonel)</h4>
 <div class="box"><p>Na PA: <mark class="my"><b>costelas horizontalizadas</b></mark> (nunca verticalizadas), <b>espaços intercostais aumentados</b> e pulmão <b>hiperinsuflado</b> ("pretão": cabe mais ar, mas troca menos). <span class="src">20:33</span></p>
+<p>Na alternativa "horizontalizadas ou verticalizadas": "Vertical, gente, ninguém nunca vai ficar!" Mais ar, menos troca: o paciente pode estar cianótico. <span class="src">20:33</span></p>
 <p class="det">No caso da P1: cúpulas diafragmáticas aplanadas, espaço claro retroesternal aumentado e <span class="es">corazón en gota</span>.</p></div>
-<figure class="fig"><img loading="lazy" alt="RX de tórax de EPOC" src="img/epoc.jpg"><figcaption>EPOC/enfisema: hiperinsuflação, diafragmas aplanados, <i>corazón en gota</i>.</figcaption></figure>
+<figure class="fig narrow"><img loading="lazy" alt="Enfisema em PA e perfil" src="img/enfisema.jpg"><figcaption>Enfisema em PA e perfil: pulmões hiperinsuflados, cúpulas aplanadas.</figcaption></figure>
 
 <h4 class="sub">Edema agudo de pulmão (EAP)</h4>
 <div class="box warn"><span class="lb">O raciocínio que ele cobra</span>
@@ -441,18 +467,21 @@ body.ess .det{display:none!important}
 <li><mark class="mr">EAP <b>não</b> se drena mecanicamente</mark>: o tratamento é <b>farmacológico (diurético)</b>.</li>
 <li>Ortopneia e DPN = congestão pulmonar cardiogênica. Expectoração <b>rosada e espumosa</b> no caso dele.</li>
 <li class="det">Pode ser transitória (tamponamento: tira o líquido do pericárdio e resolve) ou permanente (IC estrutural com fração de ejeção baixa).</li>
+<li>IC: "vocês só vão pedir o raio-X de tórax se a suspeita for coração esquerdo". No caso da IC mista (FEVE 35%, FEVD 32%): <b>eletro + eco + RX de tórax</b>. <span class="src">18:05</span></li>
+<li class="det">O rim também pode dar EAP, "mas se eu for colocar, eu vou colocar a parte cardiogênica". <span class="src">12:43</span></li>
 </ul></div>
 <figure class="fig"><img loading="lazy" alt="RX de edema agudo de pulmão" src="img/eap.jpg"><figcaption>EAP: infiltrado alveolar bilateral peri-hilar (<i>alas de mariposa</i>).</figcaption></figure>
 
 <h4 class="sub">Derrame pleural</h4>
 <div class="box"><p>RX: <b>nível hídrico</b>, <span class="es">signo del menisco (Damoiseau)</span>, <b>apagamento do seio costofrênico</b>. <span class="src">30:54</span></p>
 <p><mark class="mr"><b>Trepopneia = derrame pleural UNILATERAL</b></mark>, não bilateral. <span class="src">21:45</span></p></div>
-<figure class="fig"><img loading="lazy" alt="RX com derrame pleural e sinal do menisco" src="img/derrame.jpg"><figcaption>Derrame pleural com <i>signo del menisco</i>.</figcaption></figure>
+<p class="mini">No caso do derrame, ele aceita qualquer forma de descrever: nível hídrico, Damoiseau, apagamento do seio costofrênico ou presença de líquido. Trepopneia = o paciente alivia deitado de um lado. <span class="src">30:54 · 21:45</span></p>
+<figure class="fig narrow"><img loading="lazy" alt="RX com derrame pleural direito e o traçado do menisco" src="img/derrame-menisco.jpg"><figcaption>Derrame pleural direito: a curva sobe em direção à parede lateral (menisco de Ellis-Damoiseau).</figcaption></figure>
 
 <h4 class="sub">Pneumonia</h4>
 <div class="box"><p>Escarro amarelado, tosse, estertores crepitantes e MV diminuído em lobo médio e inferior direito → <mark class="my"><b>RX simples de tórax</b></mark>. <span class="src">28:22</span></p>
 <p class="det">No material da P1: consolidação com <b>broncograma aéreo</b> (neumonía lobar), sem perda de volume.</p></div>
-<figure class="fig det"><img loading="lazy" alt="RX de neumonía" src="img/neumonia.jpg"><figcaption>Neumonía: zona de consolidação parenquimatosa (caso 2 do banco da P1).</figcaption></figure>
+<figure class="fig det narrow"><img loading="lazy" alt="RX de pneumonia" src="img/pneumonia.jpg"><figcaption>Pneumonia: opacidade de consolidação ocupando uma região pulmonar.</figcaption></figure>
 </article>
 
 <article class="cap" id="cap05" data-cap="05"><div class="head"><div><span class="num">05 · Tórax e abdome</span><h3>Esôfago e abdome <span class="tag p1">P1</span></h3></div><label class="check"><input type="checkbox" data-lido="05"> Já estudei</label></div>
@@ -463,17 +492,19 @@ body.ess .det{display:none!important}
 <li><b>Não é confirmatória.</b> Padrão-ouro: <mark class="my"><b>manometria esofágica</b></mark>.</li>
 <li>Mecanismo: falha do <b>plexo mioentérico de Auerbach</b>, que inerva o esôfago (problema de sistema nervoso).</li>
 <li><mark class="mr">Pegadinha: trocarem "disfagia" por "dispneia" no V/F.</mark> <span class="src">22:55</span></li>
+<li>"Ecografia esofágica é padrão-ouro?" Falso: "o esôfago tá lá atrás, no mediastino, não tem como fazer ecografia de esôfago". <span class="src">30:03</span></li>
 </ul></div>
 <figure class="fig narrow"><img loading="lazy" alt="Esofagograma baritado de acalasia" src="img/acalasia.jpg"><figcaption>Esofagograma baritado: esôfago dilatado com afilamento distal.</figcaption></figure>
 
 <h4 class="sub">Obstrução intestinal (RX simples de abdome)</h4>
 <div class="g2">
-<div class="box"><span class="lb">Delgado</span><p><span class="es">Escalera / empilhamento de moedas</span> na região mesentérica (central). <span class="src">16:39</span></p></div>
-<div class="box"><span class="lb">Cólon</span><p><span class="es">Grano de café</span>: distensão gigante = <b>volvo</b> (o intestino torce sobre si). <span class="src">16:39</span></p></div>
+<div class="box"><span class="lb">Delgado</span><p><span class="es">Escalera / empilhamento de moedas</span> na região mesentérica (central). Nas alternativas dele: esôfago, piloro, grosso ou delgado → <b>delgado</b>. <span class="src">16:39</span></p></div>
+<div class="box"><span class="lb">Cólon</span><p><span class="es">Grano de café</span>: distensão gigante = <b>volvo</b> (o intestino torce sobre si). É cólon porque "o delgado não tem tanta capacidade de distender, ia romper antes". <span class="src">16:39</span></p></div>
 </div>
-<div class="g2">
-<figure class="fig"><img loading="lazy" alt="RX de obstrução de delgado" src="img/delgado.jpg"><figcaption>Delgado: níveis hidroaéreos escalonados, alças centrais.</figcaption></figure>
-<figure class="fig"><img loading="lazy" alt="RX com sinal do grão de café" src="img/cafe.jpg"><figcaption><i>Grano de café</i> = volvo.</figcaption></figure>
+<div class="g3">
+<figure class="fig"><img loading="lazy" alt="RX de abdome com pilha de moedas" src="img/rx-moedas.jpg"><figcaption><i>Pila de monedas</i>: pregas que cruzam toda a alça delgada.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="RX de abdome com níveis em escada" src="img/rx-escada.jpg"><figcaption><i>Escalera</i>: níveis hidroaéreos em alturas diferentes.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="RX de abdome com grão de café" src="img/rx-cafe.jpg"><figcaption><i>Grano de café</i>: alça de cólon gigante, volvo.</figcaption></figure>
 </div>
 
 <h4 class="sub">Pneumoperitônio</h4>
@@ -509,10 +540,10 @@ body.ess .det{display:none!important}
 
 <article class="cap" id="cap07" data-cap="07"><div class="head"><div><span class="num">07 · Neuroimagem</span><h3>TC de crânio: ler a imagem <span class="tag p2">P2</span></h3></div><label class="check"><input type="checkbox" data-lido="07"> Já estudei</label></div>
 <div class="box warn"><span class="lb">Regras de leitura</span><ul class="pl">
-<li><mark class="my"><b>Sangue agudo = hiperdenso (branco).</b></mark> LCR = preto. <b>Isquemia = hipodensa (cinza escuro).</b> <span class="src">RP2</span></li>
-<li>Você olha o paciente <b>pelos pés</b>: <mark class="mr">o lado esquerdo da tela é o lado DIREITO do paciente</mark>. <span class="src">RP2</span></li>
-<li>Se a imagem mostrar <b>só cinza escuro isolado</b>, ele está falando de <b>AVC isquêmico</b>, não de hematoma crônico. <span class="src">RP2</span></li>
-<li>Exame inicial para todos (epidural, subdural, intraparenquimatoso, isquêmico, hemorrágico, HSA): <b>TC simples de crânio</b>, sem contraste. <span class="src">RP2</span></li>
+<li><mark class="my"><b>Sangue agudo = hiperdenso (branco).</b></mark> LCR = preto. <b>Isquemia = hipodensa (cinza escuro).</b> <span class="src">P2 15:48</span></li>
+<li>Você olha o paciente <b>pelos pés</b>: <mark class="mr">o lado esquerdo da tela é o lado DIREITO do paciente</mark>. <span class="src">P2 00:00</span></li>
+<li>Se a imagem mostrar <b>só cinza escuro isolado</b>, ele está falando de <b>AVC isquêmico</b>, não de hematoma crônico. <span class="src">P2 32:18</span></li>
+<li>Exame inicial para todos (epidural, subdural, intraparenquimatoso, isquêmico, hemorrágico, HSA): <b>TC simples de crânio</b>, sem contraste. Padrão-ouro = angio-TC, mas "não é viável como exame inicial". <span class="src">P2 07:02</span></li>
 </ul></div>
 
 <figure class="fig dark">
@@ -531,7 +562,20 @@ body.ess .det{display:none!important}
 <tr><td><b>Intraparenquimatoso</b></td><td>Dentro do parênquima, <b>afastado do osso</b></td><td>"Bolinha" hiperdensa com halo hipodenso.</td></tr>
 <tr><td><b>HSA</b></td><td>Espaço subaracnoideo</td><td>Sangue "desenhando" cisternas da base, fissuras e sulcos (por gravidade acumula na base).</td></tr>
 </tbody></table></div>
-<p class="quote">"Meia lua é subdural, bolinha é epidural." <span class="src">RP2</span></p>
+<p class="quote">"Hematoma epidural e subdural não tem como errar, porque é meia-lua e bolinha! Meia-lua é subdural, bolinha é epidural." <span class="src">P2 45:44</span></p>
+<h4 class="sub">TCs reais dos slides dele</h4>
+<div class="g3">
+<figure class="fig"><img loading="lazy" alt="TC de crânio com sangue nas cisternas da base" src="img/tc-hsa.jpg"><figcaption><b>HSA</b>: sangue hiperdenso nas cisternas e fissuras. Por gravidade, "desenha" a base do crânio.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="TC de crânio com hematoma intraparenquimatoso" src="img/tc-hip.jpg"><figcaption><b>Intraparenquimatoso</b>: coleção branca no meio do parênquima, afastada do osso.</figcaption></figure>
+<figure class="fig"><img loading="lazy" alt="TC de crânio com área hipodensa de infarto" src="img/tc-infarto.jpg"><figcaption><b>AVC isquêmico</b>: área hipodensa (cinza escuro) num território arterial.</figcaption></figure>
+</div>
+<p class="mini">Imagens dos slides "TC de cráneo" do professor (diap. 73, 91 e 100).</p>
+<div class="box warn"><span class="lb">Na imagem, o nome é o da coleção</span>
+<p>Se a TC mostra sangue no meio do parênquima, escreva <mark class="my"><b>hematoma intraparenquimatoso</b></mark>, não "AVC hemorrágico": "você não vai classificar como AVC hemorrágico só de bater o olho, porque vai tá só a imagem". O AVC hemorrágico (rotura de aneurisma) é a causa provável. <span class="src">P2 23:41</span></p></div>
+<details class="dd det"><summary>Agudo e crônico na mesma imagem</summary>
+<p><b>Dia 1:</b> hematoma hiperdenso (branco). <b>Dia 7:</b> o sangue começa a drenar e aparece um halo hipodenso (isquemia e inflamação pela compressão). <b>Dia 30:</b> sem sangue, fica só a hipodensidade. Por isso a mesma imagem pode ter componente agudo (branco) e crônico (cinza escuro). <span class="src">P2 15:48 · 17:56 · 51:29</span></p>
+<p>Se houve destruição de parênquima, o espaço fica <b>preto</b> = preenchido por <b>LCR</b> (encefalomalácia). <span class="src">P2 22:11</span></p>
+<p class="mini">"Eu preciso que vocês lembrem do formato das coleções de sangue." <span class="src">P2 15:48</span></p></details>
 <p class="mini">Por que este capítulo entra: na final ele prometeu 2 imagens, "provavelmente uma TC e um raio-X", e questões iguais às da P2. A TC de crânio é a da P2. <span class="src">05:02</span></p>
 </article>
 
@@ -540,9 +584,9 @@ body.ess .det{display:none!important}
 <div class="box warn"><ul class="pl">
 <li>Sintoma mais característico: <mark class="my"><b>cefaleia aguda global de forte intensidade</b></mark>, "a pior dor de cabeça da vida", pico máximo em <b>menos de 1 minuto</b>. <span class="src">37:41</span></li>
 <li>Sinais de <b>meningite química</b>: <mark class="my"><b>Brudzinski e Kernig</b></mark> (rigidez de nuca; dor ao fletir/elevar o membro inferior). <span class="src">38:23</span></li>
-<li>Exame: <b>TC simples de crânio</b>. <b>Sem TC → punção lombar</b> (eco não passa o osso).</li>
+<li>Exame: <b>TC simples de crânio</b>. <b>Sem TC → punção lombar</b>: "ultrassonografia não vai nem passar o osso". LCR normal é límpido; <b>alaranjado ou avermelhado = sangue</b>. <span class="src">37:51 · P2 09:00</span></li>
 <li>Punção: <mark class="my"><b>entre L3–L4 ou L4–L5</b></mark>, sempre <b>abaixo de L2</b>, porque a medula vai no máximo até <b>L1–L2</b>. Vale para qualquer punção lombar. <span class="src">39:56</span></li>
-<li>A punção só serve na suspeita de <b>HSA</b>; em hematoma ou AVC "não vai adiantar". <span class="src">RP2</span></li>
+<li>A punção só serve na suspeita de <b>HSA</b>; em hematoma ou AVC "não vai adiantar". <span class="src">P2 09:00</span></li>
 </ul></div>
 
 <h4 class="sub">Escala de Fisher modificada (imagem)</h4>
@@ -554,8 +598,9 @@ body.ess .det{display:none!important}
 <tr><td><b>4</b></td><td><b>Grossa</b></td><td><b>Com</b> hemorragia intraventricular</td></tr>
 </tbody></table></div>
 <div class="box warn"><span class="lb">Atenção a duas confusões</span>
-<p><b>1)</b> No repaso da P2 ele projetou a <b>modificada</b> (com grau 0) e disse que a antiga "caiu por terra" porque chamava a TC normal de grau 1. A regra é a mesma nas duas: <b>fina × grossa</b> e <b>sem × com ventrículo</b>. <span class="src">43:40 · RP2</span></p>
-<p><b>2)</b> <mark class="mr"><b>Fisher = imagem (TC). Hunt-Hess = clínica</b></mark> (estado neurológico). Ele avisou do V/F: "coleção grossa hiperdensa, sem afetação intraventricular, é Fisher 2" → <b>falso, é grau 3</b>. <span class="src">RP2</span></p></div>
+<p><b>1)</b> No repaso da P2 ele projetou a <b>modificada</b> (com grau 0) e disse que a antiga "caiu por terra" porque chamava a TC normal de grau 1. A regra é a mesma nas duas: <b>fina × grossa</b> e <b>sem × com ventrículo</b>. <span class="src">43:39 · P2 26:26</span></p>
+<p><b>2)</b> <mark class="mr"><b>Fisher = imagem (TC). Hunt-Hess = clínica</b></mark> (estado neurológico). Ele avisou do V/F: "coleção grossa hiperdensa, sem afetação intraventricular, é Fisher 2" → <b>falso, é grau 3</b>. <span class="src">P2 31:20 · 55:48</span></p>
+<p><b>3)</b> Ele prometeu não pôr imagem ambígua: "ou uma bem espessa ou uma bem fininha". Olhe a espessura e depois o ventrículo: <b>ventrículo preto</b> (mesmo comprimido) = sem sangue → grau 3; sangue no corno posterior dos ventrículos laterais → grau 4. <span class="src">P2 41:31 · 54:11</span></p></div>
 
 <h4 class="sub">Hipertensão intracraniana (HIC)</h4>
 <div class="box"><ul class="pl">
@@ -566,7 +611,7 @@ body.ess .det{display:none!important}
 
 <article class="cap" id="cap09" data-cap="09"><div class="head"><div><span class="num">09 · Neuroimagem</span><h3>AVC: território, lado e lobo <span class="tag p2">P2</span></h3></div><label class="check"><input type="checkbox" data-lido="09"> Já estudei</label></div>
 <div class="box warn"><span class="lb">Regra do lado</span>
-<p><mark class="my"><b>Cérebro cruza</b></mark>: lesão à direita → sintomas à <b>esquerda</b> (contralateral). <mark class="my"><b>Cerebelo não cruza</b></mark>: lesão à direita → sintomas à <b>direita</b> (ipsilateral). <mark class="mr">Cuidado com as palavras parecidas: artéria cerebral × artéria cerebelar.</mark> <span class="src">RP2</span></p></div>
+<p><mark class="my"><b>Cérebro cruza</b></mark>: lesão à direita → sintomas à <b>esquerda</b> (contralateral). <mark class="my"><b>Cerebelo não cruza</b></mark>: lesão à direita → sintomas à <b>direita</b> (ipsilateral). <mark class="mr">Cuidado com as palavras parecidas: artéria cerebral × artéria cerebelar.</mark> "Lê a prova com calma!" <span class="src">P2 05:51 · 36:00</span></p></div>
 
 <figure class="fig">
 <svg viewBox="0 0 520 300" role="img" aria-label="Territórios arteriais num corte axial">
@@ -584,20 +629,20 @@ body.ess .det{display:none!important}
 <figcaption>Esquema simplificado dos territórios (corte axial). Sintomas segundo o repaso final.</figcaption></figure>
 
 <div class="tw"><table class="t"><thead><tr><th>Território / área</th><th>O que o paciente apresenta</th></tr></thead><tbody>
-<tr><td>Artéria cerebral <b>média</b> <span class="src">45:33</span></td><td><b>Hemiparesia e hemi-hipoestesia contralaterais</b> (giros pré e pós-central). O AVC mais clássico.</td></tr>
+<tr><td>Artéria cerebral <b>média</b> <span class="src">45:33</span></td><td><b>Hemiparesia e hemi-hipoestesia contralaterais</b> (giros pré e pós-central): hipoestesia, queda da face e perda de força do outro lado. O AVC mais clássico. <span class="src">P2 38:57</span></td></tr>
 <tr><td>Artéria <b>cerebelar</b> (superior, inferior ou posterior) <span class="src">45:54</span></td><td><b>Incoordenação motora e perda de equilíbrio IPSILATERAIS</b>; não altera sensibilidade.</td></tr>
 <tr><td>Artéria cerebral <b>posterior</b> (lobo occipital) <span class="src">46:25</span></td><td><b>Visão borrosa e diplopia contralaterais</b> (ou escotoma, qualquer alteração visual).</td></tr>
-<tr><td>Artéria cerebral <b>anterior</b> / frontal <span class="src">48:57</span></td><td><b>Alteração motora contralateral e de personalidade</b> (córtex pré-frontal).</td></tr>
-<tr><td>Lobo <b>temporal</b> <span class="src">53:40</span></td><td><b>Afetação auditiva</b>.</td></tr>
-<tr><td><b>Área de Broca</b> (base do lobo frontal) <span class="src">49:28</span></td><td><b>Afasia de Broca</b>: entende tudo, mas não consegue articular as palavras.</td></tr>
+<tr><td>Artéria cerebral <b>anterior</b> / frontal <span class="src">48:57</span></td><td><b>Alteração motora contralateral e de personalidade</b> (córtex pré-frontal). A personalidade "não vai escolher lado"; o motor é contralateral. <span class="src">P2 32:18</span></td></tr>
+<tr><td>Lobo <b>temporal</b> <span class="src">53:40</span></td><td><b>Afetação auditiva</b> ("podia dar memória também, mas vamos ficar na auditiva").</td></tr>
+<tr><td><b>Área de Broca</b> (base do lobo frontal, regiões 44/45) <span class="src">49:27</span></td><td><b>Afasia de Broca</b>: entende tudo, mas não consegue articular as palavras.</td></tr>
 <tr><td><b>Área de Wernicke</b> <span class="src">50:39</span></td><td><b>Perda da compreensão</b> da linguagem (não entende fala, escrita nem gestos).</td></tr>
 </tbody></table></div>
-<p class="mini">Wernicke: no repaso ficou registrado "giro angular, área 39"; a literatura costuma situá-la na área 22 (temporal superior posterior), e o giro angular é a área 39. O que ele cobra é a função: perda da compreensão.</p>
+<p class="mini">Wernicke: na prova dele, a questão descreveu "giro angular, entre os lobos parietal, temporal e occipital, região 39" <span class="src">49:27</span>. Reconheça pela descrição dele. A literatura costuma situar Wernicke na área 22; o que ele cobra é a função, a perda da compreensão.</p>
 <div class="box"><span class="lb">Causas e exame</span><ul class="pl">
 <li>Exame inicial na suspeita de AVC: <b>TC simples de crânio</b>. Isquêmico = hipodenso; hemorrágico = hiperdenso. <span class="src">46:49</span></li>
 <li><b>AVC hemorrágico</b>: causa principal = <mark class="my"><b>rotura de aneurisma</b></mark>. <mark class="mr">A crise hipertensiva sozinha não rompe artéria sã</mark>; rompe um aneurisma prévio.</li>
 <li><b>AVC isquêmico</b>: <b>tromboembolismo, placa de ateroma ou fenômeno aterotrombótico</b>. <span class="src">52:35</span></li>
-<li class="det">Segundo ele, o isquêmico mais clássico é na <b>ACM direita</b> (o êmbolo chega mais fácil a esse lado); ACM esquerda faz pensar mais em placa de ateroma local. <span class="src">RP2</span></li>
+<li class="det">Segundo ele, o isquêmico mais clássico é na <b>ACM direita</b> (o êmbolo chega mais fácil a esse lado); ACM esquerda faz pensar mais em placa de ateroma local. <span class="src">P2 32:18 · 38:57</span></li>
 </ul></div>
 </article>
 </section>
@@ -607,17 +652,23 @@ body.ess .det{display:none!important}
 <div class="banner" style="--img:url(img/bn-treino.jpg)"><div><span class="eyebrow">Treino</span><h2>Responder como ele corrige</h2><span class="mini">3 capítulos · método da imagem, V/F dele e pegadinhas</span></div></div>
 
 <article class="cap" id="cap10" data-cap="10"><div class="head"><div><span class="num">10 · Treino</span><h3>Como responder a questão de imagem</h3></div><label class="check"><input type="checkbox" data-lido="10"> Já estudei</label></div>
-<div class="box warn"><p>Método que ele ensinou: <mark class="my"><b>se souber o diagnóstico, escreva o diagnóstico</b></mark> (já vale o ponto). <b>Se não souber, descreva</b>: <b>densidade + localização (lobo e lado) + manifestação provável</b>. <span class="src">RP2</span></p></div>
+<div class="box warn"><p>Método que ele ensinou: <mark class="my"><b>se souber o diagnóstico, escreva o diagnóstico</b></mark> (já vale o ponto). <b>Se não souber, descreva</b>: <b>densidade + localização (lobo e lado) + manifestação provável</b>. <span class="src">P2 04:55 · 14:45</span></p>
+<p>O critério que ele usou na questão aberta da P2: "escreva o diagnóstico, localização, função da região e território da artéria". Uma ou duas alterações bastam: "não precisa vocês escreverem tanta coisa". <span class="src">P2 32:18</span></p></div>
 <div class="g2">
 <div class="box"><span class="lb">Exemplo TC</span><p>"Imagem <b>hiperdensa em semilua</b> no hemisfério direito, compatível com <b>hematoma subdural</b>; território frontoparietal → déficit motor e sensitivo à <b>esquerda</b>."</p></div>
 <div class="box"><span class="lb">Exemplo TC</span><p>"<b>Hipodensidade</b> em região <b>occipital esquerda</b> → AVC isquêmico de <b>ACP</b>; manifestação visual <b>contralateral</b>."</p></div>
 </div>
-<h4 class="sub">Treino rápido com imagens da P1</h4>
+<h4 class="sub">Treino no formato da prova: 1 RX + 1 TC</h4>
+<div class="g2">
+<details class="caso img"><summary><img loading="lazy" alt="Imagem A: RX de tórax" src="img/ex-a.jpg"><b>Imagem A.</b> Ortopneia, crepitantes bilaterais e expectoração rosada e espumosa. Descreva e diagnostique.</summary><div class="ans">Opacidades alveolares bilaterais ao redor dos hilos = <span class="es">alas de mariposa</span> → <b>edema agudo de pulmão</b> cardiogênico. Se perguntar a causa cardíaca: <b>ecocardiograma</b>. Tratamento: diurético.</div></details>
+<details class="caso img"><summary><img loading="lazy" alt="Imagem B: TC de crânio" src="img/ex-b.jpg"><b>Imagem B.</b> TC simples de crânio. Densidade, lado do paciente, território e manifestação?</summary><div class="ans"><b>Hipodensidade</b> extensa no lado esquerdo da imagem = <b>hemisfério DIREITO</b> do paciente, território da <b>ACM</b> → <b>AVC isquêmico</b>; déficit motor e sensitivo à <b>esquerda</b>.</div></details>
+</div>
+<p class="mini">Imagem A: banco de questões de Imagenología. Imagem B: slides "TC de cráneo" (diap. 92).</p>
+<h4 class="sub">Mais imagens da P1</h4>
 <div class="g2">
 <details class="caso img"><summary><img loading="lazy" alt="Treino A" src="img/treino-a.jpg"><b>A.</b> Paciente com dor abdominal "em punhalada". RX de tórax de pé: o que procurar?</summary><div class="ans"><b>Ar livre subdiafragmático</b> → <b>pneumoperitônio</b> (úlcera perfurada).</div></details>
 <details class="caso img"><summary><img loading="lazy" alt="Treino B" src="img/treino-b.jpg"><b>B.</b> Ar desenhando os dois hemidiafragmas. Qual sinal?</summary><div class="ans"><span class="es">Signo de la gaviota</span> = <b>pneumoperitônio</b>.</div></details>
 <details class="caso img"><summary><img loading="lazy" alt="Treino C" src="img/treino-d.jpg"><b>C.</b> Qual exame é este e para que serve na coledocolitíase?</summary><div class="ans"><b>CPRE</b>: diagnóstico <b>e</b> tratamento da coledocolitíase.</div></details>
-<details class="caso img"><summary><img loading="lazy" alt="Treino D" src="img/eap.jpg"><b>D.</b> Infiltrado bilateral peri-hilar. Sinal, diagnóstico e tratamento?</summary><div class="ans"><span class="es">Ala de mariposa</span> → <b>edema agudo de pulmão</b>; tratamento com <b>diurético</b>, sem drenagem.</div></details>
 </div>
 </article>
 
@@ -632,7 +683,9 @@ body.ess .det{display:none!important}
 <tr><td>Na acalasia há disfagia para sólidos e líquidos.</td><td><b>V</b> (cuidado se escreverem "dispneia"). <span class="src">22:55</span></td></tr>
 <tr><td>A ecografia esofágica é o padrão-ouro da acalasia.</td><td><b>F</b>: manometria esofágica.</td></tr>
 <tr><td>A HAS sistêmica tem correlação com hipertensão intracraniana.</td><td><b>F</b>: nenhuma; no trauma é comum hipotensão. <span class="src">41:05</span></td></tr>
-<tr><td>Coleção grossa hiperdensa sem afetação intraventricular é Fisher 2.</td><td><b>F</b>: grau 3. <span class="src">RP2</span></td></tr>
+<tr><td>Coleção grossa hiperdensa sem afetação intraventricular é Fisher 2.</td><td><b>F</b>: grau 3. <span class="src">P2 55:48</span></td></tr>
+<tr><td>A HAS está sempre associada à hipertensão intracraniana.</td><td><b>F</b>: "e teve gente que botou verdadeiro!" <span class="src">48:20</span></td></tr>
+<tr><td>O vômito em jato é sintoma/sinal de HIC.</td><td><b>V</b>: sintoma se relatado, sinal se presenciado. <span class="src">51:56</span></td></tr>
 </tbody></table></div>
 <h4 class="sub">Pareie (formato dele)</h4>
 <div class="g2">
@@ -666,8 +719,8 @@ body.ess .det{display:none!important}
 </ul></div>
 <h4 class="sub">De onde saiu cada coisa</h4>
 <ul class="pl mini">
-<li><b>Repaso final (áudio 30-11)</b>: docs do Gemini "Transcrição (integral) Repaso Final Imagenelogia" e "Revisão Completa" (os minutos <span class="src">mm:ss</span>).</li>
-<li><b>RP2</b>: vídeo "Repaso P2" de 09/11, transcrição automática do Drive.</li>
+<li><b>Repaso final</b> (REPASSO IMAGEM.m4a = 30-11.m4a): transcrição palavra por palavra; os minutos <span class="src">mm:ss</span>.</li>
+<li><b>Repaso da P2</b> (Nova Gravação 2.m4a, parte de Imagenología): transcrição palavra por palavra; os minutos <span class="src">P2 mm:ss</span>.</li>
 <li><b>Material da P1</b>: Resumo de Imagenología (RX de tórax e abdome) e Atlas comentado, com as imagens dos slides do Dr. Kevin Feijó e dos casos da atividade avaliativa.</li>
 <li><b>Material da P2</b>: slides de TC, TCE e ACV, só no que o repaso final retomou.</li>
 </ul>
@@ -697,8 +750,8 @@ body.ess .det{display:none!important}
 <tr><td>V/F e casos da P1 e da P2</td><td>"Vai entrar seis questões iguais", misturando P1 e P2. <span class="src">00:00 · 10:45</span></td></tr>
 <tr><td>Qual exame pedir em cada quadro</td><td>Eco e RM só caem como indicação em caso clínico. <span class="src">00:00</span></td></tr>
 <tr><td>RX de tórax e abdome: EAP, derrame, DPOC, PA, acalasia, obstrução, pneumoperitônio</td><td>Ele releu os sinais e os casos da P1. <span class="src">10:45–34:00</span></td></tr>
-<tr><td>TC de crânio: hematomas, HSA, Fisher, AVC e lado</td><td>Base das imagens da P2 e das fechadas. <span class="src">37:41–53:40 · RP2</span></td></tr>
-<tr><td>Método da questão de imagem</td><td>Diagnóstico ou descrição (densidade + local + manifestação). <span class="src">RP2</span></td></tr>
+<tr><td>TC de crânio: hematomas, HSA, Fisher, AVC e lado</td><td>Base da imagem de TC e das fechadas. <span class="src">37:51–53:55 · P2</span></td></tr>
+<tr><td>Método da questão de imagem</td><td>Diagnóstico ou descrição (densidade + local + manifestação). <span class="src">P2 04:55</span></td></tr>
 </tbody></table></div>
 <h4 class="sub">Adicionar ao material (não está nos slides do Drive)</h4>
 <div class="tw"><table class="t"><thead><tr><th>Tema</th><th>Onde ele falou</th></tr></thead><tbody>
@@ -706,16 +759,16 @@ body.ess .det{display:none!important}
 <tr><td>Eco-FAST: exclusiva do trauma, 4 espaços; trauma com alteração neurológica → FAST e depois TC</td><td>Repaso final <span class="src">08:35 · 09:36</span></td></tr>
 <tr><td>RM para tendão, ligamento e nervo: ciatalgia, hérnia de disco, túnel do carpo, tecla de piano</td><td>Repaso final <span class="src">00:48–08:03</span></td></tr>
 <tr><td>CPRE como diagnóstico e tratamento; dor em cinturão = pancreatite; causa = cálculo no colédoco</td><td>Repaso final <span class="src">05:33</span></td></tr>
-<tr><td>Punção lombar L3–L4 / L4–L5 na HSA sem TC</td><td>Repaso final e RP2 <span class="src">39:56</span></td></tr>
-<tr><td>HIC × HAS sem correlação; vômito em jato</td><td>Repaso final e RP2 <span class="src">41:05 · 53:00</span></td></tr>
-<tr><td>Fisher <b>modificada</b> (com grau 0) e Fisher × Hunt-Hess</td><td>RP2; o slide ACV traz a versão antiga</td></tr>
+<tr><td>Punção lombar L3–L4 / L4–L5 na HSA sem TC</td><td>Repaso final e da P2 <span class="src">39:56 · P2 09:00</span></td></tr>
+<tr><td>HIC × HAS sem correlação; vômito em jato</td><td>Repaso final e da P2 <span class="src">41:05 · P2 12:19</span></td></tr>
+<tr><td>Fisher <b>modificada</b> (com grau 0) e Fisher × Hunt-Hess</td><td>Repaso da P2 <span class="src">P2 26:26 · 31:20</span>; o slide ACV traz a versão antiga</td></tr>
 </tbody></table></div>
 <h4 class="sub">Ele disse que não cobra</h4>
 <div class="tw"><table class="t"><thead><tr><th>Tema</th><th>O que ele disse</th></tr></thead><tbody>
-<tr><td>Física e ponderações da RM (T1, T2, FLAIR, DP) e imagens de RM</td><td>"Não vou cobrar ressonância" (RP2); na final, RM só como indicação em caso clínico. <span class="src">00:00</span></td></tr>
+<tr><td>Física e ponderações da RM (T1, T2, FLAIR, DP) e imagens de RM</td><td>"Não vou cobrar ressonância na prova de vocês" (P2 15:48); na final, RM só como indicação em caso clínico. <span class="src">00:00</span></td></tr>
 <tr><td>Imagens de eco e RM</td><td>As 2 imagens devem ser 1 RX e 1 TC. <span class="src">05:02</span></td></tr>
-<tr><td>Intra-axial × extra-axial</td><td>"Não vou pedir para vocês mencionar isso." <span class="src">RP2</span></td></tr>
-<tr><td>Sinal da lagosta / da cruz (RM)</td><td>"Não vai ser cobrado." <span class="src">RP2</span></td></tr>
+<tr><td>Intra-axial × extra-axial</td><td>"Não vou pedir pra vocês mencionarem isso." <span class="src">P2 17:56</span></td></tr>
+<tr><td>Sinal da lagosta / da cruz (RM)</td><td>"Isso aqui é uma ressonância, não vai ser cobrado não." <span class="src">P2 40:02</span></td></tr>
 </tbody></table></div>
 <h4 class="sub">Está no material da P1, mas não apareceu no repaso final</h4>
 <p class="mini">Ficou fora da apostila. Não é garantia de que não cai: a regra dele é "seis questões iguais, mais que isso não garanto".</p>
@@ -727,9 +780,17 @@ body.ess .det{display:none!important}
 <tr><td>História da imagenología</td></tr>
 </tbody></table></div>
 <div class="box warn"><span class="lb">Divergências para conferir</span>
-<p><b>Fisher:</b> o resumo do Gemini registra graus 1–4; no vídeo da P2 ele projetou a modificada (0–4). A diferença está só no grau 0.</p>
-<p><b>Wernicke:</b> o resumo diz "giro angular, área 39"; a literatura costuma pôr Wernicke na área 22. Ele cobra a função.</p>
-<p><b>Transcrição "integral":</b> o Gemini limpou e reagrupou as falas; não é palavra por palavra.</p></div>
+<p><b>Fisher:</b> no repaso final ele leu os graus 1–4; no da P2 projetou a <b>modificada</b> (grau 0 = TC normal). A regra fina/grossa × ventrículo é a mesma.</p>
+<p><b>Wernicke:</b> a "região 39, giro angular" vem do enunciado da prova dele; a literatura costuma pôr Wernicke na área 22. Ele cobra a função.</p>
+<p><b>Sinais de meningite:</b> na prova da P2 as alternativas eram Babinski/Virchow/Kernig/Beck e ele mesmo estranhou ("essa questão foi anulada?"). A resposta certa é <b>Brudzinski e Kernig</b>. <span class="src">37:51</span></p></div>
+<div class="box es"><span class="lb">Notas de precisão (para entender, não para a prova)</span>
+<p>Na prova, responda como ele ensinou. Estas notas vêm da apostila ilustrada (diretrizes ACR, ACEP, ASGE e AHA/ASA):</p>
+<ul class="pl">
+<li><b>HIC × PA:</b> a resposta da prova é "sem correlação". Na HIC grave e tardia pode surgir a <b>resposta de Cushing</b> (PA alta, bradicardia e respiração irregular).</li>
+<li><b>Causa do sangramento:</b> a rotura de aneurisma é típica da HSA espontânea; o hematoma intracerebral profundo costuma vir da arteriopatia da hipertensão crônica, sem aneurisma.</li>
+<li><b>CPRE:</b> hoje é usada sobretudo para tratar; o diagnóstico costuma ser feito antes com eco, colangio-RM ou eco endoscópica.</li>
+<li><b>RM:</b> na prática, o túnel do carpo típico é diagnóstico clínico e o trauma agudo de ombro começa com RX. Na prova dele, nervo/tendão/ligamento = RM.</li>
+</ul></div>
 </div>
 
 </main>
@@ -744,19 +805,19 @@ final: [
 {tipo:'vf',q:'Ortopneia e dispneia paroxística noturna sugerem congestão pulmonar cardiogênica.',r:true,ex:'Falha do coração esquerdo → congestão pulmonar. [21:45]'},
 {tipo:'vf',q:'A trepopneia sugere derrame pleural bilateral.',r:false,ex:'Trepopneia = derrame pleural unilateral. [21:45]'},
 {tipo:'vf',q:'Na acalasia o paciente apresenta disfagia para sólidos e líquidos.',r:true,ex:'Disfagia progressiva: sólidos e depois líquidos. Cuidado com a troca por "dispneia". [22:55]'},
-{tipo:'vf',q:'A ecografia esofágica é o padrão-ouro para o diagnóstico de acalasia.',r:false,ex:'Padrão-ouro = manometria esofágica. Exame inicial = radiografia baritada. [10:45]'},
+{tipo:'vf',q:'A ecografia esofágica é o padrão-ouro para o diagnóstico de acalasia.',r:false,ex:'Não existe eco de esôfago: ele fica no mediastino. Padrão-ouro = manometria esofágica; inicial = radiografia baritada. [30:03]'},
 {tipo:'vf',q:'Na radiografia de tórax PA, as clavículas aparecem em V e as escápulas ficam fora dos campos pulmonares.',r:true,ex:'São os parâmetros de PA que ele citou. [20:11]'},
 {tipo:'vf',q:'No DPOC enfisematoso as costelas aparecem verticalizadas na PA.',r:false,ex:'Horizontalizadas, com espaços intercostais aumentados e pulmão hiperinsuflado. [20:33]'},
 {tipo:'vf',q:'O Eco-FAST é o exame inicial em qualquer paciente com dor abdominal aguda.',r:false,ex:'O Eco-FAST é exclusivo do trauma. Abdome agudo sem trauma → ecografia. [08:35]'},
 {tipo:'vf',q:'A CPRE serve tanto para o diagnóstico quanto para o tratamento da coledocolitíase.',r:true,ex:'Ele frisou: método de diagnóstico e de tratamento. [05:33]'},
 {tipo:'vf',q:'A hipertensão arterial sistêmica guarda correlação com a hipertensão intracraniana.',r:false,ex:'Nenhuma correlação; no trauma com choque o paciente costuma estar hipotenso. [41:05]'},
 {tipo:'vf',q:'O vômito em jato é sinal/sintoma de hipertensão intracraniana.',r:true,ex:'Sintoma se relatado, sinal se presenciado. [53:00]'},
-{tipo:'vf',q:'Uma coleção de sangue grossa e hiperdensa, sem afetação intraventricular, corresponde a Fisher grau 2.',r:false,ex:'Grossa sem ventrículo = grau 3. Grau 2 = fina com ventrículo. [RP2]'},
-{tipo:'vf',q:'A escala de Fisher avalia o estado clínico do paciente com HSA.',r:false,ex:'Fisher = imagem (TC). Hunt-Hess = clínica. [RP2]'},
+{tipo:'vf',q:'Uma coleção de sangue grossa e hiperdensa, sem afetação intraventricular, corresponde a Fisher grau 2.',r:false,ex:'Grossa sem ventrículo = grau 3. Grau 2 = fina com ventrículo. [P2]'},
+{tipo:'vf',q:'A escala de Fisher avalia o estado clínico do paciente com HSA.',r:false,ex:'Fisher = imagem (TC). Hunt-Hess = clínica. [P2]'},
 {tipo:'vf',q:'Na ausência de TC, com suspeita de HSA, a punção lombar deve ser feita entre L1 e L2.',r:false,ex:'Entre L3–L4 ou L4–L5, sempre abaixo de L2: a medula vai até L1–L2. [39:56]'},
 {tipo:'vf',q:'A principal causa de AVC hemorrágico é a crise hipertensiva rompendo uma artéria sã.',r:false,ex:'Principal causa = rotura de aneurisma; a crise hipertensiva rompe um aneurisma prévio. [46:49]'},
 {tipo:'vf',q:'Um infarto no cerebelo direito produz incoordenação motora no lado direito.',r:true,ex:'Cerebelo = ipsilateral (as fibras não cruzam). [45:54]'},
-{tipo:'vf',q:'O hematoma epidural se espalha pela convexidade em forma de semilua.',r:false,ex:'Semilua que espalha = subdural. O epidural é biconvexo e fica limitado pelas suturas. [RP2]'},
+{tipo:'vf',q:'O hematoma epidural se espalha pela convexidade em forma de semilua.',r:false,ex:'Semilua que espalha = subdural. O epidural é biconvexo e fica limitado pelas suturas. [P2]'},
 {tipo:'mc',q:'Paciente com formigamento, queimação e dor em membro inferior direito (ciatalgia). Exame de imagem inicial:',ops:['Radiografia de coluna','Tomografia computadorizada','Ressonância magnética','Ecografia'],r:2,ex:'Nervo, tendão ou ligamento → RM. A TC vê com qualidade muito baixa. [00:48]'},
 {tipo:'mc',q:'Ruptura completa do ligamento acromioclavicular com sinal da tecla de piano. Exame:',ops:['RX simples','Ressonância magnética','Ecografia','TC'],r:1,ex:'Ligamento → ressonância "direto". [08:03]'},
 {tipo:'mc',q:'Dor e rebote em hipocôndrio direito durante a inspiração. Exame inicial e hipótese:',ops:['RX de abdome · pancreatite','Ecografia · colecistite','TC · apendicite','CPRE · coledocolitíase'],r:1,ex:'Sinal de Murphy → ecografia → colecistite. [03:31]'},
@@ -767,19 +828,25 @@ final: [
 {tipo:'mc',q:'Disfagia progressiva há 2 anos, sólidos e depois líquidos, perda de 12 kg. Exame inicial:',ops:['Manometria esofágica','Radiografia baritada (contraste de bário)','Endoscopia','TC de tórax'],r:1,ex:'Inicial = RX baritada (pico de pájaro / cola de ratón). Confirmatório = manometria. [10:45]'},
 {tipo:'mc',q:'Imagem em "ala de mariposa" peri-hilar na RX simples de tórax:',ops:['Pneumonia lobar','Derrame pleural','Edema agudo de pulmão','DPOC'],r:2,ex:'EAP. A causa cardíaca se vê no ecocardiograma. [12:43]'},
 {tipo:'mc',q:'Valvopatia tricúspide ou pulmonar tende a produzir:',ops:['Edema agudo de pulmão','Edema sistêmico/periférico','Pneumotórax','Derrame pericárdico'],r:1,ex:'Coração direito → edema periférico. Esquerdo → EAP. [12:43]'},
-{tipo:'mc',q:'RX simples de abdome com padrão em escada / empilhamento de moedas na região mesentérica:',ops:['Volvo de cólon','Obstrução de intestino delgado','Pneumoperitônio','Pancreatite'],r:1,ex:'Delgado = escalera. Cólon (volvo) = grano de café. [16:39]'},
+{tipo:'mc',q:'RX simples de abdome com padrão em escada ou empilhamento de moedas em região mesentérica. Sugere obstrução de:',ops:['Esôfago','Esfíncter pilórico','Intestino grosso','Intestino delgado'],r:3,ex:'"Mesentérica: intestino delgado, empilhamento de moedas." Cólon (volvo) = grano de café. [16:39]'},
 {tipo:'mc',q:'Dor "em punhalada" 9/10, AINEs crônicos, abdome em tábua e desaparecimento da macicez hepática. Achado e sinal:',ops:['Pneumoperitônio · Jobert','Volvo · grano de café','Derrame · Damoiseau','Pancreatite · Cullen'],r:0,ex:'Perfuração de úlcera gástrica com pneumoperitônio; Jobert = macicez hepática desaparecida. [23:26]'},
 {tipo:'mc',q:'Dor epigástrica em cinturão após ceia copiosa, Murphy +, lipase 3×, BT direta 3,5. Diagnóstico e exame:',ops:['Colecistite · eco','Pancreatite por coledocolitíase · CPRE','Úlcera perfurada · RX','Apendicite · eco'],r:1,ex:'Causa principal da pancreatite após ceia gordurosa = cálculo impactado no colédoco. [25:37]'},
 {tipo:'mc',q:'Dispneia progressiva, dor pleurítica, macicez e silêncio auscultatório em HTD, exposição a asbesto. Achado na RX:',ops:['Ala de mariposa','Signo del menisco e apagamento do seio costofrênico','Grano de café','Costelas horizontalizadas'],r:1,ex:'Derrame pleural unilateral direito. [30:54]'},
-{tipo:'mc',q:'Sintoma mais característico da hemorragia subaracnoidea:',ops:['Vômito em jato','Cefaleia súbita, global, a pior da vida, pico < 1 min','Hemiparesia contralateral','Diplopia'],r:1,ex:'Somam-se sinais de meningite química: Brudzinski e Kernig. [37:41]'},
+{tipo:'mc',q:'Qual o sintoma mais característico de hemorragia subaracnoidea?',ops:['Cefaleia aguda local de moderada intensidade','Cefaleia aguda local de forte intensidade','Cefaleia aguda global de moderada intensidade','Cefaleia aguda global de forte intensidade'],r:3,ex:'"A pior dor de cabeça da vida", pico máximo em menos de um minuto. [37:51]'},
+{tipo:'mc',q:'Sinais de meningite química na hemorragia subaracnoidea:',ops:['Babinski e Kernig','Brudzinski e Kernig','Kernig e Beck','Virchow e Beck'],r:1,ex:'Rigidez de nuca e dor à flexão do membro inferior sobre o abdome. [37:51]'},
+{tipo:'mc',q:'Signo associado à hipertensão intracraniana:',ops:['Hipertensão arterial sistêmica','Saturação periférica de O₂ menor que 86%','Taquicardia','Vômito em jato'],r:3,ex:'A HAS não tem correlação; "taquicardia serve pra tudo". [41:05]'},
+{tipo:'mc',q:'Em ausência de TC, exame que favorece o diagnóstico de hemorragia subaracnoidea:',ops:['Hemograma completo','Ultrassonografia','Radiografia de crânio','Punção lombar'],r:3,ex:'RX não pega nada, eco não passa o osso. Punção entre L3–L4 ou L4–L5. [43:39]'},
 {tipo:'mc',q:'Paciente com hemiparesia e hipoestesia à DIREITA. Território provável:',ops:['ACM direita','ACM esquerda','Cerebelar direita','ACP direita'],r:1,ex:'Cérebro cruza: sintomas à direita → lesão à esquerda; motor + sensitivo = ACM. [45:33]'},
 {tipo:'mc',q:'Hipodensidade em região occipital esquerda. Manifestação provável:',ops:['Afasia de Broca','Alteração visual contralateral','Perda auditiva','Ataxia ipsilateral'],r:1,ex:'Occipital = ACP = visual, contralateral. [46:25]'},
 {tipo:'mc',q:'Paciente entende tudo o que se fala, mas não consegue articular as palavras:',ops:['Afasia de Wernicke','Afasia de Broca','Lesão temporal','Lesão cerebelar'],r:1,ex:'Broca = área motora da fala. Wernicke = perda da compreensão. [49:28]'},
-{tipo:'mc',q:'Na TC de crânio, coleção hiperdensa em forma de semilua que se espalha pela convexidade:',ops:['Hematoma epidural','Hematoma subdural','Hematoma intraparenquimatoso','AVC isquêmico'],r:1,ex:'Meia-lua = subdural; biconvexo = epidural. [RP2]'},
-{tipo:'mc',q:'Exame de imagem inicial em suspeita de AVC (isquêmico ou hemorrágico):',ops:['Angiografia','RM','TC simples de crânio','RX de crânio'],r:2,ex:'Angiografia é padrão-ouro vascular, mas não é o inicial. [46:49 · RP2]'},
-{tipo:'mc',q:'Causas de AVC isquêmico citadas por ele:',ops:['Rotura de aneurisma','Tromboembolismo, placa de ateroma, fenômeno aterotrombótico','Crise hipertensiva isolada','Trauma'],r:1,ex:'O aneurisma roto é a causa do hemorrágico. [52:35]'},
+{tipo:'mc',q:'Na TC de crânio, coleção hiperdensa em forma de semilua que se espalha pela convexidade:',ops:['Hematoma epidural','Hematoma subdural','Hematoma intraparenquimatoso','AVC isquêmico'],r:1,ex:'Meia-lua = subdural; biconvexo = epidural. [P2]'},
+{tipo:'mc',q:'Exame de imagem inicial em suspeita de AVC (isquêmico ou hemorrágico):',ops:['Angio-TC','RM','TC simples de crânio','RX de crânio'],r:2,ex:'A angio-TC é o padrão-ouro, mas não é viável como inicial; a RM custa caro e demora. [46:49 · P2 07:02]'},
+{tipo:'mc',q:'Principal causa de AVC hemorrágico:',ops:['Tromboembolismo','Aterosclerose','Rotura de aneurisma','Crise hipertensiva'],r:2,ex:'Tromboembolismo e aterosclerose são do isquêmico; a crise hipertensiva só rompe um aneurisma que já existe. [46:49]'},
+{tipo:'mc',q:'Causa de AVC isquêmico:',ops:['Rotura de aneurisma','Crise hipertensiva','Tromboembolismo'],r:2,ex:'Também valem placa de ateroma e fenômeno aterotrombótico. [51:56]'},
+{tipo:'mc',q:'Na TC, sangue no meio do parênquima, afastado do osso, após rotura de aneurisma. O diagnóstico da imagem é:',ops:['AVC hemorrágico','Hematoma intraparenquimatoso','Hematoma subdural','Hematoma epidural'],r:1,ex:'Só pela imagem, nomeie a coleção; o AVC hemorrágico é a causa provável. [P2 23:41]'},
 {tipo:'ab',q:'Pareie: artéria cerebral média · artéria cerebelar posterior · artéria cerebral anterior.',resp:'ACM → hemiparesia e hemi-hipoestesia contralateral. Cerebelar posterior → incoordenação motora e perda de equilíbrio (ipsilateral). ACA → alteração motora e de personalidade.'},
 {tipo:'ab',q:'Pareie: isquemia em lobo frontal · cerebelo · temporal.',resp:'Frontal → afetação motora contralateral. Cerebelo → afetação motora ipsilateral / perda de equilíbrio. Temporal → afetação auditiva.'},
+{tipo:'ab',q:'Pareie: ar · água · osso · ferro (radiolúcido ou radiopaco).',resp:'Ar → radiolúcido (preto). Água → densidade intermediária. Osso e ferro → radiopacos (brancos).'},
 {tipo:'ab',q:'Questão de imagem: você não lembra o diagnóstico de uma TC. O que escrever?',resp:'Densidade (hiper/hipodensa) + localização (lobo e lado do paciente) + manifestação provável. Ex.: hipodensidade occipital esquerda → alteração visual à direita.'}
 ]};
 window.SINUS_CARTOES = {
@@ -802,7 +869,8 @@ exame: [
 {f:'FEVE 35% e FEVD 32%, edema de MMII +++',b:'Ecocardiograma (+ ECG) e RX de tórax'},
 {f:'Pior cefaleia da vida, pico < 1 min',b:'TC simples de crânio (HSA)'},
 {f:'Suspeita de HSA sem tomógrafo',b:'Punção lombar L3–L4 ou L4–L5'},
-{f:'Suspeita de AVC',b:'TC simples de crânio'}
+{f:'Suspeita de AVC',b:'TC simples de crânio'},
+{f:'Padrão-ouro vascular (AVC, aneurisma)',b:'Angio-TC (não é o exame inicial)'}
 ],
 sinais: [
 {f:'Pico de pájaro / cola de ratón',b:'Acalasia (esofagograma baritado)'},
@@ -819,7 +887,11 @@ sinais: [
 {f:'Fina sem ventrículo / fina com / grossa sem / grossa com',b:'Fisher 1 / 2 / 3 / 4'},
 {f:'Brudzinski e Kernig',b:'Meningite química da HSA'},
 {f:'Vômito em jato',b:'Hipertensão intracraniana'},
-{f:'Hipodensidade isolada (cinza escuro)',b:'AVC isquêmico'}
+{f:'Hipodensidade isolada (cinza escuro)',b:'AVC isquêmico'},
+{f:'Sangue no meio do parênquima, longe do osso',b:'Hematoma intraparenquimatoso'},
+{f:'Ar · água · osso · ferro',b:'Radiolúcido · intermediário · radiopaco · radiopaco'},
+{f:'LCR alaranjado ou avermelhado na punção',b:'Sangue → hemorragia subaracnoidea'},
+{f:'Hunt e Hess',b:'Escala clínica (estado neurológico); Fisher é a de imagem'}
 ]};
 
 </script>
@@ -961,6 +1033,11 @@ if(EMB){document.body.classList.add('embed');
 function set(on){document.body.classList.toggle('ess',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'📖 Mostrar tudo':'⚡ Só o essencial';try{localStorage.setItem(K,on?'1':'')}catch(e){}}
 var on=false;try{on=localStorage.getItem(K)==='1'}catch(e){}set(on);
 b.addEventListener('click',function(){set(!document.body.classList.contains('ess'))});})();
+
+(function(){var d=document.createElement('dialog');d.id='zoom';d.innerHTML='<button type="button">Fechar ✕</button><img alt=""><p></p>';document.body.appendChild(d);
+if(typeof d.showModal!=='function')return;var im=d.querySelector('img'),cap=d.querySelector('p');
+document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest('figure.fig')){im.src=t.currentSrc||t.src;im.alt=t.alt;var fc=t.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:'';d.showModal();}});
+d.addEventListener('click',function(e){if(e.target!==im)d.close()});d.addEventListener('close',function(){im.removeAttribute('src')});})();
 </script>
 </body>
 </html>
