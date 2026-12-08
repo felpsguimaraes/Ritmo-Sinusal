@@ -341,7 +341,9 @@ dialog#zoom::backdrop{background:rgba(5,20,16,.88)}
 dialog#zoom img{display:block;max-width:96vw;max-height:84vh;border-radius:12px;background:#000}
 dialog#zoom p{color:#e6f2ed;font-size:14px;margin:8px 4px 0;max-width:90vw}
 dialog#zoom button{position:fixed;top:12px;right:12px;border-radius:999px;border:0;background:#fff;color:#0c4a3b;font:700 15px var(--f);padding:8px 14px}
-figure.fig img{cursor:zoom-in}
+figure.fig img,.qimg img{cursor:zoom-in}
+.qimg{margin:2px 0 10px;background:#000;border-radius:14px;overflow:hidden}
+.qimg img{display:block;width:100%;max-height:420px;object-fit:contain}
 [data-pane="exame"] .deck{margin-bottom:8px}
 @media (max-width:640px){nav.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto}nav.tabs button{padding:8px 12px;font-size:14.5px;flex:none}}
 @media print{.hero,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}details.caso .ans,details.dd>*{display:block}}
@@ -355,13 +357,14 @@ figure.fig img{cursor:zoom-in}
 <h1>Apostila de imagenología</h1>
 <p class="lede">Só o que o Dr. Kevin Feijó disse no repaso que vai cobrar, com o material da P1 (RX de tórax e abdome) e da P2 (TC de crânio, HSA e AVC). Português com os termos em espanhol, como saem na prova.</p>
 <div class="hero" style="--img:url(img/bn-hero.jpg)"><div><span class="eyebrow">Repaso final · 30/11/2026</span><h2>Menos de 40 questões, quase todas fechadas</h2><p>6 iguais às da P1 e P2 · 2 imagens (RX e TC) · eco e RM só em caso clínico</p>
-<div class="chips"><span>12 capítulos</span><span>49 questões</span><span>39 flashcards</span></div></div></div>
+<div class="chips"><span>12 capítulos</span><span>49 questões</span><span>20 com imagem</span><span>39 flashcards</span></div></div></div>
 <div class="progress"><i id="progbar"></i></div>
 <div class="mini" id="progtxt">Capítulos lidos: 0 de 12</div>
 </header>
 <nav class="tabs" role="tablist">
 <button role="tab" data-tab="apostila" aria-selected="true">Apostila</button>
 <button role="tab" data-tab="simulado" aria-selected="false">Simulado</button>
+<button role="tab" data-tab="imagens" aria-selected="false">Imagens</button>
 <button role="tab" data-tab="exame" aria-selected="false">Exames</button>
 <button role="tab" data-tab="entra" aria-selected="false">Entra×Sai</button>
 </nav>
@@ -734,6 +737,13 @@ figure.fig img{cursor:zoom-in}
 <div class="quiz" data-quiz="final"></div>
 </div>
 
+<!-- ============ IMAGENS ============ -->
+<div data-pane="imagens" hidden>
+<div class="box"><span class="lb">Simulado só de imagens</span><p>Só imagens dos slides dele, dos temas que ele disse que caem: RX de tórax e abdome (P1) e TC de crânio (P2). Eco e RM ficaram de fora: "não vou colocar nem ressonância nem eco nas duas imagens". <span class="src">05:02</span></p>
+<p>Olhe a imagem, responda de cabeça e só depois marque. Toque na imagem para ampliar.</p></div>
+<div class="quiz" data-quiz="imagens"></div>
+</div>
+
 <!-- ============ FLASHCARDS ============ -->
 <div data-pane="exame" hidden>
 <div class="box"><span class="lb">Qual exame pedir?</span><p>Leia o caso, responda em voz alta e vire o cartão. "Sei" tira da pilha; "Revisar" manda para o fim.</p></div>
@@ -848,6 +858,28 @@ final: [
 {tipo:'ab',q:'Pareie: isquemia em lobo frontal · cerebelo · temporal.',resp:'Frontal → afetação motora contralateral. Cerebelo → afetação motora ipsilateral / perda de equilíbrio. Temporal → afetação auditiva.'},
 {tipo:'ab',q:'Pareie: ar · água · osso · ferro (radiolúcido ou radiopaco).',resp:'Ar → radiolúcido (preto). Água → densidade intermediária. Osso e ferro → radiopacos (brancos).'},
 {tipo:'ab',q:'Questão de imagem: você não lembra o diagnóstico de uma TC. O que escrever?',resp:'Densidade (hiper/hipodensa) + localização (lobo e lado do paciente) + manifestação provável. Ex.: hipodensidade occipital esquerda → alteração visual à direita.'}
+],
+imagens: [
+{tipo:'mc',img:'img/q-derrame1.jpg',q:'Paciente de 62 anos com dispneia progressiva e dor pleurítica. RX de tórax AP. Diagnóstico mais provável?',ops:['Derrame pleural direito','Pneumonia lobar direita','Edema agudo de pulmão','Pneumoperitônio'],r:0,ex:'Opacidade homogênea na base direita que apaga o seio costofrênico, com borda superior côncava (menisco de Damoiseau). Ele aceita qualquer descrição: nível hídrico, Damoiseau, apagamento do seio ou presença de líquido. [30:54]'},
+{tipo:'ab',img:'img/q-derrame1.jpg',q:'Mesma imagem: escreva a descrição como na prova.',resp:'Opacidade homogênea na base do hemitórax direito, apagando o seio costofrênico, com borda superior côncava (menisco de Damoiseau) → derrame pleural unilateral direito.'},
+{tipo:'mc',img:'img/q-derrame2.jpg',q:'Tabagista exposto a asbesto e sílica por 30 anos, com macicez e silêncio auscultatório na base direita. Que sinal você descreve nesta RX?',ops:['Ala de mariposa','Signo del menisco (Damoiseau)','Grano de café','Clavículas em V'],r:1,ex:'Derrame pleural unilateral direito: nível hídrico, menisco e apagamento do seio costofrênico direito. Trepopneia = unilateral. [30:54]'},
+{tipo:'mc',img:'img/q-pneumonia.jpg',q:'Febre, tosse com escarro e crepitantes localizados em um lobo. Exame e achado?',ops:['RX simples de tórax · consolidação (pneumonia)','Ecografia · derrame pleural','TC · nódulo pulmonar','RX baritada · acalasia'],r:0,ex:'Para pneumonia ele pede RX simples de tórax. A consolidação tem broncograma aéreo e não perde volume. [28:22]'},
+{tipo:'mc',img:'img/q-eap.jpg',q:'70 anos, IC descompensada, ortopneia severa e crepitantes bilaterais. Padrão e diagnóstico?',ops:['Ala de mariposa · edema agudo de pulmão','Menisco · derrame pleural','Hiperinsuflação · DPOC','Consolidação lobar · pneumonia'],r:0,ex:'Infiltrado alveolar bilateral peri-hilar. Para o EAP é sempre RX simples; a causa cardíaca se vê no ecocardiograma. [12:43]'},
+{tipo:'mc',img:'img/q-eap.jpg',q:'Mesmo paciente: como se trata o que a imagem mostra?',ops:['Toracocentese','Toracostomia','Diurético (farmacológico)','Pericardiocentese'],r:2,ex:'"Edema agudo de pulmão é farmacológico, diurético." Não se drena mecanicamente. [12:43]'},
+{tipo:'mc',img:'img/q-epoc.jpg',q:'Fumante crônica com dispneia progressiva e tórax em tonel. O que esta PA mostra?',ops:['Costelas verticalizadas e espaços intercostais diminuídos','Costelas horizontalizadas, espaços intercostais aumentados e pulmão hiperinsuflado','Pulmão opaco e diafragmas elevados','Menisco basal bilateral'],r:1,ex:'"Vertical, gente, ninguém nunca vai ficar!" O pulmão fica "pretão": mais ar, menos troca. [20:33]'},
+{tipo:'mc',img:'img/q-pa.jpg',q:'Que parâmetros desta RX indicam projeção póstero-anterior (PA)?',ops:['Escápulas sobre os campos e coração magnificado','Clavículas em V (oblíquas) e escápulas fora dos campos pulmonares','Clavículas horizontais e câmara gástrica ausente','Só o marcador de lado'],r:1,ex:'São os dois parâmetros que ele citou para a PA. A placa é do caso de cardiomegalia da P1; aqui a pergunta é só a projeção. [20:11]'},
+{tipo:'mc',img:'img/q-pneumoperitonio.jpg',q:'Dor abdominal súbita "em punhalada", uso crônico de AINEs, abdome em tábua. RX de tórax de pé. Achado?',ops:['Ar livre subdiafragmático (pneumoperitônio)','Nível hidroaéreo retrocardíaco','Derrame pleural bilateral','Grano de café'],r:0,ex:'Semilua radiolúcida sob o hemidiafragma direito. Na clínica, o desaparecimento da macicez hepática é o sinal de Jobert. Causa provável: úlcera perfurada. [23:26]'},
+{tipo:'mc',img:'img/q-delgado.jpg',q:'72 anos, cirurgias prévias, vômitos, distensão e sem eliminar gases. RX de abdome de pé. A obstrução é de:',ops:['Esôfago','Esfíncter pilórico','Intestino grosso','Intestino delgado'],r:3,ex:'Padrão em escada / empilhamento de moedas em região mesentérica = intestino delgado. [16:39]'},
+{tipo:'mc',img:'img/q-volvo.jpg',q:'Idoso constipado com distensão abdominal acentuada. RX de abdome. Sinal e diagnóstico?',ops:['Escalera · obstrução de delgado','Grano de café · volvo de cólon','Gaviota · pneumoperitônio','Colon cortado · pancreatite'],r:1,ex:'Distensão gigante que se torce sobre si. É cólon porque "o delgado não tem tanta capacidade de distender, ia romper antes". [16:39]'},
+{tipo:'mc',img:'img/q-acalasia.jpg',q:'Disfagia progressiva, primeiro a sólidos e depois a líquidos, com perda de peso. Exame e sinal?',ops:['RX baritada · pico de pájaro (cola de ratón)','Ecografia esofágica · esôfago dilatado','RX simples · nível hidroaéreo','TC · massa mediastinal'],r:0,ex:'Exame de imagem inicial = radiografia com contraste de bário. [10:45]'},
+{tipo:'mc',img:'img/q-acalasia.jpg',q:'Mesmo caso: qual exame confirma o diagnóstico (padrão-ouro)?',ops:['Esofagograma baritado','Manometria esofágica','Ecografia esofágica','Radiografia simples de tórax'],r:1,ex:'A acalasia é falha do plexo mioentérico de Auerbach; a manometria confirma. Ecografia de esôfago não existe: ele fica no mediastino. [10:45 · 30:03]'},
+{tipo:'mc',img:'img/q-cpre.jpg',q:'Colelitíase, icterícia, dor em HCD e colúria. Que exame é este e qual a sua vantagem?',ops:['Colangio-RM · só diagnóstico','CPRE · diagnóstico e tratamento','Ecografia · primeira escolha','TC · estadiamento'],r:1,ex:'Defeito de repleção no colédoco = coledocolitíase. A CPRE é "um método tanto de diagnóstico quanto de tratamento". [05:33]'},
+{tipo:'mc',img:'img/tc-hsa.jpg',q:'Cefaleia súbita, "a pior da vida", com rigidez de nuca. TC simples de crânio. Diagnóstico?',ops:['Hemorragia subaracnoidea','Hematoma epidural','AVC isquêmico','TC normal'],r:0,ex:'Sangue hiperdenso nas cisternas da base e nas fissuras: por gravidade, "desenha" a base do crânio. Sem TC: punção lombar entre L3–L4 ou L4–L5. [37:51 · P2 25:45]'},
+{tipo:'mc',img:'img/tc-hip.jpg',q:'TC simples de crânio. Como você nomeia a lesão branca na prova?',ops:['AVC hemorrágico','Hematoma intraparenquimatoso','Hematoma subdural','Hematoma epidural'],r:1,ex:'Hiperdensa no meio do parênquima, afastada do osso. Só pela imagem, nomeie a coleção; o AVC hemorrágico é a causa provável. [P2 23:41 · 45:44]'},
+{tipo:'mc',img:'img/tc-hip.jpg',q:'Mesma TC: em que hemisfério do paciente está a lesão e de que lado do corpo aparece o déficit?',ops:['Hemisfério esquerdo · déficit à direita','Hemisfério direito · déficit à esquerda','Hemisfério direito · déficit à direita','Hemisfério esquerdo · déficit à esquerda'],r:1,ex:'A lesão está à esquerda da tela = hemisfério DIREITO (você olha pelos pés). O cérebro cruza: déficit à esquerda. [P2 00:00 · 05:51]'},
+{tipo:'mc',img:'img/tc-infarto.jpg',q:'Déficit neurológico súbito. TC simples de crânio. Diagnóstico?',ops:['AVC isquêmico','Hematoma subdural crônico','Hemorragia subaracnoidea','Hematoma epidural'],r:0,ex:'Área hipodensa (cinza escuro) isolada num território arterial: "se vocês verem só cinza escuro, eu vou tá falando de AVC isquêmico". [P2 32:18]'},
+{tipo:'mc',img:'img/ex-b.jpg',q:'TC simples de crânio. Território, lado e manifestação provável:',ops:['ACM direita · hemiparesia e hipoestesia à esquerda','ACM esquerda · hemiparesia e hipoestesia à direita','ACP direita · alteração visual à esquerda','Cerebelar direita · ataxia à direita'],r:0,ex:'Hipodensidade extensa frontoparietal à esquerda da tela = hemisfério direito, território da ACM; motor e sensitivo contralaterais. [P2 32:18 · 45:33]'},
+{tipo:'ab',img:'img/ex-b.jpg',q:'Mesma TC: escreva a resposta como na prova (diagnóstico, localização, função e território).',resp:'Hipodensidade em região frontoparietal do hemisfério direito, território da artéria cerebral média → AVC isquêmico. Áreas motora e sensitiva: hemiparesia e hipoestesia à esquerda.'}
 ]};
 window.SINUS_CARTOES = {
 exame: [
@@ -950,7 +982,7 @@ function drawQuiz(box){var k=box.dataset.quiz,L=Q[k]||[],st=S.q[k]||(S.q[k]={});
  var ac=0,re=0,rv=0;L.forEach(function(q,i){if(st[i]!=null&&q.tipo!=='ab'){re++;if(st[i]===1)ac++;else rv++}});
  var h='<div class="score"><div class="s"><b>'+ac+'</b>Acertos</div><div class="s"><b>'+re+'/'+L.filter(function(q){return q.tipo!=='ab'}).length+'</b>Respondidas</div><div class="s"><b>'+rv+'</b>Para revisar</div><button class="btn ghost" data-qreset>Refazer exercícios</button></div>';
  L.forEach(function(q,i){var a=st[i],lab=q.tipo==='mc'?'Múltipla escolha':q.tipo==='vf'?'Verdadeiro ou falso':'Resposta aberta';
-  h+='<div class="qbox'+(q.tipo==='ab'?' rv':'')+'" data-i="'+i+'"><div class="qn">Questão '+(i+1)+' <em>'+lab+'</em></div><div class="qt">'+esc(q.q)+'</div>';
+  h+='<div class="qbox'+(q.tipo==='ab'?' rv':'')+'" data-i="'+i+'"><div class="qn">Questão '+(i+1)+' <em>'+lab+'</em></div>'+(q.img?'<figure class="qimg"><img loading="lazy" src="'+q.img+'" alt="Imagem da questão"></figure>':'')+'<div class="qt">'+esc(q.q)+'</div>';
   if(q.tipo==='ab'){h+='<button class="btn ghost" data-rv>Revelar resposta</button><div class="ans">'+esc(q.resp)+'</div>'}
   else{var ops=q.tipo==='vf'?['Verdadeiro','Falso']:q.ops,right=q.tipo==='vf'?(q.r?0:1):q.r,pick=S.q[k]['p'+i];
    h+='<div class="opts">'+ops.map(function(o,j){var cls='';if(a!=null){if(j===right)cls=' ok';else if(j===pick)cls=' no'}
@@ -1036,7 +1068,7 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('ess
 
 (function(){var d=document.createElement('dialog');d.id='zoom';d.innerHTML='<button type="button">Fechar ✕</button><img alt=""><p></p>';document.body.appendChild(d);
 if(typeof d.showModal!=='function')return;var im=d.querySelector('img'),cap=d.querySelector('p');
-document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest('figure.fig')){im.src=t.currentSrc||t.src;im.alt=t.alt;var fc=t.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:'';d.showModal();}});
+document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest('figure.fig,.qimg')){im.src=t.currentSrc||t.src;im.alt=t.alt;var fc=t.closest('figure').querySelector('figcaption');if(!fc){var qb=t.closest('.qbox');fc=qb&&qb.querySelector('.qt');}cap.textContent=fc?fc.textContent:'';d.showModal();}});
 d.addEventListener('click',function(e){if(e.target!==im)d.close()});d.addEventListener('close',function(){im.removeAttribute('src')});})();
 </script>
 </body>
