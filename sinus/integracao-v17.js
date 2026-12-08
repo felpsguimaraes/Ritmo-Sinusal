@@ -576,9 +576,8 @@
     anatopato: { ler: '/aulas/lesion/apostila/', pdf: '/aulas/lesion/#/pdf', d3: '/aulas/lesion/#/3d', treino: '/aulas/lesion/#/treino', banco: '/aulas/lesion/#/provas/banco', hub: '/aulas/lesion/' },
     familia: { ler: '/aulas/apostila-familia/', pdf: '/aulas/apostila-familia/apostila-medicina-familia.pdf', titulo: 'Medicina de la Familia · Unidades III y IV',
       extra: 'Os exercícios desta apostila (122 questões com correção na hora) estão na aba Treino da matéria.' },
-    farmacologia: { ler: '/aulas/apostila-farmacologia-final/', titulo: 'Farmacología · Prova final',
-      outros: [{ t: 'Apostila da P2', href: '/aulas/apostila-farmacologia/' }],
-      extra: 'Esta apostila traz o treino da prova final dentro dela: múltipla escolha, completa, cita, simulado 10 + 3 + 2 e flashcards.' },
+    farmacologia: { ler: '/aulas/apostila-farmacologia/', pdf: '/aulas/apostila-farmacologia/apostila-farmacologia-p2.pdf', gabarito: '/aulas/apostila-farmacologia/exercicios-respondidos-p2.pdf', titulo: 'Farmacologia · P2 (Clases 6 a 9)',
+      extra: 'Os exercícios, os flashcards e os mapas desta apostila estão na aba Treino da matéria.' },
     imagenologia: { ler: '/aulas/apostila-imagenologia/', titulo: 'Imagenología · Prova final',
       extra: 'O simulado (V/F, múltipla escolha e pareie) e os flashcards «Qual exame?» ficam dentro da própria apostila, nas abas Simulado e Exames.' }
   };
@@ -1025,9 +1024,6 @@
       '<div class="glass sxBlock"><span class="eyebrow">Anatomía Patológica I · Lesión celular</span><h3>Necrosis, apoptosis y acumulaciones</h3>' +
       '<p class="soft" style="font-size:12.5px;line-height:1.65">A teoria em português com os termos em espanhol, o que caiu em cada prova, exercícios e flashcards. Também em 3D, com as lâminas.</p>' +
       '<div class="heroActions"><a class="btn primary sm" href="/aulas/lesion/apostila/">Ler na tela</a><a class="btn sm" href="/aulas/lesion/#/pdf">Versão em PDF</a><a class="btn sm" href="/aulas/lesion/#/3d">Ver em 3D</a><a class="btn sm" href="/aulas/lesion/#/treino">Treino para prova</a></div></div>' +
-      '<div class="glass sxBlock"><span class="eyebrow">Farmacología I · Prova final</span><h3>Só o que cai: slides marcados com X e as últimas aulas inteiras</h3>' +
-      '<p class="soft" style="font-size:12.5px;line-height:1.65">Organogramas por aula, dicas dos áudios do professor e treino no formato da prova (10 múltipla escolha + 3 completa + 2 cita).</p>' +
-      '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-farmacologia-final/">Ler na tela</a></div></div>' +
       '<div class="glass sxBlock"><span class="eyebrow">Farmacología I · P2 (Clases 6 a 9)</span><h3>SNA, colinérgicos, adrenérgicos, AINEs, opioides e corticoides</h3>' +
       '<p class="soft" style="font-size:12.5px;line-height:1.65">Esquemas interativos, mapas mentais para completar, exercícios e flashcards, com os resumos manuscritos integrados.</p>' +
       '<div class="heroActions"><a class="btn primary sm" href="/aulas/apostila-farmacologia/">Ler na tela</a></div></div>' +
