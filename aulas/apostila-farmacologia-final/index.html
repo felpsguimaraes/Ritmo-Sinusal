@@ -105,8 +105,11 @@ main{padding:24px 28px 70px}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .legend li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .sw{flex:0 0 auto;width:22px;height:16px;border-radius:4px;margin-top:3px;border-left:4px solid}
-.sw.xm.au{color:var(--p1-ink);border-color:var(--p1-line)}
-.k{background:var(--mark);border-color:var(--accent)}.sw.r{background:var(--rule-bg);border-color:var(--rule-line)}
+.xm.au{color:var(--p1-ink);border-color:var(--p1-line)}
+.xm.rvp{color:#0b6a4f;border-color:#8fd3b6;background:#e6f6ee}
+:root[data-theme="dark"] .xm.rvp{color:#9ff0cd;background:#143628;border-color:#2b6b52}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xm.rvp{color:#9ff0cd;background:#143628;border-color:#2b6b52}}
+.sw.k{background:var(--mark);border-color:var(--accent)}.sw.r{background:var(--rule-bg);border-color:var(--rule-line)}
 .sw.t{background:var(--trap-bg);border-color:var(--trap-line)}.sw.g{background:var(--tip-bg);border-color:var(--tip-line)}.sw.v{background:var(--p1-bg);border-color:var(--p1-line)}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:15px}
 .howto b{display:block;font-family:var(--f-display);font-size:16px}
@@ -405,6 +408,7 @@ body.embed .hero .sxhero svg{height:34px}
 <li><i class="sw v"></i><span><b>Violeta</b>: dica do professor (áudio) ou marcado como examen pela turma.</span></li>
 <li><i class="sw t"></i><span><b>Âmbar</b>: pegadinha.</span></li>
 <li><i class="sw k"></i><span><b>Verde</b>: escreva igual na prova.</span></li>
+<li><span class="xm rvp">Revisão P1</span><span>tema com X que ele voltou a cobrar no vídeo de revisão da P1.</span></li>
 </ul>
 </div>
 <div class="plan">
@@ -495,17 +499,17 @@ body.embed .hero .sxhero svg{height:34px}
 <h3>Farmacología <span class="xm">X</span></h3>
 <div class="es"><div class="h">Definición · escreva igual</div><p>La farmacología es la ciencia biológica que estudia las acciones y propiedades de los fármacos en los organismos.</p></div>
 
-<h3>Fármaco y medicamento <span class="xm">X</span></h3>
+<h3>Fármaco y medicamento <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Fármaco · escreva igual</div><p>Toda sustancia química capaz de interactuar con un organismo vivo.</p></div>
 <ul><li>Sustancia usada en el <b>tratamiento, curación, prevención o diagnóstico</b> de una enfermedad, o para evitar un proceso fisiológico no deseado.</li><li>Fármaco = <b>principio activo</b> del medicamento.</li></ul>
 <div class="flow"><span>Fármaco + excipientes</span><span>Medicamento</span></div>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Cai: definição de farmacologia, diferença fármaco x medicamento e as 4 fases.</p></div>
 
-<h3>Alcance de la farmacología <span class="xm">X</span></h3>
+<h3>Alcance de la farmacología <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>Abarca todos los aspectos de la acción del fármaco:</p>
 <div class="cl"><div class="h">Cita · 7 itens</div><ol><li>Origen y síntesis</li><li>Preparación y propiedades</li><li>Acciones (del nivel molecular al organismo completo)</li><li>Manera de situarse y moverse en el organismo</li><li>Formas de administración</li><li>Indicaciones terapéuticas</li><li>Acciones tóxicas</li></ol></div>
 
-<h3>Estudios clínicos: 4 fases <span class="xm">X</span></h3>
+<h3>Estudios clínicos: 4 fases <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th></th><th>Fase I (primero en humanos)</th><th>Fase II (primero en pacientes)</th><th>Fase III (multicéntricos)</th><th>Fase IV (poscomercialización)</th></tr></thead><tbody>
 <tr><td><b>Participantes</b></td><td>10-100</td><td>50-500</td><td>Cientos a miles</td><td>Varios miles</td></tr>
 <tr><td><b>Sujetos</b></td><td>Voluntarios sanos (a veces pacientes con enfermedad avanzada o poco común)</td><td>Pacientes con el fármaco experimental</td><td>Pacientes con el fármaco experimental</td><td>Pacientes con el fármaco aprobado</td></tr>
@@ -517,26 +521,27 @@ body.embed .hero .sxhero svg{height:34px}
 </tbody></table></div>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Decorar o que busca cada fase. Fase IV: por isso muitos medicamentos saem do mercado anos depois.</p></div>
 
-<h3>Ramas de la farmacología de origen natural <span class="xm">X</span></h3>
+<h3>Ramas de la farmacología de origen natural <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Rama</th><th>Qué estudia</th></tr></thead><tbody>
 <tr><td><b>Farmacognosia</b></td><td>Origen y características botánicas, fisicoquímicas, bioquímicas, biológicas, farmacéuticas y organolépticas de las sustancias de origen natural; recursos naturales como fuente de nuevos productos</td></tr>
 <tr><td><b>Fitoquímica</b></td><td>Cada grupo de la planta, desde su estructura química molecular hasta las propiedades biológicas de los vegetales</td></tr>
 <tr><td><b>Fitofármacos</b></td><td>Medicamentos cuyos ingredientes activos se producen exclusivamente a partir de plantas o de partes de plantas</td></tr>
 </tbody></table></div>
 
-<h3>Ramas: fármaco en su interacción con el organismo <span class="xm">X</span></h3>
+<h3>Ramas: fármaco en su interacción con el organismo <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Rama</th><th>Qué estudia</th></tr></thead><tbody>
 <tr><td><b>Farmacocinética</b></td><td>Procesos y factores que determinan la cantidad de fármaco en el sitio de acción en cada momento: <b>absorción, distribución, metabolismo y excreción</b>. Lo que el <b>cuerpo le hace al fármaco</b></td></tr>
 <tr><td><b>Farmacodinamia</b></td><td>Las <b>acciones y los efectos</b> de los fármacos; el objetivo último es la interacción a nivel molecular y sus consecuencias en células y sistemas. Lo que el <b>fármaco le hace al cuerpo</b></td></tr>
 </tbody></table></div>
+<div class="note p1"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Se a pergunta pedir para <b>citar ramas</b>, vale qualquer rama desta lista (as de origem natural e as do fármaco com o organismo).</p></div>
 
-<h3>Acción vs efecto farmacológico <span class="xm">X</span></h3>
+<h3>Acción vs efecto farmacológico <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Concepto</th><th>Definición</th><th>Ejemplo (áudio)</th></tr></thead><tbody>
 <tr><td><b>Acción farmacológica</b></td><td>Modificación que produce una droga en las diferentes funciones del organismo</td><td>AINE bloquea COX-1 y COX-2</td></tr>
 <tr><td><b>Efecto farmacológico</b></td><td>Manifestación de una acción farmacológica en un paciente</td><td>Disminuye el dolor</td></tr>
 </tbody></table></div>
 
-<h3>Fármacos según su función <span class="xm">X</span></h3>
+<h3>Fármacos según su función <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Na 1ª parcial pede a <b>definição de cada classe</b>, não os nomes. Só o exemplo, sem dizer o que faz (ex.: aliviar a dor), não vale.</p></div>
 <div class="note trap"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Na correção da P1 ele repetiu: se a pergunta pede a classe pela função, <b>nome de fármaco está errado</b> (quem escreveu «dipirona» perdeu). Exemplos só quando a pergunta pedir «cite ejemplos».</p></div>
 <div class="tw"><table><thead><tr><th>Clase</th><th>Qué hace</th><th>Ejemplos</th></tr></thead><tbody>
@@ -572,7 +577,7 @@ body.embed .hero .sxhero svg{height:34px}
  </ul></li></ul>
 </div>
 
-<h3>Clasificación de las formas farmacéuticas <span class="xm">X</span></h3>
+<h3>Clasificación de las formas farmacéuticas <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="cl"><div class="h">Cita · 3 grupos</div><ol><li>Sólidas</li><li>Semisólidas</li><li>Líquidas</li></ol></div>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Cai: os 3 grupos.</p></div>
 
@@ -629,18 +634,19 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Gaseoso</b></td><td>Aerosoles, inhalador</td></tr>
 </tbody></table></div>
 
-<h3>Absorción y distribución (resumen) <span class="xm">X</span></h3>
+<h3>Absorción y distribución (resumen) <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Proceso</th><th>Qué es</th></tr></thead><tbody>
 <tr><td><b>Absorción</b></td><td>Inicio del viaje del fármaco: determina la <b>velocidad y la cantidad</b> que ingresa al torrente sanguíneo desde el sitio de administración. Depende de la vía de administración</td></tr>
 <tr><td><b>Distribución</b></td><td>Cómo los fármacos se desplazan por el cuerpo; la composición corporal y la perfusión de los órganos influyen. Debe llegar a los tejidos objetivo en concentraciones terapéuticas, sin niveles insuficientes ni excesivos</td></tr>
 </tbody></table></div>
 
-<h3>Metabolismo y eliminación (resumen) <span class="xm">X</span></h3>
+<h3>Metabolismo y eliminación (resumen) <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Proceso</th><th>Qué es</th></tr></thead><tbody>
 <tr><td><b>Metabolismo</b></td><td>Transformación de los fármacos en sustancias inactivas para su eliminación; permite anticipar interacciones y ajustar dosis; evita acumulaciones tóxicas</td></tr>
 <tr><td><b>Eliminación</b></td><td>Mecanismos por los que el cuerpo se deshace de los fármacos, sobre todo hígado y riñones</td></tr>
 </tbody></table></div>
 <ul><li>Salida: orina, bilis, lágrimas, leche materna, saliva, sudor o heces.</li></ul>
+<div class="note p1"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Ele corrige pela <b>palavra-chave</b> de cada conceito: absorção = passagem do <b>local de administração ao sangue</b>; distribuição = do <b>sangue aos tecidos/órgão</b>; metabolismo = <b>biotransformação</b> antes da eliminação.</p></div>
 
 <h3>Variabilidad individual <span class="xm">X</span></h3>
 <p>La misma dosis puede ser eficaz en la mayoría, ineficaz en algunos y tóxica en otros. Factores:</p>
@@ -651,12 +657,12 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>d) Iatrogénicos</b></td><td>Interacciones entre fármacos administrados simultáneamente</td></tr>
 </tbody></table></div>
 
-<h3>Biodisponibilidad <span class="xm">X</span></h3>
+<h3>Biodisponibilidad <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Biodisponibilidad · escreva igual</div><p>Indica la velocidad y la cantidad de la forma inalterada de un fármaco que llega a la circulación sistémica, accede a los tejidos y produce un efecto.</p></div>
 <ul><li>Es cuánto medicamento realmente llega a la sangre y puede hacer efecto.</li><li>Ejemplo: 100 mg por vía oral, se absorben 70 mg sin cambios → biodisponibilidad <b>0,7 o 70%</b>.</li><li>Depende de la <b>vía de administración</b> y de la <b>forma farmacéutica</b>; varía entre individuos.</li></ul>
 <div class="note trap"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Pergunta da P1: que via tem <b>biodisponibilidade de 100%</b>? → <b>intravenosa</b> (vai direto à circulação). Muita gente errou escrevendo só «o que se absorve 100%».</p></div>
 
-<h3>Distribución: factores <span class="xm">X</span></h3>
+<h3>Distribución: factores <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Factor</th><th>Efecto</th></tr></thead><tbody>
 <tr><td><b>Tamaño del órgano</b></td><td>Mayor órgano, mayor distribución (mucosa intestinal, músculo esquelético)</td></tr>
 <tr><td><b>Unión a proteína plasmática</b></td><td>Proteína + fármaco = <b>inactivo</b>; fármaco libre = <b>activo</b></td></tr>
@@ -664,23 +670,25 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Solubilidad del fármaco</b></td><td>Liposolubles: mayor capacidad de distribución; hidrosolubles de bajo peso molecular: mejor distribución</td></tr>
 <tr><td><b>Volumen de distribución</b></td><td>Espacio corporal en apariencia disponible para contener el medicamento</td></tr>
 </tbody></table></div>
+<div class="note p1"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Unión a proteína: o fármaco ligado fica como <b>reserva</b> (inativo); a proteína principal é a <b>albumina</b>; só o fármaco <b>livre</b> se distribui e age.</p></div>
 
-<h3>Vías de administración: grupos <span class="xm">X</span></h3>
+<h3>Vías de administración: grupos <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Grupo</th><th>Qué incluye</th></tr></thead><tbody>
 <tr><td><b>Enteral</b></td><td><b>Oral, sublingual, rectal</b></td></tr>
 <tr><td><b>Parenteral</b></td><td><b>IV, IM, SC, ID</b> (intravenosa, intramuscular, subcutánea, intradérmica)</td></tr>
 <tr><td><b>Tópica y otras</b></td><td>Tópica; otras (en la figura: cutánea o transdérmica, inhalatoria)</td></tr>
 </tbody></table></div>
 
-<h3>Ángulos de inyección <span class="xm">X</span></h3>
+<h3>Ángulos de inyección <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Vía</th><th>Ángulo</th></tr></thead><tbody>
 <tr><td><b>Intramuscular</b></td><td><b>90°</b></td></tr>
 <tr><td><b>Subcutánea</b></td><td><b>45°</b></td></tr>
 <tr><td><b>Intravenosa</b></td><td><b>25°</b></td></tr>
 <tr><td><b>Intradérmica</b></td><td><b>10-15°</b></td></tr>
 </tbody></table></div>
+<div class="note p1"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Ele lembrou que já tinha avisado que <b>cai</b>: administração <b>intramuscular</b> e <b>subcutânea</b> (ângulos e locais).</p></div>
 
-<h3>Sitios de inyección intramuscular <span class="xm">X</span></h3>
+<h3>Sitios de inyección intramuscular <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Sitio</th><th>Localización</th><th>Volumen máximo</th></tr></thead><tbody>
 <tr><td><b>Deltoides</b></td><td>Inserción inferior del deltoides</td><td>Hasta 2 ml</td></tr>
 <tr><td><b>Vasto lateral</b></td><td>Tercio medio del vasto lateral</td><td>Hasta 4 ml</td></tr>
@@ -688,7 +696,7 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Dorsoglúteo</b></td><td>Cuadrante superior externo del glúteo</td><td>Hasta 4 ml</td></tr>
 </tbody></table></div>
 
-<h3>Sitios de inyección subcutánea <span class="xm">X</span></h3>
+<h3>Sitios de inyección subcutánea <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="cl"><div class="h">Cita · 4 sitios</div><ol><li>Brazos superiores externos (cara posterior o externa superior)</li><li>Abdomen (~5 cm alrededor del ombligo, periumbilical)</li><li>Glúteos (región superior externa)</li><li>Exterior de los muslos superiores</li></ol></div>
 
 
@@ -740,11 +748,11 @@ body.embed .hero .sxhero svg{height:34px}
 <div class="es"><div class="h">Receptor de fármaco o blanco de fármaco</div><p>Macromolécula celular o complejo macromolecular con el cual el fármaco interactúa para obtener una respuesta celular o sistémica.</p></div>
 <ul><li>Los receptores pueden ser <b>proteínas, enzimas o estructuras celulares específicas</b>.</li></ul>
 
-<h3>Localización de los receptores <span class="xm">X</span></h3>
+<h3>Localización de los receptores <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="cl"><div class="h">Cita · 3 itens</div><ol><li>Membrana celular</li><li>Citoplasma</li><li>Núcleo celular</li></ol></div>
 <p>São <b>macromoléculas proteicas</b>.</p>
 
-<h3>Principales familias de receptores <span class="xm">X</span></h3>
+<h3>Principales familias de receptores <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Receptor · escreva igual</div><p>Cualquier molécula biológica a la que se une el fármaco y produce una respuesta medible.</p></div>
 <div class="tw"><table><thead><tr><th>Familia (cita las 4)</th><th>Tiempo de acción</th></tr></thead><tbody>
 <tr><td><b>Canales iónicos con compuerta de ligandos</b></td><td>Milisegundos</td></tr>
@@ -758,7 +766,7 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Hidrófobo</b></td><td>Dentro de la célula (atraviesa la bicapa lipídica)</td></tr>
 </tbody></table></div>
 
-<h3>Actividad intrínseca: agonistas <span class="xm">X</span></h3>
+<h3>Actividad intrínseca: agonistas <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>Capacidad del fármaco de activar el receptor de forma <b>parcial o total</b>. El fármaco <b>no produce nuevas funciones</b> en el organismo.</p>
 <div class="tw"><table><thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
 <tr><td><b>Agonista</b></td><td>Se une al receptor fisiológico e imita al compuesto de señalización endógeno</td><td>—</td></tr>
@@ -770,7 +778,7 @@ body.embed .hero .sxhero svg{height:34px}
 <div class="note trap"><div class="h">Pegadinha de examen (áudio)</div><p>Dor intensa: dou <b>buprenorfina</b> primeiro → ela ocupa os receptores μ → a <b>morfina</b> depois não age. O agonista parcial vira <b>antagonista</b>.</p></div>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Na clínica escolhe-se o fármaco <b>mais eficaz</b>, não o mais potente. Morfina: muito potente, margem terapêutica estreita.</p></div>
 
-<h3>Antagonistas <span class="xm">X</span></h3>
+<h3>Antagonistas <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Antagonista · escreva igual</div><p>Fármacos que bloquean o reducen la acción de un agonista. Se unen a un receptor con una alta afinidad pero poseen cero actividad intrínseca.</p></div>
 <ul><li>Sem agonista presente, <b>não tem efecto</b>.</li><li>Ex.: <b>atropina</b> bloqueia o receptor de acetilcolina (muscarínico); <b>supera-se aumentando a dose do agonista</b>.</li></ul>
 <div class="tw"><table><thead><tr><th>Antagonista</th><th>Cómo actúa</th><th>¿Más agonista lo supera?</th><th>Ejemplo</th></tr></thead><tbody>
@@ -780,14 +788,14 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Funcional (fisiológico)</b></td><td>Actúa en <b>otro receptor</b> con efecto opuesto</td><td>—</td><td>Histamina (H1, broncoconstricción) × adrenalina (β2, broncodilatación)</td></tr>
 </tbody></table></div>
 
-<h3>Sinergismo <span class="xm">X</span></h3>
+<h3>Sinergismo <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Sinergismo · escreva igual</div><p>Aumento cuantitativo de la acción farmacológica de un medicamento debido a la administración simultánea de otro.</p></div>
 <div class="tw"><table><thead><tr><th>Tipo</th><th>Qué es</th></tr></thead><tbody>
 <tr><td><b>De suma</b></td><td>2 agonistas con actividad intrínseca similar → efecto máximo con la dosis mínima de cada uno. Ej.: efecto de 1 g de paracetamol = 350 mg de paracetamol + 350 mg de aspirina</td></tr>
 <tr><td><b>De potenciación</b></td><td>a) dosis más baja posible · b) fármacos con mecanismos diferentes y mismo efecto · c) llegar al lugar de acción específica</td></tr>
 </tbody></table></div>
 
-<h3>Conceptos claves <span class="xm">X</span></h3>
+<h3>Conceptos claves <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Concepto</th><th>Definición</th></tr></thead><tbody>
 <tr><td><b>Acumulación</b></td><td>Dosis tan frecuentes que el cuerpo no elimina el fármaco antes de la siguiente → se concentra en sangre (terapéutico o tóxico)</td></tr>
 <tr><td><b>Tolerancia</b></td><td>Disminución <b>gradual</b> de la respuesta tras uso prolongado (días o semanas) → dosis cada vez mayores</td></tr>
@@ -845,7 +853,7 @@ body.embed .hero .sxhero svg{height:34px}
 </tbody></table></div>
 <div class="note p1"><div class="h">Como ele resume (áudio 22/08)</div><p>Farmacogenética = estuda <b>uma porção</b> do ADN. Farmacogenómica = estuda <b>todo o ADN</b> (mais variantes, até de uma população).</p></div>
 
-<h3>Alteraciones estructurales (mutaciones) <span class="xm">X</span></h3>
+<h3>Alteraciones estructurales (mutaciones) <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>Mutación → variantes o polimorfismos.</p>
 <div class="cl"><div class="h">Cita · 4 itens</div><ol><li>Deleción: pérdida de grandes pedazos de ADN</li><li>Inserción: adición de algunos pedazos de ADN</li><li>Duplicación: repetición de un gen de ADN</li><li>Translocación: cambios entre cromosomas diferentes de un ADN con otro</li></ol></div>
 <div class="note p1"><div class="h">Dica do professor (áudio 22/08)</div><p>«Esto sí quiero para el examen»: as 4 mutações. Ele ensinou pelo verbo: <b>deleción = perder</b> · <b>inserción = adicionar</b> · <b>duplicación = replicar</b> · <b>translocación = cambiar</b>.</p></div>
@@ -925,7 +933,7 @@ body.embed .hero .sxhero svg{height:34px}
 <h3>Características de las RAM <span class="xm">X</span></h3>
 <div class="cl"><div class="h">Cita · 5 itens (las RAM pueden…)</div><ol><li>Aparecer inmediatamente después de iniciar el tratamiento, durante la administración o después de suspenderla</li><li>Ser muy o poco frecuentes</li><li>Evitarse mediante un ajuste fino de la dosis o ser inseparables de la acción terapéutica</li><li>Ser expresión de una dosis terapéutica o aparecer solo por sobredosificación</li><li>Ser triviales, graves o incluso mortales</li></ol></div>
 
-<h3>Clasificación de las RAM <span class="xm">X</span></h3>
+<h3>Clasificación de las RAM <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Tipo</th><th>Nombre</th><th>Característica</th></tr></thead><tbody>
 <tr><td><b>A</b></td><td>Aumentadas</td><td>Relacionadas con el mecanismo de acción del fármaco; <b>predecibles</b> y <b>dependientes de la dosis</b></td></tr>
 <tr><td><b>B</b></td><td>Bizarras</td><td><b>Impredecibles</b>, no relacionadas con la dosis; incluyen reacciones <b>alérgicas</b> e <b>idiosincráticas</b> (respuesta anormal en un pequeño % de la población)</td></tr>
@@ -936,12 +944,12 @@ body.embed .hero .sxhero svg{height:34px}
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Caso: anti-hipertensivo → hipotensão ortostática = <b>Tipo A</b> → conduta: <b>diminuir a dose</b>. Cada reação tem seu mecanismo.</p></div>
 <div class="note trap"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Não confunda: <b>classificação</b> das RAM = tipos <b>A, B, C, D, E</b>. <b>Mecanismos</b> das RAM é outra pergunta. Leia qual das duas ele pediu.</p></div>
 
-<h3>RAM relacionadas con la dosis: enfermedad hepática <span class="xm">X</span></h3>
+<h3>RAM relacionadas con la dosis: enfermedad hepática <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>El hígado es el principal órgano de metabolismo de fármacos.</p>
 <div class="flow"><span>Daño hepático</span><span>↓ metabolización</span><span>↑ concentración</span><span>↑ riesgo de toxicidad</span></div>
 <p>Ejemplo: sedantes o <b>benzodiacepinas</b> pueden acumularse.</p>
 
-<h3>RAM relacionadas con la dosis: enfermedad renal <span class="xm">X</span></h3>
+<h3>RAM relacionadas con la dosis: enfermedad renal <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>Los riñones eliminan muchos medicamentos.</p>
 <div class="flow"><span>Insuficiencia renal</span><span>↓ eliminación</span><span>↑ concentración plasmática</span><span>↑ riesgo de toxicidad</span></div>
 <p>Ejemplo: antibióticos <b>aminoglucósidos</b>.</p>
@@ -951,14 +959,14 @@ body.embed .hero .sxhero svg{height:34px}
 <p>Consecuencia: aumenta el riesgo de reacciones adversas.</p>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Insuficiência <b>hepática</b> ou <b>renal</b> = comporta-se como metabolizador/eliminador <b>lento</b>: risco de acumulação e toxicidade.</p></div>
 
-<h3>Choque anafiláctico · hipersensibilidad tipo I <span class="xm">X</span></h3>
+<h3>Choque anafiláctico · hipersensibilidad tipo I <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="tw"><table><thead><tr><th>Tipo I</th><th>Dato</th></tr></thead><tbody>
 <tr><td><b>Choque anafiláctico</b></td><td>Reacción alérgica <b>grave y rápida</b></td></tr>
 <tr><td><b>Señales</b></td><td>Dificultad para respirar · hinchazón de labios, lengua, cara y garganta · erupción cutánea · taquicardia · náuseas y vómitos · mareos y desmayo</td></tr>
 </tbody></table></div>
 <div class="note p1"><div class="h">Dica do professor (áudio)</div><p>Alergia = sistema imunológico + <b>IgE</b>; é RAM <b>Tipo B</b>. Urticária ou dificuldade respiratória tratada com <b>adrenalina</b> = tipo I.</p></div>
 
-<h3>Órganos más afectados por toxicidad <span class="xm">X</span></h3>
+<h3>Órganos más afectados por toxicidad <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <p>Donde se concentran los fármacos o sus metabolitos; participan en metabolismo y eliminación.</p>
 <div class="cl"><div class="h">Cita · 3 itens</div><ol><li>Hígado</li><li>Riñón</li><li>Pulmón</li></ol></div>
 <div class="tw"><table><thead><tr><th>Toxicidad</th><th>Fármaco</th><th>Daño</th></tr></thead><tbody>
@@ -967,7 +975,7 @@ body.embed .hero .sxhero svg{height:34px}
 <tr><td><b>Miotoxicidad</b></td><td>Estatinas</td><td>Mialgia, miopatía, rabdomiólisis</td></tr>
 </tbody></table></div>
 
-<h3>Farmacovigilancia <span class="xm">X</span></h3>
+<h3>Farmacovigilancia <span class="xm">X</span> <span class="xm rvp" title="Tema revisado pelo professor no vídeo de revisão da P1">Revisão P1</span></h3>
 <div class="es"><div class="h">Farmacovigilancia · escreva igual</div><p>Actividad de salud pública encargada de vigilar la seguridad de los medicamentos después de su comercialización.</p></div>
 <ul><li>Actividad destinada a <b>identificar, cuantificar, evaluar y prevenir</b> los riesgos asociados al uso de medicamentos.</li></ul>
 <div class="note p1"><div class="h">Revisão da P1 (vídeo repaso)</div><p>Na revisão ele resumiu o objetivo em <b>3 etapas</b>: identificação do risco, quantificação do risco e gestão do risco.</p></div>
