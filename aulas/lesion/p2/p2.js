@@ -23,6 +23,9 @@
   ]
   // temas que caem na final (Clases 1–7 e 10); inflamación aguda e crónica ficam de fora
   var TEMAS_FINAL = ['les', 'nec', 'apo', 'acu', 'c7', 'pig', 'neo']
+  // Áudio da última aula: da clase 1 só métodos de estudio; tinciones só as das acumulaciones intracelulares (lípidos, amiloide)
+  var FORA_FINAL = { 'lemb-6': 1, 'lemb-7': 1, 'lemb-8': 1, 'lemb-9': 1, 'p1g26-9': 1, 'p1g26-17': 1 }
+  function caiNaFinal(q) { return TEMAS_FINAL.indexOf(q.tema) >= 0 && !FORA_FINAL[q.p + '-' + q.n] }
   var TIPOS = [['aberta', 'Abertas'], ['mc', 'Múltipla escolha'], ['vf', 'V ou F'], ['pareo', 'Pareo']]
   function tipoDe(q) { return /\bpare[ao]\b/i.test(q.q) ? 'pareo' : q.t === 'cita' || q.t === 'comp' ? 'aberta' : q.t }
   // prova -> grupo de páginas no visualizador
@@ -222,7 +225,7 @@
     var grupo = GRUPOS_FONTE.filter(function (g) { return g[0] === f.fonte })[0]
     return D.qs.filter(function (q) {
       if (f.tema && q.tema !== f.tema) return false
-      if (f.esc === 'final' && TEMAS_FINAL.indexOf(q.tema) < 0) return false
+      if (f.esc === 'final' && !caiNaFinal(q)) return false
       if (f.tipo && tipoDe(q) !== f.tipo) return false
       if (f.fonte) {
         if (grupo) { if (grupo[2].indexOf(q.p) < 0) return false } else if (q.p !== f.fonte) return false
@@ -252,7 +255,7 @@
           TIPOS.map(function (t) { return '<button type="button" class="p2-chip" data-tipo="' + t[0] + '">' + t[1] + ' <span class="c">' + D.qs.filter(function (q) { return tipoDe(q) === t[0] }).length + '</span></button>' }).join('') +
         '</div>' +
         '<div class="p2-fl" role="group" aria-label="Matéria"><span class="lbl">Matéria</span>' +
-          '<button type="button" class="p2-chip" data-esc="">Tudo</button><button type="button" class="p2-chip" data-esc="final">Só o que cai na final <span class="c">' + D.qs.filter(function (q) { return TEMAS_FINAL.indexOf(q.tema) >= 0 }).length + '</span></button>' +
+          '<button type="button" class="p2-chip" data-esc="">Tudo</button><button type="button" class="p2-chip" data-esc="final">Só o que cai na final <span class="c">' + D.qs.filter(caiNaFinal).length + '</span></button>' +
         '</div>' +
         '<div class="p2-fl"><label class="lbl" for="p2-fonte">Prova</label><select class="p2-sel" id="p2-fonte">' + opF + '</select></div>' +
         '<div class="p2-fl" role="group" aria-label="Situação"><span class="lbl">Mostrar</span>' +
