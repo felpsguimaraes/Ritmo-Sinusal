@@ -13,6 +13,7 @@ ROTULO = {  # rótulo curto do balão → id da prova em dados.js
     'P2 · Turma C': ['p2c'], '2ª parcial 2026 · 5º F': ['p2_26'], '2ª parcial 2026 · 5º G': ['r26g'],
     '1º Parcial + Recup.': ['par1r'], 'P1 · Turma C': ['p1c'], 'P2 · folha original': ['p2f1', 'p2f2'],
     '1º Parcial': ['par1'], 'Recuperatoria 2023': ['rec23'], 'Regularización 2024': ['reg24'], '1ª parcial 2026': ['p1g26'], 'Recuperatoria 2026 · 5º F': ['rec26f'],
+    'Final · 5º F': ['fin5f'], 'P1 · 30 questões': ['p1q30'], 'Lembrada por alunos': ['lemb'],
 }
 
 def norm(t):
@@ -28,7 +29,7 @@ def banco():
 def ligar_balao(li, Q):
     """(prova, nº) da questão do balão, ou None quando o balão traz uma questão que não está no banco."""
     src = li.select_one('.ac-src').get_text(' ', strip=True)
-    m = re.match(r'(.*?) · nº\s*(\w+)\s*$', src)
+    m = re.match(r'(.*?) · (?:pareo )?nº\s*(\w+)\s*$', src)
     assert m, src
     rot, n = m.group(1), m.group(2)
     n = int(n) if n.isdigit() else n

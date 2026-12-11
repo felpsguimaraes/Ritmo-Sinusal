@@ -179,7 +179,7 @@
     view.innerHTML = '<div class="tr-wrap p2">' +
       '<span class="sx-tag">Anatomía Patológica · Final · Dra. Chamorro</span>' +
       '<h1 class="sx-h1"><em>Final.</em></h1>' +
-      '<p class="p2-lead">A apostila do final só com o que cai (métodos de estudio, adaptación, lesión celular, necrosis, apoptosis, acumulaciones y neoplasias, a partir dos slides, com o radar da prova final de outra turma), os organogramas, as aulas gravadas, o mesmo banco de questões da 2ª parcial com filtro por tema, as folhas originais e os slides das clases 2, 9, 10 e 11.</p>' +
+      '<p class="p2-lead">A apostila do final só com o que cai (métodos de estudio, adaptación, lesión celular, necrosis, apoptosis, acumulaciones y neoplasias, a partir dos slides, com dicas de por que cada assunto cai e as questões das provas dela), os organogramas, as aulas gravadas, o mesmo banco de questões da 2ª parcial com filtro por tema, as folhas originais e os slides das clases 2, 9, 10 e 11.</p>' +
       '<div class="tr-seg tr6 tr7" role="tablist" aria-label="Parte do Final">' +
         tab('apostila', 'Apostila', 'Inflamación, adaptación y neoplasias') +
         tab('pratica', 'Práctica', 'Neoplasias · 8 láminas + simulado') +
@@ -195,7 +195,7 @@
       box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" aria-label="Apostila do Final">' +
         '<div class="p2-vbar"><span class="t">Apostila do Final · Anatomía Patológica<small>Inflamación, adaptación y neoplasias</small></span>' +
         '<a class="p2-ib" href="' + BASE + 'apostila/final.html" target="_blank" rel="noopener" aria-label="Abrir numa aba nova" title="Abrir numa aba nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v6H4V6h6"/></svg></a></div>' +
-        '<iframe class="p2-apos-frame" src="' + BASE + 'apostila/final.html?v=27" title="Apostila do Final"></iframe></section>' +
+        '<iframe class="p2-apos-frame" src="' + BASE + 'apostila/final.html?v=28" title="Apostila do Final"></iframe></section>' +
         '<p class="p2-dl"><span>O que você marca como estudado e as notas dos simulados ficam salvos neste aparelho.</span></p>'
     } else if (sub === 'pratica') {
       box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" id="p2-apos" aria-label="Apostila da prática de Neoplasias">' +
