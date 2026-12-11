@@ -11,6 +11,9 @@ Idempotente: tudo o que entra fica entre <!--fc:nome--> e <!--/fc:nome--> (ou /*
 apagado antes de inserir de novo; as trocas de texto aceitam o texto antigo ou o novo."""
 import html, json, os, re, subprocess
 
+raise SystemExit("Aposentado em dez/2026: a aba Final foi refeita só com os temas que caem (sem inflamação). "
+                 "Rodar este script recolocaria a inflamação; edite aulas/lesion/p2/apostila/final.html direto.")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 AP = os.path.join(REPO, 'aulas/lesion/p2/apostila/final.html')
