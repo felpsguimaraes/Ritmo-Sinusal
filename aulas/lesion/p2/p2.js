@@ -18,8 +18,13 @@
     ['p2', 'P2 antigas', ['p2c', 'p2d', 'p2f1', 'p2f2', 'reg24', 'rec23']],
     ['n26', 'Provas de 2026', ['p2_26', 'r26g', 'rec26f', 'p1g26']],
     ['par', 'Parciais e final', ['par1', 'p1c', 'par1r', 'final24', 'f24t']],
-    ['banco', 'Bancos Robbins e PEF', ['robbins', 'pef']]
+    ['banco', 'Bancos Robbins e PEF', ['robbins', 'pef']],
+    ['dez26', 'Final 5º F, P1 nova e lembradas', ['fin5f', 'p1q30', 'lemb']]
   ]
+  // temas que caem na final (Clases 1–7 e 10); inflamación aguda e crónica ficam de fora
+  var TEMAS_FINAL = ['les', 'nec', 'apo', 'acu', 'c7', 'pig', 'neo']
+  var TIPOS = [['aberta', 'Abertas'], ['mc', 'Múltipla escolha'], ['vf', 'V ou F'], ['pareo', 'Pareo']]
+  function tipoDe(q) { return /\bpare[ao]\b/i.test(q.q) ? 'pareo' : q.t === 'cita' || q.t === 'comp' ? 'aberta' : q.t }
   // prova -> grupo de páginas no visualizador
   var PAG_DA_FONTE = { p2c: 0, p2d: 1, p2f1: 2, p2f2: 2, reg24: 3, rec23: 4, final24: 5, f24t: 5, par1: 6, par1r: 7, p1c: 8, p2_26: 9, r26g: 9, p1g26: 10 }
 
@@ -81,6 +86,8 @@
   var st = ler()
   st.r = st.r || {}            // respostas: id -> {k|g}
   st.f = st.f || { tema: '', fonte: '', sit: '' }
+  if (st.f.tipo == null) st.f.tipo = ''
+  if (st.f.esc == null) st.f.esc = ''
   st.vel = st.vel || 1
   st.pos = st.pos || {}        // áudio -> segundo em que parou
   Object.keys(RENOMEADOS).forEach(function (velho) {
@@ -215,6 +222,8 @@
     var grupo = GRUPOS_FONTE.filter(function (g) { return g[0] === f.fonte })[0]
     return D.qs.filter(function (q) {
       if (f.tema && q.tema !== f.tema) return false
+      if (f.esc === 'final' && TEMAS_FINAL.indexOf(q.tema) < 0) return false
+      if (f.tipo && tipoDe(q) !== f.tipo) return false
       if (f.fonte) {
         if (grupo) { if (grupo[2].indexOf(q.p) < 0) return false } else if (q.p !== f.fonte) return false
       }
@@ -238,6 +247,13 @@
           '<button type="button" class="p2-chip" data-tema="">Todos <span class="c">' + D.qs.length + '</span></button>' +
           temas.map(function (k) { return '<button type="button" class="p2-chip" data-tema="' + k + '"><i style="background:' + TEMAS[k][1] + '"></i>' + esc(TEMAS[k][0]) + ' <span class="c">' + cont[k] + '</span></button>' }).join('') +
         '</div>' +
+        '<div class="p2-fl" role="group" aria-label="Tipo"><span class="lbl">Tipo</span>' +
+          '<button type="button" class="p2-chip" data-tipo="">Todos</button>' +
+          TIPOS.map(function (t) { return '<button type="button" class="p2-chip" data-tipo="' + t[0] + '">' + t[1] + ' <span class="c">' + D.qs.filter(function (q) { return tipoDe(q) === t[0] }).length + '</span></button>' }).join('') +
+        '</div>' +
+        '<div class="p2-fl" role="group" aria-label="Matéria"><span class="lbl">Matéria</span>' +
+          '<button type="button" class="p2-chip" data-esc="">Tudo</button><button type="button" class="p2-chip" data-esc="final">Só o que cai na final <span class="c">' + D.qs.filter(function (q) { return TEMAS_FINAL.indexOf(q.tema) >= 0 }).length + '</span></button>' +
+        '</div>' +
         '<div class="p2-fl"><label class="lbl" for="p2-fonte">Prova</label><select class="p2-sel" id="p2-fonte">' + opF + '</select></div>' +
         '<div class="p2-fl" role="group" aria-label="Situação"><span class="lbl">Mostrar</span>' +
           '<button type="button" class="p2-chip" data-sit="">Todas</button><button type="button" class="p2-chip" data-sit="novas">Não respondidas</button><button type="button" class="p2-chip" data-sit="erros">Errei ou quase</button>' +
@@ -248,6 +264,8 @@
     $('#p2-fonte').value = st.f.fonte || ''
     $$('[data-tema]', box).forEach(function (b) { b.addEventListener('click', function () { st.f.tema = b.dataset.tema; gravar(); mostrando = POR_VEZ; lista() }) })
     $$('[data-sit]', box).forEach(function (b) { b.addEventListener('click', function () { st.f.sit = b.dataset.sit; gravar(); mostrando = POR_VEZ; lista() }) })
+    $$('[data-tipo]', box).forEach(function (b) { b.addEventListener('click', function () { st.f.tipo = b.dataset.tipo; gravar(); mostrando = POR_VEZ; lista() }) })
+    $$('[data-esc]', box).forEach(function (b) { b.addEventListener('click', function () { st.f.esc = b.dataset.esc; gravar(); mostrando = POR_VEZ; lista() }) })
     $('#p2-fonte').addEventListener('change', function () { st.f.fonte = this.value; gravar(); mostrando = POR_VEZ; lista() })
     lista()
   }
@@ -267,6 +285,8 @@
   function lista() {
     $$('[data-tema]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tema === (st.f.tema || ''))) })
     $$('[data-sit]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sit === (st.f.sit || ''))) })
+    $$('[data-tipo]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tipo === (st.f.tipo || ''))) })
+    $$('[data-esc]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.esc === (st.f.esc || ''))) })
     placar()
     var qs = filtradas(), box = $('#p2-lista')
     if (!qs.length) { box.innerHTML = '<p class="p2-vazio sx-glass">Nenhuma questão com esses filtros.</p>'; return }
