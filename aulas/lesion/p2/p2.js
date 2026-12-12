@@ -179,11 +179,11 @@
     view.innerHTML = '<div class="tr-wrap p2">' +
       '<span class="sx-tag">Anatomía Patológica · Final · Dra. Chamorro</span>' +
       '<h1 class="sx-h1"><em>Final.</em></h1>' +
-      '<p class="p2-lead">A apostila do final só com o que cai (métodos de estudio, adaptación, lesión celular, necrosis, apoptosis, acumulaciones y neoplasias, a partir dos slides, com dicas de por que cada assunto cai e as questões das provas dela), os organogramas, as aulas gravadas, o mesmo banco de questões da 2ª parcial com filtro por tema, as folhas originais e os slides das clases 2, 9, 10 e 11.</p>' +
-      '<div class="tr-seg tr6 tr7" role="tablist" aria-label="Parte do Final">' +
+      '<p class="p2-lead">A apostila da final só com o que cai (métodos de estudio, adaptación, lesión celular, necrosis, apoptosis, acumulaciones y neoplasias, a partir dos slides, com dicas de por que cada assunto cai e as questões das provas dela), os organogramas, as aulas gravadas, o mesmo banco de questões da 2ª parcial com filtro por tema, as folhas originais e os slides das clases 2, 9, 10 e 11.</p>' +
+      '<div class="tr-seg tr6 tr7" role="tablist" aria-label="Parte da Final">' +
         tab('apostila', 'Apostila', 'Inflamación, adaptación y neoplasias') +
         tab('pratica', 'Práctica', 'Neoplasias · 8 láminas + simulado') +
-        tab('mapas', 'Organogramas', nFO + ' mapas do Final') +
+        tab('mapas', 'Organogramas', nFO + ' mapas da Final') +
         tab('aulas', 'Aulas gravadas', AUD_FINAL.length + ' áudios de Neoplasias') +
         tab('provas', 'Banco de provas', D.qs.length + ' questões comentadas') +
         tab('slides', 'Slides', 'Clases 2, 9, 10 e 11') +
@@ -192,10 +192,10 @@
     $$('[data-f]', view).forEach(function (b) { b.addEventListener('click', function () { location.hash = b.dataset.f === 'apostila' ? '#/final' : b.dataset.f === 'originais' ? '#/provas/originais' : '#/final/' + b.dataset.f }) })
     var box = $('#p2-parte')
     if (sub === 'apostila') {
-      box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" aria-label="Apostila do Final">' +
-        '<div class="p2-vbar"><span class="t">Apostila do Final · Anatomía Patológica<small>Inflamación, adaptación y neoplasias</small></span>' +
+      box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" aria-label="Apostila da Final">' +
+        '<div class="p2-vbar"><span class="t">Apostila da Final · Anatomía Patológica<small>Inflamación, adaptación y neoplasias</small></span>' +
         '<a class="p2-ib" href="' + BASE + 'apostila/final.html" target="_blank" rel="noopener" aria-label="Abrir numa aba nova" title="Abrir numa aba nova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v6H4V6h6"/></svg></a></div>' +
-        '<iframe class="p2-apos-frame" src="' + BASE + 'apostila/final.html?v=29" title="Apostila do Final"></iframe></section>' +
+        '<iframe class="p2-apos-frame" src="' + BASE + 'apostila/final.html?v=30" title="Apostila da Final"></iframe></section>' +
         '<p class="p2-dl"><span>O que você marca como estudado e as notas dos simulados ficam salvos neste aparelho.</span></p>'
     } else if (sub === 'pratica') {
       box.innerHTML = '<section class="p2-viewer p2-apos sx-glass" id="p2-apos" aria-label="Apostila da prática de Neoplasias">' +
@@ -210,7 +210,7 @@
         '<section class="p2-sec"><p>Ainda não há gravação de Inflamación (aguda ou crónica) nem de Adaptación. A correção da 2ª parcial e as aulas da parcial estão em <a href="#/provas/aulas">Aulas gravadas da 2ª parcial</a>.</p></section>'
       ligaAudios(box)
     } else if (sub === 'slides') {
-      box.innerHTML = '<section class="p2-sec"><h2 class="sx-h2">Slides das aulas do Final</h2><p>Os arquivos originais da professora (Clases 2, 9, 10 e 11).</p>' +
+      box.innerHTML = '<section class="p2-sec"><h2 class="sx-h2">Slides das aulas da Final</h2><p>Os arquivos originais da professora (Clases 2, 9, 10 e 11).</p>' +
         SLIDES.map(function (x) { return '<p class="p2-dl"><a class="sx-btn sx-small sx-primary" href="' + BASE + 'slides/' + x.arq + '?v=1" target="_blank" rel="noopener">' + esc(x.t) + '</a><span>' + esc(x.d) + '</span></p>' }).join('') + '</section>'
     } else {
       banco()
