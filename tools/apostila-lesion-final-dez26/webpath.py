@@ -16,7 +16,7 @@ ARQ = os.path.join(REPO, 'aulas/lesion/p2/dados.js')
 PRE = 'window.SINUSAL_P2_DADOS='
 ID = 'webpath'
 
-FONTE = {'id': ID, 'titulo': 'WebPath (Univ. de Utah) · casos adaptados',
+FONTE = {'id': ID, 'titulo': 'WebPath · Extended Matching (casos adaptados)',
          'sub': 'Casos dos conjuntos de "extended matching" do WebPath (Cell Injury, Neoplasia, Hepatic e Gastrointestinal), '
                 'reescritos em espanhol, com 5 das alternativas originais. Não é prova dela; a página do WebPath não mostra gabarito, '
                 'então a resposta segue a aula. Dois itens da final da 5º F e o dos corpos de Russell são quase iguais a casos daqui.',

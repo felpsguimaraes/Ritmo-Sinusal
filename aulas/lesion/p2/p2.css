@@ -53,7 +53,7 @@
 .p2-ib:disabled{opacity:.4;cursor:default}
 .p2-ib:focus-visible{outline:2px solid var(--sx-green);outline-offset:2px}
 .p2-stage{background:#eef3f0;max-height:78vh;overflow:auto;display:flex;justify-content:center;align-items:flex-start}
-.p2-stage img{display:block;width:100%;max-width:900px;height:auto;background:#fff;cursor:zoom-in}
+.p2-stage img{display:block;width:100%;max-width:900px;height:auto;background:#fff}
 .p2-stage.full img{max-width:none;width:1200px;cursor:zoom-out}
 .p2-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--sx-line);scrollbar-width:thin}
 .p2-thumbs button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;background:#fff;cursor:pointer;position:relative}
@@ -146,3 +146,4 @@ html.p2-trava,html.p2-trava body{overflow:hidden}
 .p2-erro{margin:0;font-size:13.5px;color:var(--sx-ink2)}.p2-erro a{font-weight:700}
 
 .p2 .tr-seg.tr7{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:719px){.p2 .tr-seg.tr7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p2-qimg{display:block;width:100%;max-width:560px;height:auto;margin:4px 0 14px;border-radius:12px;border:1px solid var(--sx-line,#e5e7eb)}

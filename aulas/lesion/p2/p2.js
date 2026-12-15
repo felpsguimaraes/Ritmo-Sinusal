@@ -19,7 +19,8 @@
     ['n26', 'Provas de 2026', ['p2_26', 'r26g', 'rec26f', 'p1g26']],
     ['par', 'Parciais e final', ['par1', 'p1c', 'par1r', 'final24', 'f24t']],
     ['banco', 'Bancos Robbins e PEF', ['robbins', 'pef']],
-    ['dez26', 'Final 5º F, P1 nova e lembradas', ['fin5f', 'p1q30', 'lemb']]
+    ['dez26', 'Final 5º F, P1 nova e lembradas', ['fin5f', 'p1q30', 'lemb']],
+    ['wp', 'WebPath (Univ. de Utah)', ['webpath', 'wpci', 'wpne', 'wpcii', 'wpnei']]
   ]
   // temas que caem na final (Clases 1–7 e 10); inflamación aguda e crónica ficam de fora
   var TEMAS_FINAL = ['les', 'nec', 'apo', 'acu', 'c7', 'pig', 'neo']
@@ -305,7 +306,8 @@
     var res = nota(q)
     return '<article class="ts-card sx-glass p2-q" id="q-' + esc(q.id) + '"' + (res != null ? ' data-res="' + (res === 1 ? 'ok' : res > 0 ? 'mid' : 'bad') + '"' : '') + '>' +
       '<p class="ts-meta"><span>' + esc(f.titulo || q.p) + ' · questão ' + esc(q.n) + (tipo ? ' · ' + tipo : '') + '</span><span class="p2-tema"><i style="background:' + tm[1] + '"></i>' + esc(tm[0]) + '</span></p>' +
-      '<h2 class="ts-q" tabindex="-1" lang="es">' + esc(q.q) + '</h2>' + opts +
+      '<h2 class="ts-q" tabindex="-1" lang="es">' + esc(q.q) + '</h2>' +
+      (q.im ? '<img class="p2-qimg" src="' + BASE + esc(q.im) + '" alt="Imagen de la pregunta" loading="lazy" decoding="async">' : '') + opts +
       '<div class="ts-fb" hidden aria-live="polite"></div>' +
     '</article>'
   }
@@ -330,10 +332,10 @@
         var letras = q.ok.map(function (j) { return LET[j] }).join(' e ')
         fb.hidden = false
         fb.innerHTML = (certo ? '<p class="ts-ver ok">Correto.</p>' : '<p class="ts-ver bad">Não foi dessa vez. ' + (q.ok.length > 1 ? 'As certas são ' : 'A certa é a letra ') + letras + '.</p>') +
-          '<ol class="p2-why">' + q.o.map(function (o, j) {
+          (q.w ? '<ol class="p2-why">' + q.o.map(function (o, j) {
             var ok = q.ok.indexOf(j) >= 0
             return '<li class="' + (ok ? 'ok' : '') + '"><span class="L" aria-hidden="true">' + LET[j] + '</span><span><b>' + (ok ? 'Certa' : 'Errada') + '.</b> ' + esc(q.w[j]) + '</span></li>'
-          }).join('') + '</ol>' + notaHtml() + links()
+          }).join('') + '</ol>' : '<p class="ts-ex">' + esc(q.e || '') + '</p>') + notaHtml() + links()
       }
       $$('.ts-opt', card).forEach(function (b) {
         b.addEventListener('click', function () {
