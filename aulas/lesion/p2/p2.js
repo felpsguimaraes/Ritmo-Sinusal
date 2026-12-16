@@ -26,7 +26,14 @@
   var TEMAS_FINAL = ['les', 'nec', 'apo', 'acu', 'c7', 'pig', 'neo']
   // Áudio da última aula: da clase 1 só métodos de estudio; tinciones só as das acumulaciones intracelulares (lípidos, amiloide)
   var FORA_FINAL = { 'lemb-6': 1, 'lemb-7': 1, 'lemb-8': 1, 'lemb-9': 1, 'p1g26-9': 1, 'p1g26-17': 1 }
-  function caiNaFinal(q) { return TEMAS_FINAL.indexOf(q.tema) >= 0 && !FORA_FINAL[q.p + '-' + q.n] }
+  // Pigmentos saem da Final (pedido do Felipe, 16/12/2026): não estão nos slides nem no áudio da Clase 7 de 2026.
+  // Ficam só as de atrofia parda (lipofuscina), que é conteúdo da Clase 2 (adaptación celular).
+  var PIG_FICA = { 'par1r-9': 1, 'p1c-16': 1, 'p1q30-8': 1, 'webpath-1': 1, 'wpci-10': 1, 'wpcii-10': 1 }
+  function caiNaFinal(q) {
+    var id = q.p + '-' + q.n
+    if (q.tema === 'pig') return !!PIG_FICA[id]
+    return TEMAS_FINAL.indexOf(q.tema) >= 0 && !FORA_FINAL[id]
+  }
   var TIPOS = [['aberta', 'Abertas'], ['mc', 'Múltipla escolha'], ['vf', 'V ou F'], ['pareo', 'Pareo']]
   function tipoDe(q) { return /\bpare[ao]\b/i.test(q.q) ? 'pareo' : q.t === 'cita' || q.t === 'comp' ? 'aberta' : q.t }
   // prova -> grupo de páginas no visualizador
