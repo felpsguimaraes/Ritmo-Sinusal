@@ -31,7 +31,8 @@ NOVAS = [
      'e': 'Hiperplasia é aumento do número de células por proliferação (mitose), aqui estimulada por androgênios. É hiperplasia patológica, a hiperplasia prostática benigna.',
      'nt': QUADRO + ' Na Final 21/02/2024 o mesmo caso pede "Hiperplasia glandular".'},
 ]
-NT12 = 'Na folha da Turma D (PDF de 16/12/2026) a alternativa marcada é a d; não há gabarito dela que confirme qual das duas ela aceita.'
+NT12 = ('Fica a b. Na folha da Turma D (PDF de 16/12/2026) está marcada a d, mas os slides e o Robbins dizem que a eosinofilia (acidofilia) '
+        'aumenta pela PERDA do ARN citoplasmático; "por medio de ARN" inverte o mecanismo. As figuras de mielina estão na morfologia da necrose nos dois, e a apostila do 1º Parcial dá a b.')
 
 
 def main():
