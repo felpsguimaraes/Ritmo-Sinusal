@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:17:28Z",
+  "updatedAt": "2026-12-16T19:26:03Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -17,7 +17,7 @@
     },
     {
       "id": "cm_m6UO3c1k",
-      "title": "Corte sagital Laringe y Faringe",
+      "title": "Sagittal section Larynx and Pharynx",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=cm_m6UO3c1k",
@@ -27,7 +27,7 @@
     },
     {
       "id": "n6ufOldVq64",
-      "title": "ESTRUCTURAS DE LA LÍNEA MEDIA DESDE UN CORTE SAGITAL",
+      "title": "MIDLINE STRUCTURES FROM A SAGITTAL SECTION",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=n6ufOldVq64",
@@ -97,7 +97,7 @@
     },
     {
       "id": "osl4JYIqOSE",
-      "title": "Bazo",
+      "title": "Spleen",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=osl4JYIqOSE",
@@ -167,7 +167,7 @@
     },
     {
       "id": "JUzZXhrMVCo",
-      "title": "KIDNEY - Internal Configuration",
+      "title": "RIÑÓN - Configuración Interna",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=JUzZXhrMVCo",
@@ -177,7 +177,7 @@
     },
     {
       "id": "CsMUNIslmeU",
-      "title": "HEART - Internal Configuration - Right Atrium",
+      "title": "CORAZÓN - Configuración Interna - Aurícula Derecha",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=CsMUNIslmeU",
@@ -237,7 +237,7 @@
     },
     {
       "id": "p9Zw4gpdnoI",
-      "title": "BRAIN PART 1 - Lobes, Sulci and Gyri",
+      "title": "CEREBRO PARTE 1 - Lóbulos, Surcos y Circunvoluciones",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=p9Zw4gpdnoI",
@@ -347,7 +347,7 @@
     },
     {
       "id": "cEuy29taBA0",
-      "title": "AORTA ABDOMINAL",
+      "title": "ABDOMINAL AORTA",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=cEuy29taBA0",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 43,
+      "newScan": 42,
       "total": 44
     },
     "anatomiaupe2188": {
