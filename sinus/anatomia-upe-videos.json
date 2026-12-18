@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:46:36Z",
+  "updatedAt": "2026-12-18T15:43:51Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -7,7 +7,7 @@
   "videos": [
     {
       "id": "NbspWagqMoU",
-      "title": "CORTE SAGITAL PARTE 1",
+      "title": "SAGITTAL SECTION PART 1",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=NbspWagqMoU",
@@ -57,7 +57,7 @@
     },
     {
       "id": "xb24qVYAzY8",
-      "title": "CEREBRO - Video Completo",
+      "title": "BRAIN - Full Video",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xb24qVYAzY8",
@@ -77,7 +77,7 @@
     },
     {
       "id": "f6uVTef7zJs",
-      "title": "CADENA SIMPÁTICA CERVICAL",
+      "title": "CERVICAL SYMPATHETIC CHAIN",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=f6uVTef7zJs",
@@ -217,7 +217,7 @@
     },
     {
       "id": "sr3oNjOQvXc",
-      "title": "HILIO PULMONAR",
+      "title": "PULMONARY HILUM",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=sr3oNjOQvXc",
@@ -227,7 +227,7 @@
     },
     {
       "id": "BllOA4xplp8",
-      "title": "BRAIN Part 2",
+      "title": "CEREBRO 2da Parte",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=BllOA4xplp8",
@@ -337,7 +337,7 @@
     },
     {
       "id": "7w96_AG4JWQ",
-      "title": "VENA CAVA INFERIOR",
+      "title": "INFERIOR VENA CAVA",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=7w96_AG4JWQ",
@@ -427,7 +427,7 @@
     },
     {
       "id": "xIutwVbGDVg",
-      "title": "MUSCULOS PELVITROCANTERICOS Y DEL MUSLO",
+      "title": "PELVITROCHANTERIC AND THIGH MUSCLES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xIutwVbGDVg",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 43,
+      "newScan": 42,
       "total": 44
     },
     "anatomiaupe2188": {
