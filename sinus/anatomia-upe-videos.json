@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:30:43Z",
+  "updatedAt": "2026-12-26T15:39:49Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -27,7 +27,7 @@
     },
     {
       "id": "n6ufOldVq64",
-      "title": "MIDLINE STRUCTURES FROM A SAGITTAL SECTION",
+      "title": "ESTRUCTURAS DE LA LÍNEA MEDIA DESDE UN CORTE SAGITAL",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=n6ufOldVq64",
@@ -77,7 +77,7 @@
     },
     {
       "id": "f6uVTef7zJs",
-      "title": "CERVICAL SYMPATHETIC CHAIN",
+      "title": "CADENA SIMPÁTICA CERVICAL",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=f6uVTef7zJs",
@@ -177,7 +177,7 @@
     },
     {
       "id": "CsMUNIslmeU",
-      "title": "CORAZÓN - Configuración Interna - Aurícula Derecha",
+      "title": "HEART - Internal Configuration - Right Atrium",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=CsMUNIslmeU",
@@ -277,7 +277,7 @@
     },
     {
       "id": "nM0xvmPRiD8",
-      "title": "BASAL NUCLEI",
+      "title": "NÚCLEOS BASALES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=nM0xvmPRiD8",
@@ -287,7 +287,7 @@
     },
     {
       "id": "TgcfnH4LQSs",
-      "title": "POLÍGONO DE WILLIS",
+      "title": "Willis's Polygon",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=TgcfnH4LQSs",
@@ -317,7 +317,7 @@
     },
     {
       "id": "o4XSz3Wy27A",
-      "title": "PLEXO BRAQUIAL",
+      "title": "BRACHIAL PLEXUS",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=o4XSz3Wy27A",
@@ -427,7 +427,7 @@
     },
     {
       "id": "xIutwVbGDVg",
-      "title": "MUSCULOS PELVITROCANTERICOS Y DEL MUSLO",
+      "title": "PELVITROCHANTERIC AND THIGH MUSCLES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xIutwVbGDVg",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 41,
+      "newScan": 43,
       "total": 44
     },
     "anatomiaupe2188": {
