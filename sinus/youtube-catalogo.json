@@ -4,7 +4,7 @@
   "channelHandle": "@aislanfernandes4039",
   "channelId": "UCmKS0xp-JZ1hlxayh-WFR6A",
   "uploadsPlaylistId": "UUmKS0xp-JZ1hlxayh-WFR6A",
-  "updatedAt": "2026-12-25T15:51:46Z",
+  "updatedAt": "2026-12-26T15:01:42Z",
   "videos": [
     {
       "id": "_FXYiUa8yyY",
@@ -14,13 +14,13 @@
     },
     {
       "id": "OnidggNuwOY",
-      "title": "Fisio Glándula Tiroides Parte I (03.12.2026) - Dr Federico Hogë",
+      "title": "Thyroid Gland Physiology Part I (12/03/2026) - Dr. Federico Hogë",
       "section": "videos",
       "description": ""
     },
     {
       "id": "ndjUxl75TN0",
-      "title": "Fisiología (26.11.2026) - Dr Federico Hogë",
+      "title": "Physiology (11/26/2026) - Dr. Federico Hogë",
       "section": "videos",
       "description": ""
     },
@@ -38,7 +38,7 @@
     },
     {
       "id": "PevbvWeIMcw",
-      "title": "Patologías Intestinales (16.11.2026) - Dra Milva Cardozo",
+      "title": "Intestinal Pathologies (11/16/2026) - Dr. Milva Cardozo",
       "section": "videos",
       "description": ""
     },
@@ -170,7 +170,7 @@
     },
     {
       "id": "3PVZ9vp-4IM",
-      "title": "Intestinal Nematodes (10/22/2026) - Dr. Noélia Scappini",
+      "title": "Nemátodos Intestinales (22.10.2026) - Dra Noélia Scappini",
       "section": "videos",
       "description": ""
     },
@@ -230,7 +230,7 @@
     },
     {
       "id": "NoQbp9EDd1U",
-      "title": "Neuro II: Somatosensory (09/21/2026) - Dr. Federico Hogë",
+      "title": "Neuro II: Somatosensitivo (21.09.2026) - Dr Federico Hogë",
       "section": "videos",
       "description": ""
     },
@@ -242,7 +242,7 @@
     },
     {
       "id": "i1U-qU78Lvc",
-      "title": "Krebs Cycle (10/07/2026) - Dr. Glória Martinez",
+      "title": "Ciclo de Krebs (07.10.2026) - Dra Glória Martinez",
       "section": "videos",
       "description": ""
     },
@@ -368,7 +368,7 @@
     },
     {
       "id": "_lxoKd2OM5g",
-      "title": "Micosis Oportunistas (20.08.2026) - Dra Noelia Scappini",
+      "title": "Opportunistic Mycoses (08/20/2026) - Dr. Noelia Scappini",
       "section": "videos",
       "description": ""
     },
@@ -410,7 +410,7 @@
     },
     {
       "id": "gPnZ_GYj83I",
-      "title": "Carbohydrate Metabolism II (08/12/2026) - Dr. Glória Martinez",
+      "title": "Metabolismo de los Carbohidratos II (12.08.2026) - Dra Glória Martinez",
       "section": "videos",
       "description": ""
     },
@@ -488,7 +488,7 @@
     },
     {
       "id": "nglt3O7L0lI",
-      "title": "Biofísica Repaso (III)  Prueba Final - Dr Josué Schmidt",
+      "title": "Biophysics Review (III) Final Exam - Dr. Josué Schmidt",
       "section": "videos",
       "description": ""
     },
@@ -548,13 +548,13 @@
     },
     {
       "id": "NgGqRpZd0Wc",
-      "title": "Biofísica de la Audición II - Dr Josué Schmidt (02.06.2026)",
+      "title": "Biophysics of Hearing II - Dr. Josué Schmidt (06/02/2026)",
       "section": "videos",
       "description": ""
     },
     {
       "id": "otGbXjRTnZA",
-      "title": "Biofísica de la Audición I - Dr Josué Schmidt (02.06.2026)",
+      "title": "Biophysics of Hearing I - Dr. Josué Schmidt (02.06.2026)",
       "section": "videos",
       "description": ""
     },
@@ -596,13 +596,13 @@
     },
     {
       "id": "meIF5x5l4BQ",
-      "title": "Revisión: Biofísica de la Circulación - Dr Josué Schmidt",
+      "title": "Review: Biophysics of Circulation - Dr. Josué Schmidt",
       "section": "videos",
       "description": ""
     },
     {
       "id": "ypyf1RtTZhQ",
-      "title": "Biofísica del Sonido - Dr Josué Schmidt",
+      "title": "Biophysics of Sound - Dr. Josué Schmidt",
       "section": "videos",
       "description": ""
     },
@@ -998,13 +998,13 @@
     },
     {
       "id": "3z4PaeHm9OI",
-      "title": "Thigh ( II ) and Leg Muscles - Dr. Víctor Benítez",
+      "title": "Músculos del Muslo ( II ) y de la Pierna - Dr Víctor Benítez",
       "section": "videos",
       "description": ""
     },
     {
       "id": "lZe_kcaKogM",
-      "title": "Pelvic Girdle and Thigh Muscles ( I ) - Dr. Víctor Benítez",
+      "title": "Músculos de la Cintura Pelviana y del Muslo ( I ) - Dr Víctor Benítez",
       "section": "videos",
       "description": ""
     },
@@ -1028,7 +1028,7 @@
     },
     {
       "id": "Nd_TcsielLE",
-      "title": "Sistema Digestivo I - Dr Eduardo Oviedo",
+      "title": "Digestive System I - Dr. Eduardo Oviedo",
       "section": "videos",
       "description": ""
     },
@@ -1064,7 +1064,7 @@
     },
     {
       "id": "fsBYDslVPzQ",
-      "title": "Intestino Grueso I - Dr Víctor Benítez",
+      "title": "Large Intestine I - Dr. Víctor Benítez",
       "section": "videos",
       "description": ""
     },
