@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:11:28Z",
+  "updatedAt": "2026-12-30T17:31:16Z",
   "sources": [
     "https://www.youtube.com/@anatomiaupefranco",
     "https://www.youtube.com/@anatomiaupe2188"
@@ -27,7 +27,7 @@
     },
     {
       "id": "n6ufOldVq64",
-      "title": "ESTRUCTURAS DE LA LÍNEA MEDIA DESDE UN CORTE SAGITAL",
+      "title": "MIDLINE STRUCTURES FROM A SAGITTAL SECTION",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=n6ufOldVq64",
@@ -57,7 +57,7 @@
     },
     {
       "id": "xb24qVYAzY8",
-      "title": "CEREBRO - Video Completo",
+      "title": "BRAIN - Full Video",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xb24qVYAzY8",
@@ -107,7 +107,7 @@
     },
     {
       "id": "1Ubtg0UOzRg",
-      "title": "Tronco celiaco",
+      "title": "Celiac Trunk",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=1Ubtg0UOzRg",
@@ -157,7 +157,7 @@
     },
     {
       "id": "hSW-BgLeN8Y",
-      "title": "LARINGE",
+      "title": "LARYNX",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=hSW-BgLeN8Y",
@@ -167,7 +167,7 @@
     },
     {
       "id": "JUzZXhrMVCo",
-      "title": "KIDNEY - Internal Configuration",
+      "title": "RIÑÓN - Configuración Interna",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=JUzZXhrMVCo",
@@ -237,7 +237,7 @@
     },
     {
       "id": "p9Zw4gpdnoI",
-      "title": "CEREBRO PARTE 1 - Lóbulos, Surcos y Circunvoluciones",
+      "title": "BRAIN PART 1 - Lobes, Sulci and Gyri",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=p9Zw4gpdnoI",
@@ -267,7 +267,7 @@
     },
     {
       "id": "GAFw1clRXQw",
-      "title": "SPINAL CORD",
+      "title": "MÉDULA ESPINAL",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=GAFw1clRXQw",
@@ -307,7 +307,7 @@
     },
     {
       "id": "cU6MngfQ3rQ",
-      "title": "MIEMBRO SUPERIOR PARTE 2 MÚSCULOS DEL BRAZO",
+      "title": "UPPER LIMB PART 2 ARM MUSCLES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=cU6MngfQ3rQ",
@@ -337,7 +337,7 @@
     },
     {
       "id": "7w96_AG4JWQ",
-      "title": "VENA CAVA INFERIOR",
+      "title": "INFERIOR VENA CAVA",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=7w96_AG4JWQ",
@@ -427,7 +427,7 @@
     },
     {
       "id": "xIutwVbGDVg",
-      "title": "MUSCULOS PELVITROCANTERICOS Y DEL MUSLO",
+      "title": "PELVITROCHANTERIC AND THIGH MUSCLES",
       "channelHandle": "@anatomiaupefranco",
       "channelUrl": "https://www.youtube.com/@anatomiaupefranco",
       "url": "https://www.youtube.com/watch?v=xIutwVbGDVg",
@@ -808,7 +808,7 @@
   ],
   "counts": {
     "anatomiaupefranco": {
-      "newScan": 42,
+      "newScan": 43,
       "total": 44
     },
     "anatomiaupe2188": {
